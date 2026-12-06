@@ -71,6 +71,7 @@
 ## 추가로 만든 것
 (각 세션이 적는다)
 - [B] 알림 문구 다듬기: 본문에서 [가정통신문] 말머리를 떼고(제목과 중복) 80자로 줄임, [긴급] 같은 말머리는 유지 — 잠금 화면에서 핵심이 먼저 보이게 · `packages/core/src/push.js` shortTitle
+- [B] Expo 일시 오류 재시도: 429(요청 너무 많음)·5xx·연결 끊김이면 1초→2초 기다렸다 최대 2번 더 보냄, 400 같은 요청 오류는 바로 포기 — Expo 서버가 잠깐 불안정해도 알림이 빠지지 않게 · `packages/core/src/push.js` createExpoPush({ retries, retryDelayMs })
 
 ## 아침에 합치기 (사용자와 함께)
 - [ ] 각 브랜치 검토 후 `main` 에 병합, `npm install` 로 package-lock 정리

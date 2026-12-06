@@ -24,7 +24,7 @@ test("100개씩 묶어 보내고 DeviceNotRegistered 토큰을 모은다", async
 test("Expo 서버 오류는 오류 표로 채우고 멈추지 않는다", async () => {
   const fetch = fakeExpo();
   fetch.status = 500;
-  const r = await createExpoPush({ fetch }).send([{ to: tok(1) }]);
+  const r = await createExpoPush({ fetch, retries: 0 }).send([{ to: tok(1) }]);
   assert.equal(r.tickets[0].status, "error");
   assert.match(r.errors[0], /Expo 발송 실패/);
   assert.equal(fetch.requests[0].headers.authorization, undefined);
@@ -102,7 +102,7 @@ test("Expo 서버가 통째로 실패하면 notified_at 을 남기지 않는다"
   const store = storeWithDevices();
   const fetch = fakeExpo();
   fetch.status = 503;
-  const r = await notifyNewPosts({ store, push: createExpoPush({ fetch }), alerts: [{ id: 1, schoolId: "s1", title: "A" }] });
+  const r = await notifyNewPosts({ store, push: createExpoPush({ fetch, retries: 0 }), alerts: [{ id: 1, schoolId: "s1", title: "A" }] });
   assert.equal(r.notifiedPosts, 0);
   assert.equal(store.data.posts[0].notified_at, null);
   assert.equal(r.errors.length, 1);
@@ -128,4 +128,42 @@ test("알림 본문: 가정통신문 말머리는 떼고, 다른 말머리는 �
   assert.ok(shortTitle(long, 10).endsWith("…"));
   const msg = buildMessage({ name: "세연중학교" }, [{ id: 1, schoolId: "s1", title: "[가정통신문] 방학 안내" }]);
   assert.equal(msg.body, "방학 안내");
+});
+
+test("일시 오류(429·5xx·연결 끊김)는 기다렸다가 다시 보내고, 400 은 다시 보내지 않는다", async () => {
+  const waits = [];
+  const sleep = async (ms) => waits.push(ms);
+  // 처음 두 번은 503, 세 번째 성공
+  const fetch = fakeExpo();
+  let n = 0;
+  const flaky = async (url, init) => {
+    n++;
+    fetch.status = n <= 2 ? 503 : 200;
+    return fetch(url, init);
+  };
+  const r = await createExpoPush({ fetch: flaky, retries: 2, retryDelayMs: 100, sleep }).send([{ to: tok(1) }]);
+  assert.equal(r.tickets[0].status, "ok");
+  assert.deepEqual(waits, [100, 200]);
+
+  // 연결이 끊겼다가 성공
+  let m = 0;
+  const offline = async (url, init) => {
+    if (++m === 1) throw new TypeError("fetch failed");
+    fetch.status = 200;
+    return fetch(url, init);
+  };
+  assert.equal((await createExpoPush({ fetch: offline, sleep }).send([{ to: tok(1) }])).errors.length, 0);
+
+  // 400 은 요청 자체가 잘못된 것이므로 한 번만
+  const bad = fakeExpo();
+  bad.status = 400;
+  const r2 = await createExpoPush({ fetch: bad, sleep }).send([{ to: tok(1) }]);
+  assert.equal(bad.requests.length, 1);
+  assert.equal(r2.errors.length, 1);
+
+  // 계속 실패하면 retries 번까지만
+  const down = fakeExpo();
+  down.status = 502;
+  await createExpoPush({ fetch: down, retries: 2, sleep }).send([{ to: tok(1) }]);
+  assert.equal(down.requests.length, 3);
 });

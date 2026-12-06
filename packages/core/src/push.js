@@ -6,7 +6,7 @@
 // Expo 응답의 표(ticket)는 보낸 메시지 순서와 같다. status:"error" 이고 details.error 가 "DeviceNotRegistered" 이면
 // 앱이 지워졌거나 알림 권한이 꺼진 기기이므로 기기 정보를 지운다.
 
-import { chunk } from "./util.js";
+import { chunk, sleep } from "./util.js";
 
 export const EXPO_PUSH_URL = "https://exp.host/--/api/v2/push/send";
 export const EXPO_BATCH_SIZE = 100;
@@ -16,8 +16,45 @@ export const EXPO_BATCH_SIZE = 100;
  * @param {typeof fetch} [opts.fetch] 테스트에서는 가짜 fetch 를 넣는다
  * @param {string} [opts.accessToken] Expo 계정의 "푸시 보안" 을 켠 경우에만 필요 (EXPO_ACCESS_TOKEN)
  * @param {string} [opts.url]
+ * @param {number} [opts.retries] 일시 오류(429 너무 많은 요청, 5xx 서버 오류, 연결 끊김)일 때 다시 시도할 횟수
+ * @param {number} [opts.retryDelayMs] 첫 재시도까지 기다리는 시간. 다시 실패하면 두 배씩 늘림
+ * @param {(ms:number) => Promise<void>} [opts.sleep] 테스트에서 기다리지 않게 바꿈
  */
-export function createExpoPush({ fetch: fetchImpl = globalThis.fetch, accessToken, url = EXPO_PUSH_URL } = {}) {
+export function createExpoPush({
+  fetch: fetchImpl = globalThis.fetch,
+  accessToken,
+  url = EXPO_PUSH_URL,
+  retries = 2,
+  retryDelayMs = 1000,
+  sleep: wait = sleep,
+} = {}) {
+  const post = async (batch) => {
+    for (let attempt = 0; ; attempt++) {
+      let retryable = false;
+      try {
+        const res = await fetchImpl(url, {
+          method: "POST",
+          headers: {
+            accept: "application/json",
+            "accept-encoding": "gzip, deflate",
+            "content-type": "application/json",
+            ...(accessToken ? { authorization: `Bearer ${accessToken}` } : {}),
+          },
+          body: JSON.stringify(batch),
+        });
+        const json = await res.json().catch(() => null);
+        if (res.ok && Array.isArray(json?.data)) return json.data;
+        retryable = res.status === 429 || res.status >= 500;
+        const why = json?.errors?.map((e) => e.message).join(", ") || `HTTP ${res.status}`;
+        throw new Error(`Expo 발송 실패: ${why}`);
+      } catch (err) {
+        if (!err.message?.startsWith("Expo 발송 실패")) retryable = true; // 연결 오류
+        if (!retryable || attempt >= retries) throw err;
+        await wait(retryDelayMs * 2 ** attempt);
+      }
+    }
+  };
+
   return {
     /**
      * @param {{to:string, title?:string, body?:string, data?:object}[]} messages
@@ -31,22 +68,7 @@ export function createExpoPush({ fetch: fetchImpl = globalThis.fetch, accessToke
       for (const batch of chunk(messages, EXPO_BATCH_SIZE)) {
         let batchTickets;
         try {
-          const res = await fetchImpl(url, {
-            method: "POST",
-            headers: {
-              accept: "application/json",
-              "accept-encoding": "gzip, deflate",
-              "content-type": "application/json",
-              ...(accessToken ? { authorization: `Bearer ${accessToken}` } : {}),
-            },
-            body: JSON.stringify(batch),
-          });
-          const json = await res.json().catch(() => null);
-          if (!res.ok || !Array.isArray(json?.data)) {
-            const why = json?.errors?.map((e) => e.message).join(", ") || `HTTP ${res.status}`;
-            throw new Error(`Expo 발송 실패: ${why}`);
-          }
-          batchTickets = json.data;
+          batchTickets = await post(batch);
         } catch (err) {
           errors.push(String(err?.message || err));
           batchTickets = batch.map(() => ({ status: "error", message: String(err?.message || err) }));
