@@ -7,12 +7,13 @@ import { AppText, Card, Icon, Icons, SectionTitle } from '@/components/ui';
 import { repo, type Role, type School } from '@/data';
 import { appVersion, PRIVACY_URL } from '@/lib/config';
 import { usePushStatus } from '@/lib/use-push-sync';
-import { usePrefs } from '@/store/prefs';
-import { MaxContentWidth, MinTouch, Space, useColors } from '@/theme';
+import { usePrefs, type TextScale } from '@/store/prefs';
+import { MaxContentWidth, MinTouch, Space, useColors, useFontScale } from '@/theme';
 
 /** 설정: 구독 학교, 알림, 역할, 개인정보 처리방침, 버전 */
 export default function Settings() {
   const c = useColors();
+  const fs = useFontScale();
   const { prefs, update, reset } = usePrefs();
   const push = usePushStatus();
   const [schools, setSchools] = useState<School[]>([]);
@@ -80,7 +81,28 @@ export default function Settings() {
       </Card>
 
       <SectionTitle>누가 쓰나요 (선택)</SectionTitle>
-      <RolePicker value={prefs.role} onChange={(role) => update({ role })} />
+      <Segmented<Role | null>
+        label="누가 쓰나요"
+        value={prefs.role}
+        onChange={(role) => update({ role })}
+        options={[
+          { v: 'parent', label: '학부모' },
+          { v: 'student', label: '학생' },
+          { v: null, label: '고르지 않음' },
+        ]}
+      />
+
+      <SectionTitle>글자 크기</SectionTitle>
+      <Segmented<TextScale>
+        label="글자 크기"
+        value={prefs.textScale}
+        onChange={(textScale) => update({ textScale })}
+        options={[
+          { v: 1, label: '보통', size: 17 },
+          { v: 1.15, label: '크게', size: 20 },
+          { v: 1.3, label: '아주 크게', size: 22 },
+        ]}
+      />
 
       <SectionTitle>정보</SectionTitle>
       <Card>
@@ -108,7 +130,7 @@ export default function Settings() {
         onPress={confirmReset}
         accessibilityRole="button"
         style={({ pressed }) => [styles.resetButton, { opacity: pressed ? 0.6 : 1 }]}>
-        <Text style={{ color: c.danger, fontSize: 16, fontWeight: '600' }}>처음부터 다시 설정</Text>
+        <Text style={{ color: c.danger, fontSize: fs(16), fontWeight: '600' }}>처음부터 다시 설정</Text>
       </Pressable>
     </ScrollView>
   );
@@ -166,15 +188,25 @@ function Row({
   );
 }
 
-function RolePicker({ value, onChange }: { value: Role | null; onChange: (r: Role | null) => void }) {
+/** 몇 개 중 하나 고르기 (예: 학부모 / 학생 / 고르지 않음) */
+function Segmented<T>({
+  options,
+  value,
+  onChange,
+  label,
+}: {
+  options: { v: T; label: string; size?: number }[];
+  value: T;
+  onChange: (v: T) => void;
+  label: string;
+}) {
   const c = useColors();
-  const options: { v: Role | null; label: string }[] = [
-    { v: 'parent', label: '학부모' },
-    { v: 'student', label: '학생' },
-    { v: null, label: '고르지 않음' },
-  ];
+  const fs = useFontScale();
   return (
-    <View style={[styles.segment, { backgroundColor: c.surfaceMuted }]} accessibilityRole="radiogroup">
+    <View
+      style={[styles.segment, { backgroundColor: c.surfaceMuted }]}
+      accessibilityRole="radiogroup"
+      accessibilityLabel={label}>
       {options.map((o) => {
         const on = o.v === value;
         return (
@@ -184,7 +216,12 @@ function RolePicker({ value, onChange }: { value: Role | null; onChange: (r: Rol
             accessibilityRole="radio"
             accessibilityState={{ checked: on }}
             style={[styles.segmentItem, on && { backgroundColor: c.surface, borderColor: c.primary, borderWidth: 1.5 }]}>
-            <Text style={{ fontSize: 17, fontWeight: on ? '700' : '500', color: on ? c.primary : c.textSecondary }}>
+            <Text
+              style={{
+                fontSize: o.size ?? fs(17),
+                fontWeight: on ? '700' : '500',
+                color: on ? c.primary : c.textSecondary,
+              }}>
               {o.label}
             </Text>
           </Pressable>

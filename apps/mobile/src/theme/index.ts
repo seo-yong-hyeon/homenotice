@@ -1,4 +1,7 @@
+import { useCallback } from 'react';
 import { useColorScheme } from 'react-native';
+
+import { usePrefs } from '@/store/prefs';
 
 /**
  * 색과 글자 크기.
@@ -61,6 +64,16 @@ export const MinTouch = 52;
 
 /** 넓은 화면(태블릿·웹)에서도 한 줄이 너무 길어지지 않게 */
 export const MaxContentWidth = 640;
+
+/**
+ * 글자 크기 배율을 적용하는 함수. fs(18) → 크게 설정이면 21.
+ * 노년층은 휴대폰 접근성 설정을 직접 바꾸기 어려워하는 경우가 많아 앱 안에서도 바꿀 수 있게 한다.
+ */
+export function useFontScale(): (size: number) => number {
+  const { prefs } = usePrefs();
+  const scale = prefs.textScale ?? 1;
+  return useCallback((size: number) => Math.round(size * scale), [scale]);
+}
 
 export function useColors(): ThemeColors {
   return useColorScheme() === 'dark' ? dark : light;

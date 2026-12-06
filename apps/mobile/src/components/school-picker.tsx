@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { repo, type School } from '@/data';
-import { FontSize, MaxContentWidth, MinTouch, Space, useColors } from '@/theme';
+import { FontSize, MaxContentWidth, MinTouch, Space, useColors, useFontScale } from '@/theme';
 
 import { AppText, Button, Icon, Icons, LoadingView, StateView } from './ui';
 
@@ -20,6 +20,7 @@ export function SchoolPicker({
   footer?: React.ReactNode;
 }) {
   const c = useColors();
+  const fs = useFontScale();
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<School[] | null>(null);
   const [error, setError] = useState(false);
@@ -53,7 +54,7 @@ export function SchoolPicker({
           accessibilityLabel="학교 이름으로 찾기"
           autoCorrect={false}
           returnKeyType="search"
-          style={[styles.searchInput, { color: c.text }]}
+          style={[styles.searchInput, { color: c.text, fontSize: fs(FontSize.body) }]}
         />
         {query ? (
           <Pressable

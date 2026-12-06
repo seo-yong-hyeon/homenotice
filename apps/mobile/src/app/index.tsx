@@ -8,7 +8,7 @@ import { repo, type PostWithSchool, type School } from '@/data';
 import { isRecent } from '@/lib/date';
 import { usePrefs } from '@/store/prefs';
 import { useReadState } from '@/store/read';
-import { MaxContentWidth, MinTouch, Space, useColors } from '@/theme';
+import { MaxContentWidth, MinTouch, Space, useColors, useFontScale } from '@/theme';
 
 type LoadState = 'loading' | 'ready' | 'error';
 
@@ -162,6 +162,7 @@ export default function Home() {
 /** "안 읽은 통신문 3개 · 모두 읽음" 줄 */
 function UnreadSummary({ count, onMarkAll }: { count: number; onMarkAll: () => void }) {
   const c = useColors();
+  const fs = useFontScale();
   if (count === 0) {
     return (
       <AppText variant="caption" muted accessibilityLiveRegion="polite">
@@ -179,7 +180,7 @@ function UnreadSummary({ count, onMarkAll }: { count: number; onMarkAll: () => v
         accessibilityRole="button"
         hitSlop={12}
         style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1, paddingVertical: Space.xs })}>
-        <Text style={{ color: c.primary, fontSize: 15, fontWeight: '700' }}>모두 읽음으로 표시</Text>
+        <Text style={{ color: c.primary, fontSize: fs(15), fontWeight: '700' }}>모두 읽음으로 표시</Text>
       </Pressable>
     </View>
   );
@@ -196,6 +197,7 @@ function SchoolFilter({
   onChange: (id: string | null) => void;
 }) {
   const c = useColors();
+  const fs = useFontScale();
   const items: { id: string | null; label: string }[] = [
     { id: null, label: '전체' },
     ...schools.map((s) => ({ id: s.id, label: s.name })),
@@ -214,7 +216,7 @@ function SchoolFilter({
               styles.chip,
               { backgroundColor: on ? c.text : c.surface, borderColor: on ? c.text : c.border },
             ]}>
-            <Text style={[styles.chipText, { color: on ? c.background : c.text }]}>{it.label}</Text>
+            <Text style={[styles.chipText, { color: on ? c.background : c.text, fontSize: fs(16) }]}>{it.label}</Text>
           </Pressable>
         );
       })}

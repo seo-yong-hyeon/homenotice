@@ -12,7 +12,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 
-import { FontSize, MinTouch, Space, useColors, useTagTone } from '@/theme';
+import { FontSize, MinTouch, Space, useColors, useFontScale, useTagTone } from '@/theme';
 
 /* 글자 ------------------------------------------------------------------ */
 
@@ -33,10 +33,16 @@ export function AppText({
   ...rest
 }: TextProps & { variant?: Variant; muted?: boolean }) {
   const c = useColors();
+  const fs = useFontScale();
+  const v = VARIANT_STYLE[variant];
   return (
     <Text
       {...rest}
-      style={[VARIANT_STYLE[variant], { color: muted ? c.textSecondary : c.text }, style]}
+      style={[
+        v,
+        { fontSize: fs(v.fontSize), lineHeight: fs(v.lineHeight), color: muted ? c.textSecondary : c.text },
+        style,
+      ]}
     />
   );
 }
@@ -84,6 +90,7 @@ type ButtonProps = Omit<PressableProps, 'style' | 'children'> & {
 
 export function Button({ label, kind = 'primary', icon, style, disabled, ...rest }: ButtonProps) {
   const c = useColors();
+  const fs = useFontScale();
   const bg = kind === 'primary' ? c.primary : kind === 'secondary' ? c.primarySoft : 'transparent';
   const fg = kind === 'primary' ? c.primaryText : c.primary;
   return (
@@ -99,7 +106,7 @@ export function Button({ label, kind = 'primary', icon, style, disabled, ...rest
         style,
       ]}>
       {icon && <Icon name={icon} size={22} color={fg} />}
-      <Text style={[styles.buttonLabel, { color: fg }]}>{label}</Text>
+      <Text style={[styles.buttonLabel, { color: fg, fontSize: fs(FontSize.body) }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -132,21 +139,23 @@ export function HeaderButton({
 
 export function Tag({ label }: { label: string }) {
   const tone = useTagTone(label);
+  const fs = useFontScale();
   return (
     <View style={[styles.tag, { backgroundColor: tone.bg }]}>
-      <Text style={[styles.tagText, { color: tone.fg }]}>{label}</Text>
+      <Text style={[styles.tagText, { color: tone.fg, fontSize: fs(14), lineHeight: fs(20) }]}>{label}</Text>
     </View>
   );
 }
 
 export function NewBadge() {
   const c = useColors();
+  const fs = useFontScale();
   return (
     <View
       style={[styles.tag, { backgroundColor: c.newBadge }]}
       accessible
       accessibilityLabel="새 글">
-      <Text style={[styles.tagText, { color: c.newBadgeText }]}>새 글</Text>
+      <Text style={[styles.tagText, { color: c.newBadgeText, fontSize: fs(14), lineHeight: fs(20) }]}>새 글</Text>
     </View>
   );
 }

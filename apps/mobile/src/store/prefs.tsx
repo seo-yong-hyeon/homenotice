@@ -3,11 +3,15 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 
 import type { Role } from '@/data';
 
+/** 앱 안 글자 크기 배율 (휴대폰 자체의 글자 크기 설정과 곱해진다) */
+export type TextScale = 1 | 1.15 | 1.3;
+
 /**
  * 기기 안에만 저장하는 설정. 서버로 보내는 것은 푸시 토큰·역할·구독 학교뿐이다(device-api.ts).
  */
 export type Prefs = {
   onboarded: boolean;
+  textScale: TextScale;
   role: Role | null;
   schoolIds: string[];
   notificationsEnabled: boolean;
@@ -15,6 +19,7 @@ export type Prefs = {
 
 const DEFAULT_PREFS: Prefs = {
   onboarded: false,
+  textScale: 1,
   role: null,
   schoolIds: [],
   notificationsEnabled: true,
