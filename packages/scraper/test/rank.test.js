@@ -22,7 +22,7 @@ test("점수가 같으면 메뉴에 먼저 나온 것", () => {
 
 test("이름이 조금 달라도 가정통신문 게시판으로 본다", async () => {
   const { isNoticeLabel } = await import("../src/rank.js");
-  for (const l of ["가정&학생통신문", "가정 통신문", "학부모 통신문", "가정통신", "안내장"]) assert.ok(isNoticeLabel(l), l);
+  for (const l of ["가정&학생통신문", "가정 통신문", "학부모 통신문", "가정통신", "안내장", "감삼통신문"]) assert.ok(isNoticeLabel(l), l);
   for (const l of ["공지사항", "학교통신", "가정학습게시판", "일·가정양립포털"]) assert.ok(!isNoticeLabel(l), l);
 });
 

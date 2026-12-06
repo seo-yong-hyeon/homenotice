@@ -28,6 +28,40 @@ function normalizeHomepage(input) {
   return new URL(s).href;
 }
 
+/** 주소에서 www. 를 뗀 것 (www 가 없으면 null) */
+function withoutWww(url) {
+  const u = new URL(url);
+  if (!u.hostname.startsWith("www.")) return null;
+  u.hostname = u.hostname.slice(4);
+  return u.href;
+}
+
+/**
+ * 학교 첫 화면 열기. NEIS 에 적힌 주소가 조금 틀린 경우를 바로잡아 다시 시도한다(인증서 검사는 그대로).
+ *  - http 를 막아 둔 학교(대구 등) → https
+ *  - www.ndg.dge.es.kr 처럼 www 가 인증서에 없는 학교 → ndg.dge.es.kr
+ */
+async function openHomepage(session, start) {
+  const tries = [start];
+  if (start.startsWith("http://")) tries.push(start.replace(/^http:/, "https:"));
+  for (const t of [...tries]) {
+    const bare = withoutWww(t);
+    if (bare) tries.push(bare);
+  }
+  let lastError;
+  for (const url of tries) {
+    try {
+      return await session.get(url, { followScript: true });
+    } catch (e) {
+      lastError = e;
+      // 리다이렉트 도중 www 주소에서 인증서 이름 오류가 나는 경우: 그 주소에서 www 를 떼어 본다
+      const bare = e.code === "ERR_TLS_CERT_ALTNAME_INVALID" && e.url ? withoutWww(e.url) : null;
+      if (bare && !tries.includes(bare)) tries.push(bare);
+    }
+  }
+  throw lastError;
+}
+
 /**
  * 운영자가 게시판 주소를 직접 붙여 넣은 경우: 주소 → { platform, config }. 모르는 형식이면 null.
  * (가정통신문 게시판 이름이 "알림마당" 처럼 달라서 자동으로 못 찾는 학교용)
@@ -48,14 +82,7 @@ export function boardFromUrl(url) {
 export async function detect(homepage) {
   const session = createSession();
   const start = normalizeHomepage(homepage);
-  let page;
-  try {
-    page = await session.get(start, { followScript: true });
-  } catch (e) {
-    // http 를 막아 둔 학교(예: 대구)가 있어, 주소에 http 를 넣었거나 생략했으면 https 로 한 번 더 시도
-    if (!start.startsWith("http://")) throw e;
-    page = await session.get(start.replace(/^http:/, "https:"), { followScript: true });
-  }
+  const page = await openHomepage(session, start);
   // 누리집은 / 가 짧은 이동 페이지이고 실제 첫 화면은 /main.do
   // 한 서버에 여러 학교가 있는 곳(school.use.go.kr/학교 등)은 서버 맨 앞이 아니라 학교 폴더 안의 main.do 를 본다
   if (!Object.values(PLATFORMS).some((p) => p.matches(page.text))) {
