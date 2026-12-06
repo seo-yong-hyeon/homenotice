@@ -192,3 +192,11 @@ test("광주 각화중: 목록은 공개, 상세는 로그인 화면으로 보�
   assert.ok(egov.isLoginPage(fx("gwangju-gakhwa-view.html")));
   assert.ok(!egov.isLoginPage(fx("busan-namsan-view.html")));
 });
+
+test("광주 고실중: 가정통신문 메뉴가 로그인 전용이면 까닭을 알려 준다", () => {
+  const html = fx("gwangju-gosil-main.html");
+  assert.ok(egov.matches(html));
+  assert.deepEqual(egov.discover(html, "https://ngosil.jge.ms.kr/gosil_ms/main.do"), []);
+  assert.match(egov.diagnose(html), /가정통신문.*로그인한 회원만/);
+  assert.equal(egov.diagnose(fx("busan-namsan-main.html")), null);
+});

@@ -33,10 +33,12 @@ for (const site of sites) {
     const d = await detect(site);
     if (!d.platform) {
       console.log(`  ✖ 아직 지원하지 않는 홈페이지예요 (${d.finalUrl})`);
+      if (d.note) console.log(`    → ${d.note}`);
       continue;
     }
     if (!d.candidates.length) {
       console.log(`  ✖ ${d.platform} 형식인데 "가정통신" 이름의 메뉴가 없어요. 메뉴의 게시판들:`);
+      if (d.note) console.log(`    → ${d.note}`);
       for (const b of d.boards.slice(0, 15)) console.log(`     - ${b.label || "(이름 없음)"}  ${urlOf(d.platform, b.config)}`);
       continue;
     }

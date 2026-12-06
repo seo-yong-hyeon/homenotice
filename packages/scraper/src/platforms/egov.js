@@ -107,6 +107,20 @@ export function discover(html, pageUrl) {
     .map(({ order, ...b }) => b);
 }
 
+/**
+ * 가정통신문 게시판을 못 찾았을 때 운영자에게 보여 줄 까닭. 모르면 null.
+ * 광주 일부 학교는 메뉴가 주소 대신 menuAccessCheck('메뉴번호', '학교') 로 되어 있어 로그인해야 열린다.
+ */
+export function diagnose(html) {
+  const $ = cheerio.load(html);
+  const locked = $("a[onclick*='menuAccessCheck(']")
+    .toArray()
+    .map((a) => menuText($(a).text()))
+    .filter((t) => t.includes("가정통신"));
+  if (locked.length) return `"${locked[0]}" 메뉴가 로그인한 회원만 열 수 있게 되어 있어요. 학교에 공개 게시판으로 바꿀 수 있는지 문의해야 해요.`;
+  return null;
+}
+
 /** 목록 화면 HTML → 글 목록 */
 export function parseList(html, config) {
   const $ = cheerio.load(html);

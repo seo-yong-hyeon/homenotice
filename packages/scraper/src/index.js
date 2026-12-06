@@ -11,11 +11,12 @@ import * as nuri from "./platforms/nuri.js";
 import * as egov from "./platforms/egov.js";
 import * as seoul from "./platforms/seoul.js";
 import * as usm from "./platforms/usm.js";
+import * as xboard from "./platforms/xboard.js";
 import { createSession } from "./http.js";
 import { splitCategory, isExcluded } from "./text.js";
 
 // 순서가 중요하다: 앞의 것부터 matches() 를 확인한다. seoul 은 메뉴 모양만 보므로 맨 뒤.
-export const PLATFORMS = { [nuri.id]: nuri, [egov.id]: egov, [usm.id]: usm, [seoul.id]: seoul };
+export const PLATFORMS = { [nuri.id]: nuri, [egov.id]: egov, [usm.id]: usm, [xboard.id]: xboard, [seoul.id]: seoul };
 export { createSession } from "./http.js";
 export * from "./text.js";
 
@@ -69,16 +70,26 @@ export async function detect(homepage) {
   }
   for (const p of Object.values(PLATFORMS)) {
     if (p.matches(page.text)) {
+      const candidates = p.discover(page.text, page.url);
       return {
         homepage: start,
         finalUrl: page.url,
         platform: p.id,
-        candidates: p.discover(page.text, page.url),
+        candidates,
         boards: p.listBoards ? p.listBoards(page.text, page.url) : [],
+        // 후보가 없을 때 운영자에게 보여 줄 까닭 (예: 로그인해야 열리는 메뉴)
+        note: candidates.length ? null : (p.diagnose?.(page.text, page.url) ?? null),
       };
     }
   }
-  return { homepage: start, finalUrl: page.url, platform: null, candidates: [], boards: [] };
+  return { homepage: start, finalUrl: page.url, platform: null, candidates: [], boards: [], note: unsupportedNote(page) };
+}
+
+/** 지원하지 않는 홈페이지일 때 알 수 있는 만큼 까닭을 적는다 */
+function unsupportedNote(page) {
+  if (/\.php(\?|$)/.test(new URL(page.url).pathname)) return "업체가 학교마다 따로 만든 PHP 홈페이지예요. 아직 이 형식은 읽지 못해요.";
+  if (page.status >= 400) return `홈페이지가 응답하지 않아요(${page.status}).`;
+  return null;
 }
 
 /**
