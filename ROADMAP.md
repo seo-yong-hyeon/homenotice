@@ -73,6 +73,7 @@
 - [C] 읽음/안 읽음 표시 — 연 글은 기기 안에 "읽음"으로 저장(서버로 안 보냄). 안 읽은 글은 왼쪽 색 띠+굵은 제목, 위쪽에 "안 읽은 통신문 N개 · 모두 읽음으로 표시". 학부모가 무엇을 확인했는지 한눈에 보게. 근거: 알림함은 "훑어보는" 화면이라 줄마다 조용한 안 읽음 표시 하나가 좋고, 색만으로 구분하지 말 것(Courier 알림함 가이드, Visa 디자인 시스템의 안 읽음=왼쪽 띠+굵은 글씨). `apps/mobile/src/store/read.tsx`, `components/post-card.tsx`
 - [C] 앱 안 글자 크기(보통/크게/아주 크게) — 설정 → 글자 크기. 휴대폰 글자 크기 설정과 곱해져 적용. 근거: 2025~2026 접근성 자료에서 노년층은 휴대폰 접근성 설정을 혼자 바꾸기 어려워하고 작은 글씨가 가장 큰 불편으로 꼽힘(arXiv 2504.12690, Frontiers in Communication 2026). `apps/mobile/src/theme/index.ts` 의 `useFontScale`
 - [C] 한국어 단어 단위 줄바꿈 — "안내" 가 "안/내" 로 끊기지 않게(iOS `hangul-word`, 웹 `word-break: keep-all`). 큰 글씨에서 특히 읽기 편해짐. 안드로이드는 기본 동작 그대로. `apps/mobile/src/global.css`, `components/ui.tsx`
+- [C] 화면 밝기(자동/밝게/어둡게) — 설정 → 화면 밝기. 어두운 화면 색도 글자 대비 4.5:1 이상으로 따로 골랐다. 밤에 아이 재우고 통신문 확인하는 상황을 생각해서. 반투명 유리 효과(iOS 26 Liquid Glass)는 가독성 논란이 있어 쓰지 않고 불투명 카드 유지(Android Authority 비교 기사). `apps/mobile/src/theme/index.ts` 의 `useAppColorScheme`
 
 ## 아침에 합치기 (사용자와 함께)
 - [ ] 각 브랜치 검토 후 `main` 에 병합, `npm install` 로 package-lock 정리

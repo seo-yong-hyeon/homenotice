@@ -4,12 +4,11 @@ import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, type ReactNode } from 'react';
-import { useColorScheme } from 'react-native';
 
 import { PushStatusContext, useNotificationTapRouting, usePushSync } from '@/lib/use-push-sync';
 import { PrefsProvider, usePrefs } from '@/store/prefs';
 import { ReadProvider } from '@/store/read';
-import { FontSize, useColors } from '@/theme';
+import { FontSize, useAppColorScheme, useColors } from '@/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -44,7 +43,7 @@ function Shell({ children }: { children: ReactNode }) {
 
 function Navigator() {
   const { prefs } = usePrefs();
-  const scheme = useColorScheme();
+  const scheme = useAppColorScheme();
   const c = useColors();
   const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
   const theme = {

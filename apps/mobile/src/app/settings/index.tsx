@@ -7,7 +7,7 @@ import { AppText, Card, Icon, Icons, SectionTitle } from '@/components/ui';
 import { repo, type Role, type School } from '@/data';
 import { appVersion, PRIVACY_URL } from '@/lib/config';
 import { usePushStatus } from '@/lib/use-push-sync';
-import { usePrefs, type TextScale } from '@/store/prefs';
+import { usePrefs, type ColorMode, type TextScale } from '@/store/prefs';
 import { MaxContentWidth, MinTouch, Space, useColors, useFontScale } from '@/theme';
 
 /** 설정: 구독 학교, 알림, 역할, 개인정보 처리방침, 버전 */
@@ -103,6 +103,21 @@ export default function Settings() {
           { v: 1.3, label: '아주 크게', size: 22 },
         ]}
       />
+
+      <SectionTitle>화면 밝기</SectionTitle>
+      <Segmented<ColorMode>
+        label="화면 밝기"
+        value={prefs.colorMode}
+        onChange={(colorMode) => update({ colorMode })}
+        options={[
+          { v: 'system', label: '자동' },
+          { v: 'light', label: '밝게' },
+          { v: 'dark', label: '어둡게' },
+        ]}
+      />
+      <AppText variant="caption" muted style={{ marginTop: Space.xs, marginHorizontal: Space.xs }}>
+        자동은 휴대폰의 밝은/어두운 화면 설정을 따라가요.
+      </AppText>
 
       <SectionTitle>정보</SectionTitle>
       <Card>

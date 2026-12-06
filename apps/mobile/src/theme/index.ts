@@ -75,8 +75,17 @@ export function useFontScale(): (size: number) => number {
   return useCallback((size: number) => Math.round(size * scale), [scale]);
 }
 
+/** 지금 쓸 화면 모드. 설정의 "화면 밝기" 가 "자동" 이면 휴대폰 설정을 따른다. */
+export function useAppColorScheme(): 'light' | 'dark' {
+  const system = useColorScheme();
+  const { prefs } = usePrefs();
+  const mode = prefs.colorMode ?? 'system';
+  if (mode !== 'system') return mode;
+  return system === 'dark' ? 'dark' : 'light';
+}
+
 export function useColors(): ThemeColors {
-  return useColorScheme() === 'dark' ? dark : light;
+  return useAppColorScheme() === 'dark' ? dark : light;
 }
 
 /** 말머리 꼬리표 색. 같은 말머리는 늘 같은 색. */
@@ -100,7 +109,7 @@ const TAG_TONES = {
 };
 
 export function useTagTone(label: string): { bg: string; fg: string } {
-  const tones = TAG_TONES[useColorScheme() === 'dark' ? 'dark' : 'light'];
+  const tones = TAG_TONES[useAppColorScheme()];
   let h = 0;
   for (const ch of label) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   return tones[h % tones.length];
