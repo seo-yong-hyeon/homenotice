@@ -155,9 +155,13 @@ export function parseView(html, config) {
   $("dt").each((_, dt) => {
     if (!postedAt && $(dt).text().includes("작성일")) postedAt = parseDate($(dt).next("dd").text());
   });
+  // 인천 누리집: <th>작성일</th><td>2026-12-04</td>
+  $("th").each((_, th) => {
+    if (!postedAt && /^(작성일|등록일)$/.test($(th).text().trim())) postedAt = parseDate($(th).next("td").text());
+  });
   postedAt ||= parseDate($("input[name='regDate']").attr("value"));
 
-  let title = cleanTitle($("h1.tit").clone().children("strong").remove().end().text());
+  let title = cleanTitle($("h1.tit").clone().children("strong").remove().end().text()) || cleanTitle($("h3.bbsTitle").first().text());
   if (!title) {
     $("th").each((_, th) => {
       if (!title && $(th).text().trim() === "제목") title = cleanTitle($(th).next("td").text());

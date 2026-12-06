@@ -52,6 +52,20 @@ function requestOnce(url, { headers, timeout, body }) {
   });
 }
 
+/**
+ * 학교 서버가 keep-alive 연결을 말없이 끊어 두는 경우(인천 누리집: RSS 404 직후 목록 요청)
+ * "socket hang up"(ECONNRESET)이 난다. 이때만 잠깐 쉬고 한 번 더 요청한다.
+ */
+async function requestWithRetry(url, opts) {
+  try {
+    return await requestOnce(url, opts);
+  } catch (e) {
+    if (e.code !== "ECONNRESET" && !/socket hang up/i.test(e.message)) throw e;
+    await new Promise((r) => setTimeout(r, 1000));
+    return requestOnce(url, opts);
+  }
+}
+
 function decompress(body, encoding) {
   try {
     if (encoding === "gzip") return zlib.gunzipSync(body);
@@ -116,7 +130,7 @@ export function createSession({ timeout = DEFAULT_TIMEOUT } = {}) {
     // form 이 있으면 첫 요청만 POST(화면이 자바스크립트로 목록을 불러오는 학교용). 리다이렉트 뒤에는 GET.
     let body = form ? new URLSearchParams(form).toString() : undefined;
     for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
-      const res = await requestOnce(current.href, {
+      const res = await requestWithRetry(current.href, {
         timeout,
         body,
         headers: {
