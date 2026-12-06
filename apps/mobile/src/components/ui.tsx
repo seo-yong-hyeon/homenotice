@@ -37,6 +37,8 @@ export function AppText({
   const v = VARIANT_STYLE[variant];
   return (
     <Text
+      // iOS: 한국어를 단어 단위로 줄바꿈 (웹은 src/global.css)
+      lineBreakStrategyIOS="hangul-word"
       {...rest}
       style={[
         v,
@@ -106,7 +108,7 @@ export function Button({ label, kind = 'primary', icon, style, disabled, ...rest
         style,
       ]}>
       {icon && <Icon name={icon} size={22} color={fg} />}
-      <Text style={[styles.buttonLabel, { color: fg, fontSize: fs(FontSize.body) }]}>{label}</Text>
+      <Text lineBreakStrategyIOS="hangul-word" style={[styles.buttonLabel, { color: fg, fontSize: fs(FontSize.body) }]}>{label}</Text>
     </Pressable>
   );
 }
