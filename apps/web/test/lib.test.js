@@ -1,0 +1,148 @@
+// 운영자 웹의 서버 쪽 도우미 테스트 (실제 사이트·실제 DB 에 접속하지 않음)
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { parseSchoolInfo, toSchool, searchSchools } from "../lib/neis.js";
+import { createMemoryStore } from "../lib/store/memory.js";
+import { parseKeywords, applyCrawlResult } from "../lib/store/shared.js";
+import { isCronAuthorized } from "../lib/cron.js";
+import { boardLink, validateBoardChoice, explainError } from "../lib/boards.js";
+import { timeAgo, formatDate } from "../lib/format.js";
+
+const NEIS_SAMPLE = {
+  schoolInfo: [
+    { head: [{ list_total_count: 1 }, { RESULT: { CODE: "INFO-000", MESSAGE: "정상 처리되었습니다." } }] },
+    {
+      row: [
+        {
+          ATPT_OFCDC_SC_CODE: "K10", SD_SCHUL_CODE: "7852025", SCHUL_NM: "세연중학교", SCHUL_KND_SC_NM: "중학교",
+          LCTN_SC_NM: "강원특별자치도", JU_ORG_NM: "강원특별자치도태백교육지원청", ORG_RDNMA: "강원특별자치도 태백시 연지로33번길 26",
+          HMPG_ADRES: "seyeon.gwe.ms.kr",
+        },
+      ],
+    },
+  ],
+};
+
+test("나이스 응답을 학교 정보로 바꾼다", () => {
+  const { schools, total } = parseSchoolInfo(NEIS_SAMPLE);
+  assert.equal(total, 1);
+  assert.equal(schools[0].name, "세연중학교");
+  assert.equal(schools[0].neis_code, "7852025");
+  assert.equal(schools[0].homepage, "http://seyeon.gwe.ms.kr");
+});
+
+test("나이스: 결과 없음(INFO-200)은 빈 목록, 쓸모없는 홈페이지 주소는 비운다", () => {
+  assert.deepEqual(parseSchoolInfo({ RESULT: { CODE: "INFO-200", MESSAGE: "해당하는 데이터가 없습니다." } }), { schools: [], total: 0 });
+  assert.equal(toSchool({ HMPG_ADRES: "http://" }).homepage, "");
+  assert.throws(() => parseSchoolInfo({ RESULT: { CODE: "ERROR-290", MESSAGE: "인증키가 유효하지 않습니다." } }), /인증키/);
+});
+
+test("나이스 검색: 인증키가 없으면 5개만, 있으면 키를 붙여 요청", async () => {
+  const urls = [];
+  const fake = async (url) => {
+    urls.push(url);
+    return { ok: true, json: async () => NEIS_SAMPLE };
+  };
+  const r1 = await searchSchools("세연", { key: undefined, fetchImpl: fake });
+  assert.equal(r1.limited, true);
+  assert.match(urls[0], /pSize=5/);
+  assert.doesNotMatch(urls[0], /KEY=/);
+  const r2 = await searchSchools("세연", { key: "abc", fetchImpl: fake });
+  assert.equal(r2.limited, false);
+  assert.match(urls[1], /KEY=abc/);
+  const r3 = await searchSchools("세", { fetchImpl: fake });
+  assert.equal(r3.schools.length, 0, "한 글자는 검색하지 않음");
+  assert.equal(urls.length, 2);
+});
+
+test("제외 단어 정리", () => {
+  assert.deepEqual(parseKeywords(" 급식, 식단표 ,, 급식\n방과후"), ["급식", "식단표", "방과후"]);
+  assert.deepEqual(parseKeywords(""), []);
+});
+
+test("크론 비밀 값 확인", () => {
+  assert.equal(isCronAuthorized("Bearer s3cret", "s3cret"), true);
+  assert.equal(isCronAuthorized("Bearer wrong", "s3cret"), false);
+  assert.equal(isCronAuthorized(null, "s3cret"), false);
+  assert.equal(isCronAuthorized("Bearer ", ""), false, "비밀 값이 없으면 항상 거절");
+  assert.equal(isCronAuthorized("Bearer undefined", undefined), false);
+});
+
+const NURI = { host: "http://seyeon.gwe.ms.kr", boardId: "1234", menuId: "0401", sysId: "seyeon" };
+
+test("게시판 주소 만들기와 브라우저에서 온 설정 검사", () => {
+  assert.equal(boardLink("nuri", NURI), "http://seyeon.gwe.ms.kr/boardCnts/list.do?boardID=1234&m=0401&s=seyeon");
+  assert.deepEqual(validateBoardChoice("nuri", NURI).config, NURI);
+  assert.throws(() => validateBoardChoice("nope", NURI), /지원하지 않는/);
+  assert.throws(() => validateBoardChoice("nuri", { host: "x" }), /올바르지 않아요/);
+  assert.throws(() => validateBoardChoice("nuri", { ...NURI, extra: { a: 1 } }), /형식/);
+});
+
+test("오류 설명은 교사가 읽을 수 있는 말로", () => {
+  assert.match(explainError({ code: "ENOTFOUND", message: "getaddrinfo ENOTFOUND x" }).message, /주소를 찾을 수 없어요/);
+  assert.equal(explainError(new Error("그냥 오류")).message, "그냥 오류");
+});
+
+test("개발용 저장소: 등록 → 중복 확인 → 수집 기록 → 목록 요약 → 삭제", async () => {
+  const store = createMemoryStore({ persist: false });
+  const school = await store.createSchool({
+    school: { name: "세연중학교", homepage: "http://seyeon.gwe.ms.kr/", neis_code: "7852025" },
+    board: { platform: "nuri", config: NURI, exclude_keywords: ["급식"] },
+  });
+  assert.equal(school.status, "draft");
+  assert.ok(await store.findDuplicate({ neis_code: "7852025" }));
+  assert.ok(await store.findDuplicate({ homepage: "seyeon.gwe.ms.kr" }), "주소로도 중복을 찾는다");
+  await assert.rejects(store.createSchool({ school: { name: "또", homepage: "x", neis_code: "7852025" } }), /이미 등록/);
+
+  const full = await store.getSchool(school.id);
+  const board = full.boards[0];
+  assert.equal(board.baseline_done, false);
+  assert.deepEqual(board.exclude_keywords, ["급식"]);
+
+  const posts = [
+    { externalId: "3", title: "[가정통신문] 겨울방학 안내", url: "u3", category: "가정통신문" },
+    { externalId: "2", title: "급식 안내", url: "u2", notify: false },
+  ];
+  assert.equal(await store.recordCrawl(board.id, { ok: true, method: "rss", posts }), 2);
+  assert.equal(await store.recordCrawl(board.id, { ok: true, method: "rss", posts }), 0, "같은 글은 다시 저장하지 않음");
+  await store.recordCrawl(board.id, { ok: false, error: "시간 초과" });
+  await store.recordCrawl(board.id, { ok: false, error: "시간 초과" });
+
+  const [summary] = await store.listSchools();
+  assert.equal(summary.post_count, 2);
+  assert.equal(summary.latest_post.external_id, "3");
+  assert.equal(summary.fail_count, 2);
+  assert.equal(summary.last_error, "시간 초과");
+
+  const logs = await store.listCrawlLogs({ schoolId: school.id });
+  assert.equal(logs.length, 4);
+  assert.equal(logs[0].school_name, "세연중학교");
+  assert.equal((await store.listCrawlLogs({ onlyFailed: true })).length, 2);
+
+  await store.updateSchool(school.id, { status: "active", bogus: 1 });
+  assert.equal((await store.getSchool(school.id)).status, "active");
+  assert.equal((await store.getSchool(school.id)).bogus, undefined, "허용한 칸만 바꾼다");
+
+  await store.deleteSchool(school.id);
+  assert.equal((await store.listSchools()).length, 0);
+  assert.equal((await store.listCrawlLogs()).length, 0);
+});
+
+test("수집 결과 반영: 성공하면 실패 횟수 초기화", () => {
+  const b = { fail_count: 0 };
+  applyCrawlResult(b, { ok: false, error: "x" }, "t1");
+  applyCrawlResult(b, { ok: false, error: "y" }, "t2");
+  assert.equal(b.fail_count, 2);
+  applyCrawlResult(b, { ok: true, method: "list" }, "t3");
+  assert.equal(b.fail_count, 0);
+  assert.equal(b.last_success_at, "t3");
+  assert.equal(b.baseline_done, true);
+});
+
+test("시간 표시", () => {
+  const now = Date.parse("2026-12-07T12:00:00Z");
+  assert.equal(timeAgo(null), "아직 없음");
+  assert.equal(timeAgo("2026-12-07T11:58:00Z", now), "2분 전");
+  assert.equal(timeAgo("2026-12-07T09:00:00Z", now), "3시간 전");
+  assert.equal(formatDate("2026-12-04"), "12월 4일");
+});

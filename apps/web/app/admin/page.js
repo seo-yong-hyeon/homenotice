@@ -1,0 +1,112 @@
+import Link from "next/link";
+import { requireAdmin } from "@/lib/auth";
+import { getStore } from "@/lib/store";
+import { timeAgo, formatDate, formatDateTime, STATUS_LABEL, withoutCategory } from "@/lib/format";
+
+export const metadata = { title: "학교 목록" };
+export const dynamic = "force-dynamic";
+
+const FAIL_WARN = 3; // 연속 실패가 이만큼이면 빨간색
+
+export default async function AdminHome({ searchParams }) {
+  await requireAdmin();
+  const sp = await searchParams;
+  const schools = await getStore().listSchools();
+  const filter = ["active", "draft", "paused", "failing"].includes(sp?.f) ? sp.f : "all";
+  const count = (fn) => schools.filter(fn).length;
+  const isFailing = (s) => s.fail_count >= FAIL_WARN;
+  const shown = schools.filter((s) => filter === "all" || (filter === "failing" ? isFailing(s) : s.status === filter));
+
+  const tabs = [
+    ["all", "전체", schools.length],
+    ["active", "운영 중", count((s) => s.status === "active")],
+    ["draft", "시작 전", count((s) => s.status === "draft")],
+    ["paused", "중지", count((s) => s.status === "paused")],
+    ["failing", "확인 필요", count(isFailing)],
+  ];
+
+  return (
+    <>
+      <div className="page-head" style={{ marginTop: 8 }}>
+        <div>
+          <h1>학교 목록</h1>
+          <p>등록한 학교와 게시판 수집 상태를 한눈에 봐요.</p>
+        </div>
+        <Link href="/admin/schools/new" className="btn btn-primary">+ 학교 등록</Link>
+      </div>
+
+      {sp?.deleted && <p className="notice ok" role="status">학교를 삭제했어요.</p>}
+
+      <nav className="row" aria-label="상태로 거르기" style={{ marginBottom: 14 }}>
+        {tabs.map(([key, label, n]) => (
+          <Link
+            key={key}
+            href={key === "all" ? "/admin" : `/admin?f=${key}`}
+            className={`btn btn-sm${filter === key ? " btn-primary" : ""}`}
+            aria-current={filter === key ? "page" : undefined}
+          >
+            {label} <span style={{ opacity: 0.8 }}>{n}</span>
+          </Link>
+        ))}
+      </nav>
+
+      {schools.length === 0 ? (
+        <div className="card" style={{ textAlign: "center", padding: "48px 20px" }}>
+          <h2>아직 등록한 학교가 없어요</h2>
+          <p className="muted">학교 홈페이지 주소만 있으면 가정통신문 게시판을 자동으로 찾아 드려요.</p>
+          <Link href="/admin/schools/new" className="btn btn-primary">첫 학교 등록하기</Link>
+        </div>
+      ) : shown.length === 0 ? (
+        <p className="muted">이 조건에 맞는 학교가 없어요.</p>
+      ) : (
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>학교</th>
+                <th>상태</th>
+                <th>마지막 확인</th>
+                <th>연속 실패</th>
+                <th className="hide-sm">최근 글</th>
+              </tr>
+            </thead>
+            <tbody>
+              {shown.map((s) => (
+                <tr key={s.id}>
+                  <td style={{ minWidth: 160 }}>
+                    <Link href={`/admin/schools/${s.id}`} className="rowlink">{s.name}</Link>
+                    <div className="small muted">{[s.region, s.boards.map((b) => b.label).join(", ") || "게시판 없음"].filter(Boolean).join(" · ")}</div>
+                  </td>
+                  <td><span className={`badge ${s.status}`}>{STATUS_LABEL[s.status] || s.status}</span></td>
+                  <td title={s.last_checked_at ? formatDateTime(s.last_checked_at) : undefined} style={{ whiteSpace: "nowrap" }}>
+                    {timeAgo(s.last_checked_at)}
+                  </td>
+                  <td>
+                    {s.fail_count > 0 ? (
+                      <span className={`badge ${s.fail_count >= FAIL_WARN ? "bad" : "warn"}`} title={s.last_error || undefined}>{s.fail_count}회</span>
+                    ) : (
+                      <span className="muted">없음</span>
+                    )}
+                  </td>
+                  <td className="hide-sm" style={{ maxWidth: 360 }}>
+                    {s.latest_post ? (
+                      <>
+                        <a href={s.latest_post.url} target="_blank" rel="noreferrer" className="ellipsis" style={{ display: "block", color: "var(--text)" }}>
+                          {s.latest_post.category && <span className="chip">{s.latest_post.category}</span>}
+                          {withoutCategory(s.latest_post.title)}
+                        </a>
+                        <span className="small muted">{formatDate(s.latest_post.posted_at || s.latest_post.first_seen_at)} · 글 {s.post_count}개</span>
+                      </>
+                    ) : (
+                      <span className="muted small">아직 수집 전</span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </>
+  );
+}
