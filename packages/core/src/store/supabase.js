@@ -143,6 +143,13 @@ export function createSupabaseStore({ url, serviceRoleKey, client } = {}) {
       for (const part of chunk(tokens, IN_CHUNK)) check(await db.from("devices").delete().in("push_token", part), "기기 정리");
     },
 
+    async deleteCrawlLogsBefore(at) {
+      const iso = at instanceof Date ? at.toISOString() : at;
+      const res = await db.from("crawl_logs").delete({ count: "exact" }).lt("started_at", iso);
+      check(res, "수집 기록 정리");
+      return res.count ?? 0;
+    },
+
     async markNotified(postIds, at) {
       const iso = at instanceof Date ? at.toISOString() : at;
       for (const part of chunk(postIds, IN_CHUNK)) check(await db.from("posts").update({ notified_at: iso }).in("id", part), "알림 기록");

@@ -104,3 +104,13 @@ test("DB 오류는 무엇을 하다 났는지 알려 준다", async () => {
 test("주소와 키가 없으면 만들지 않는다", () => {
   assert.throws(() => createSupabaseStore({}), /SUPABASE_URL/);
 });
+
+test("오래된 수집 기록 지우기는 개수만 세어 돌려준다", async () => {
+  const client = fakeClient(() => ({ data: null, error: null, count: 42 }));
+  const n = await createSupabaseStore({ client }).deleteCrawlLogsBefore(new Date("2026-11-07T00:00:00Z"));
+  assert.equal(n, 42);
+  const q = client.queries[0];
+  assert.equal(q.table, "crawl_logs");
+  assert.deepEqual(has(q, "delete"), ["delete", { count: "exact" }]);
+  assert.deepEqual(has(q, "lt"), ["lt", "started_at", "2026-11-07T00:00:00.000Z"]);
+});

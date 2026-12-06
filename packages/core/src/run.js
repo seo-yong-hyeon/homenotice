@@ -9,11 +9,13 @@ import { crawlBoard } from "./crawl-board.js";
 import { pickDueBoards } from "./select.js";
 import { notifyNewPosts } from "./push.js";
 import { mapLimit, errorText } from "./util.js";
+import { pruneCrawlLogs, isMaintenanceHour } from "./maintenance.js";
 
 export const RUN_DEFAULTS = {
   limit: 10, // 한 번에 수집할 최대 게시판 수 (서버 함수 실행 시간 제한 안에 끝나도록)
   concurrency: 3, // 동시에 읽는 게시판 수
   statuses: ["active"], // 이 상태의 학교만 수집 (운영 시작 전 draft, 중지 paused 는 제외)
+  keepLogDays: 30, // 수집 기록 보관 날수. 한국 시간 새벽 4시대에 이보다 오래된 기록을 지움 (0 이면 안 지움)
 };
 
 /**
@@ -26,6 +28,7 @@ export const RUN_DEFAULTS = {
  * @param {number} [args.concurrency]
  * @param {string[]} [args.statuses]
  * @param {object} [args.crawlOptions] crawlBoard 의 options (recentDays 등)
+ * @param {number} [args.keepLogDays]
  * @param {(msg:string) => void} [args.log]
  */
 export async function runCrawl({
@@ -37,6 +40,7 @@ export async function runCrawl({
   concurrency = RUN_DEFAULTS.concurrency,
   statuses = RUN_DEFAULTS.statuses,
   crawlOptions = {},
+  keepLogDays = RUN_DEFAULTS.keepLogDays,
   log = () => {},
 } = {}) {
   if (!store) throw new Error("runCrawl: store 가 필요해요");
@@ -71,6 +75,16 @@ export async function runCrawl({
     }
   }
 
+  let prunedLogs = 0;
+  if (keepLogDays > 0 && isMaintenanceHour(startedAt)) {
+    try {
+      prunedLogs = await pruneCrawlLogs({ store, now, keepDays: keepLogDays });
+      if (prunedLogs) log(`오래된 수집 기록 ${prunedLogs}줄 정리`);
+    } catch (err) {
+      log(`수집 기록 정리 오류 - ${errorText(err)}`);
+    }
+  }
+
   const crawled = results.filter((r) => !r.skipped);
   return {
     startedAt: startedAt.toISOString(),
@@ -82,6 +96,7 @@ export async function runCrawl({
     newPosts: crawled.reduce((n, r) => n + (r.saved?.length || 0), 0),
     alerts: alerts.length,
     notify,
+    prunedLogs,
     boards: results.map((r) => ({
       boardId: r.boardId,
       ok: r.skipped ? null : r.ok,
