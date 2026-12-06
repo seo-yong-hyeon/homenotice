@@ -143,6 +143,21 @@ export function createSupabaseStore({ url, serviceRoleKey, client } = {}) {
       for (const part of chunk(tokens, IN_CHUNK)) check(await db.from("devices").delete().in("push_token", part), "기기 정리");
     },
 
+    async countSubscribers(schoolId) {
+      const count = async (role) => {
+        let q = db
+          .from("subscriptions")
+          .select(role ? "device_id, devices!inner(role)" : "device_id", { count: "exact", head: true })
+          .eq("school_id", schoolId);
+        if (role) q = q.eq("devices.role", role);
+        const res = await q;
+        check(res, "구독 기기 수");
+        return res.count ?? 0;
+      };
+      const [total, parent, student] = await Promise.all([count(null), count("parent"), count("student")]);
+      return { total, parent, student };
+    },
+
     async deleteCrawlLogsBefore(at) {
       const iso = at instanceof Date ? at.toISOString() : at;
       const res = await db.from("crawl_logs").delete({ count: "exact" }).lt("started_at", iso);

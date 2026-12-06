@@ -13,6 +13,7 @@
 //   listSubscribedDevices(schoolId)       [{ deviceId, pushToken }]
 //   deleteDevicesByTokens(tokens)         알림 토큰이 더 이상 쓸 수 없을 때 기기와 구독을 지움
 //   markNotified(postIds, at)
+//   countSubscribers(schoolId)           { total, parent, student } 구독 기기 수 (역할을 안 고른 기기는 total 에만)
 //   deleteCrawlLogsBefore(at)             at 보다 오래된 수집 기록 삭제, 지운 개수
 
 import { boardFromRow, boardPatchToRow, postToRow } from "./mapping.js";
@@ -145,6 +146,18 @@ export function createMemoryStore(seed = {}) {
       const gone = new Set(data.devices.filter((d) => set.has(d.push_token)).map((d) => d.id));
       data.devices = data.devices.filter((d) => !gone.has(d.id));
       data.subscriptions = data.subscriptions.filter((s) => !gone.has(s.device_id)); // on delete cascade
+    },
+
+    async countSubscribers(schoolId) {
+      const devices = data.subscriptions
+        .filter((s) => s.school_id === schoolId)
+        .map((s) => data.devices.find((d) => d.id === s.device_id))
+        .filter(Boolean);
+      return {
+        total: devices.length,
+        parent: devices.filter((d) => d.role === "parent").length,
+        student: devices.filter((d) => d.role === "student").length,
+      };
     },
 
     async deleteCrawlLogsBefore(at) {

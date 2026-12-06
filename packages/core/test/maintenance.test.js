@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { pruneCrawlLogs, isMaintenanceHour } from "../src/maintenance.js";
+import { pruneCrawlLogs, isMaintenanceHour, listBrokenBoards, subscriberStats } from "../src/maintenance.js";
 import { runCrawl } from "../src/run.js";
 import { createMemoryStore } from "../src/store/memory.js";
 import { fakeScraper, post, clock } from "./helpers.js";
@@ -37,4 +37,40 @@ test("runCrawl 은 새벽 4시대에만 기록을 정리한다", async () => {
   const r2 = await runCrawl({ store: night, scraper, now: clock("2026-12-06T19:00:00Z") }); // 04:00 KST
   assert.equal(r2.prunedLogs, 1);
   assert.equal(night.data.crawl_logs.length, 3);
+});
+
+test("고장 게시판: 연속 실패, 한 번도 못 읽음, 오래 성공 없음 — 심한 것부터", async () => {
+  const store = createMemoryStore({
+    schools: [{ id: "s1", name: "가" }, { id: "s2", name: "나", status: "paused" }],
+    boards: [
+      { id: "ok", school_id: "s1", platform: "nuri", config: {}, last_checked_at: "2026-12-07T00:00:00Z", last_success_at: "2026-12-07T00:00:00Z" },
+      { id: "fail5", school_id: "s1", platform: "nuri", config: {}, fail_count: 5, last_error: "인증서 오류", last_checked_at: "2026-12-07T00:00:00Z", last_success_at: "2026-12-01T00:00:00Z" },
+      { id: "never", school_id: "s1", platform: "nuri", config: {}, fail_count: 1, last_checked_at: "2026-12-07T00:00:00Z" },
+      { id: "stale", school_id: "s1", platform: "nuri", config: {}, fail_count: 1, last_checked_at: "2026-12-07T00:00:00Z", last_success_at: "2026-12-05T12:00:00Z" },
+      { id: "new", school_id: "s1", platform: "nuri", config: {} },
+      { id: "paused", school_id: "s2", platform: "nuri", config: {}, fail_count: 9 },
+    ],
+  });
+  const r = await listBrokenBoards({ store, now: () => new Date("2026-12-07T00:00:00Z") });
+  assert.deepEqual(r.map((x) => x.board.id), ["fail5", "never", "stale"]);
+  assert.equal(r[0].reason, "연속 5번 실패 — 인증서 오류");
+  assert.equal(r[1].reason, "한 번도 읽지 못함");
+  assert.equal(r[2].reason, "36시간째 성공 없음");
+});
+
+test("학교별 구독 기기 수(역할별)", async () => {
+  const store = createMemoryStore({
+    devices: [{ id: "d1", push_token: "a", role: "parent" }, { id: "d2", push_token: "b", role: "student" }, { id: "d3", push_token: "c" }],
+    subscriptions: [
+      { device_id: "d1", school_id: "s1" },
+      { device_id: "d2", school_id: "s1" },
+      { device_id: "d3", school_id: "s1" },
+      { device_id: "d1", school_id: "s2" },
+    ],
+  });
+  assert.deepEqual(await subscriberStats({ store, schoolIds: ["s1", "s2", "s3"] }), [
+    { schoolId: "s1", total: 3, parent: 1, student: 1 },
+    { schoolId: "s2", total: 1, parent: 1, student: 0 },
+    { schoolId: "s3", total: 0, parent: 0, student: 0 },
+  ]);
 });

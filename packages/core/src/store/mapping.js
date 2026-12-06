@@ -29,6 +29,8 @@ export function boardFromRow(row) {
     lastCheckedAt: row.last_checked_at ?? null,
     lastSuccessAt: row.last_success_at ?? null,
     failCount: row.fail_count ?? 0,
+    lastError: row.last_error ?? null,
+    lastMethod: row.last_method ?? null,
     createdAt: row.created_at ?? null,
   };
 }

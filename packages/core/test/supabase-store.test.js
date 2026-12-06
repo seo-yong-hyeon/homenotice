@@ -45,7 +45,7 @@ test("게시판 목록: 운영 중 학교를 붙여 읽고 camelCase 로 바꾼�
   assert.deepEqual(has(q, "eq"), ["eq", "enabled", true]);
   assert.deepEqual(boards[0], {
     id: "b0", schoolId: "s1", schoolName: "세연중학교", schoolStatus: "active", platform: "nuri", label: "가정통신문", config: {},
-    excludeKeywords: ["급식"], intervalMinutes: 10, enabled: true, baselineDone: true, lastCheckedAt: null, lastSuccessAt: null, failCount: 2, createdAt: null,
+    excludeKeywords: ["급식"], intervalMinutes: 10, enabled: true, baselineDone: true, lastCheckedAt: null, lastSuccessAt: null, failCount: 2, lastError: null, lastMethod: null, createdAt: null,
   });
 });
 
@@ -113,4 +113,13 @@ test("오래된 수집 기록 지우기는 개수만 세어 돌려준다", async
   assert.equal(q.table, "crawl_logs");
   assert.deepEqual(has(q, "delete"), ["delete", { count: "exact" }]);
   assert.deepEqual(has(q, "lt"), ["lt", "started_at", "2026-11-07T00:00:00.000Z"]);
+});
+
+test("구독 기기 수는 행을 받지 않고 개수만 센다(head)", async () => {
+  const client = fakeClient((q) => {
+    const role = q.calls.find((c) => c[0] === "eq" && c[1] === "devices.role")?.[2];
+    return { data: null, error: null, count: role === "parent" ? 7 : role === "student" ? 2 : 10 };
+  });
+  assert.deepEqual(await createSupabaseStore({ client }).countSubscribers("s1"), { total: 10, parent: 7, student: 2 });
+  assert.equal(has(client.queries[0], "select")[2].head, true);
 });
