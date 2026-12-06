@@ -61,6 +61,10 @@
 
 ## 추가로 만든 것
 (각 세션이 적는다)
+- [A] detect().note: 게시판을 못 찾은 까닭(로그인 전용 메뉴, PHP 홈페이지, 교육청 게시판만 있음)을 운영자에게 — `packages/scraper/src/index.js`
+- [A] 게시판 고르기 점수를 rank.js 로 통합, "가정&학생통신문"·"OO통신문" 도 인식 — `src/rank.js`
+- [A] 빈 게시판은 오류 대신 빈 목록, 끊긴 연결 1회 재시도, www 인증서 불일치·http 차단 시 주소 바로잡기 — `src/http.js`, `src/text.js`, `src/index.js`
+- [A] 로그인이 필요한 상세(광주·인천 일부)는 loginRequired:true (목록 날짜 사용) — 각 모듈
 
 ## 아침에 합치기 (사용자와 함께)
 - [ ] 각 브랜치 검토 후 `main` 에 병합, `npm install` 로 package-lock 정리
@@ -68,6 +72,11 @@
 - [ ] 트랙 C 앱의 가짜 데이터를 Supabase 로 교체
 
 ## 사용자 확인 필요
+- [A] 트랙 A 는 지시대로 `claude/scraper-egov-795a1f` 브랜치에 커밋(ROADMAP 의 feat/scraper-egov 이름과 다름)
+- [A] 광주 새 누리집 일부 학교(광덕고·고실초·각화초)는 가정통신문 메뉴가 로그인 회원 전용 → 학교에 공개 요청 필요
+- [A] 서울 역삼중·가재울고 등 일부 학교의 가정통신문 게시판이 회원 전용
+- [A] 미지원: 사립·자체 홈페이지(서울 경복초·계성초 등), 광주 일부 서버(HTTP 헤더 오류 HPE_INVALID_HEADER_TOKEN)
+- [A] PC 잠자기 방지 요청이 자동 승인에서 거절됨(작업은 계속함)
 - 새 Supabase 프로젝트 만들기 (지역: Northeast Asia - Seoul) → `001_init.sql` 실행
 - NEIS API 키를 `apps/web/.env.local` 에 넣기
 - Expo 계정, 앱 이름·아이콘, 구글/애플 개발자 등록
