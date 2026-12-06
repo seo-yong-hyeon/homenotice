@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
@@ -15,8 +16,8 @@ export default function OnboardingSchools() {
     setSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
 
   const finish = () => {
-    // onboarded 가 true 가 되면 _layout 의 Stack.Protected 가 알아서 홈으로 보낸다.
-    update({ schoolIds: selected, onboarded: true });
+    update({ schoolIds: selected });
+    router.push('/onboarding/notify');
   };
 
   return (
@@ -29,7 +30,7 @@ export default function OnboardingSchools() {
         onToggle={toggle}
         footer={
           <Button
-            label={selected.length ? `${selected.length}개 학교로 시작하기` : '학교를 골라 주세요'}
+            label={selected.length ? `${selected.length}개 학교 고르고 다음으로` : '학교를 골라 주세요'}
             disabled={!selected.length}
             onPress={finish}
           />

@@ -78,6 +78,7 @@ function Navigator() {
         <Stack.Protected guard={!prefs.onboarded}>
           <Stack.Screen name="onboarding/index" options={{ headerShown: false }} />
           <Stack.Screen name="onboarding/schools" options={{ title: '학교 고르기' }} />
+          <Stack.Screen name="onboarding/notify" options={{ title: '알림' }} />
         </Stack.Protected>
       </Stack>
     </ThemeProvider>
