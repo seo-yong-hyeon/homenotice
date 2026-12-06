@@ -200,3 +200,9 @@ test("광주 고실중: 가정통신문 메뉴가 로그인 전용이면 까닭�
   assert.match(egov.diagnose(html), /가정통신문.*로그인한 회원만/);
   assert.equal(egov.diagnose(fx("busan-namsan-main.html")), null);
 });
+
+test("부산 개금고: 메뉴 이름이 '가정&학생통신문' 이어도 찾는다", () => {
+  const [best] = egov.discover(fx("busan-kaekeum-main.html"), "http://school.busanedu.net/kaekeum-h/main.do");
+  assert.equal(best.label, "가정&학생통신문");
+  assert.equal(best.config.bbsId, "1022416");
+});

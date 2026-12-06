@@ -12,7 +12,7 @@
 //                   부산(data-path 속성), fn_fileDownload('키') 등 여러 방식
 import * as cheerio from "cheerio";
 import { cleanTitle, parseDate } from "../text.js";
-import { rankNoticeBoards } from "../rank.js";
+import { rankNoticeBoards, isNoticeLabel } from "../rank.js";
 
 export const id = "egov";
 export const label = "전자정부형 학교 홈페이지";
@@ -81,7 +81,7 @@ export function listBoards(html, pageUrl) {
       .filter(Boolean)
       .reverse();
     const prev = boards.get(config.bbsId);
-    const better = !prev || (!prev.label && label) || (label.includes("가정통신") && !prev.label.includes("가정통신"));
+    const better = !prev || (!prev.label && label) || (isNoticeLabel(label) && !isNoticeLabel(prev.label));
     if (better) boards.set(config.bbsId, { config, label, path: prev?.path?.length ? prev.path : path });
   });
   return [...boards.values()];

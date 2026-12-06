@@ -44,6 +44,7 @@ for (const site of sites) {
     }
     console.log(`  시스템: ${d.platform}   게시판 후보: ${d.candidates.map((c) => c.label + (c.path?.length ? `(${c.path.join(">")})` : "")).join(", ")}
   게시판 주소: ${urlOf(d.platform, d.candidates[0].config)}`);
+    if (d.note) console.log(`  ⚠ ${d.note}`);
     await show({ platform: d.platform, config: d.candidates[0].config });
   } catch (e) {
     console.log(`  ✖ 오류: ${e.code ? `[${e.code}] ` : ""}${e.message}`);

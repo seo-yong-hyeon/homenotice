@@ -7,8 +7,15 @@ const OFFICE = /교육청|교육지원청|공통/;
 /** 학교가 직접 쓰는 가정통신문: "가정통신문", "가정통신", "가정통신문(학교)", "학교 가정통신문" */
 const SCHOOL_OWN = /^(학교\s*)?가정\s*통신(문)?(\s*\(\s*학교(용)?\s*\))?$/;
 
+/** 가정통신문 게시판 이름: "가정통신문", "가정&학생통신문"(부산 개금고), "학부모 통신문", "안내장" 등 */
+const NOTICE = /가정.{0,6}통신|학부모\s*통신|안내장/;
+export const isNoticeLabel = (label) => NOTICE.test(label || "");
+
+/** 1위 후보가 이 점수보다 낮으면 학교 자체 게시판이 아닐 수 있다(교육청 공통 게시판 등) */
+export const WEAK_SCORE = 1;
+
 /**
- * 이름에 "가정통신"이 들어간 게시판만 골라 점수가 높은 순서(같으면 메뉴 순서)로 돌려준다.
+ * 이름이 가정통신문 게시판 같은 것만 골라 점수가 높은 순서(같으면 메뉴 순서)로 돌려준다.
  * @template {{label:string, path?:string[]}} T
  * @param {T[]} boards
  * @param {(b:T)=>number} [bonus] 시스템별 추가 점수
@@ -16,7 +23,7 @@ const SCHOOL_OWN = /^(학교\s*)?가정\s*통신(문)?(\s*\(\s*학교(용)?\s*\)
  */
 export function rankNoticeBoards(boards, bonus = () => 0) {
   return boards
-    .filter((b) => b.label.includes("가정통신"))
+    .filter((b) => isNoticeLabel(b.label))
     .map((b, order) => {
       let score = 1 + bonus(b);
       if (SCHOOL_OWN.test(b.label)) score += 2;

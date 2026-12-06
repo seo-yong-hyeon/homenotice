@@ -9,7 +9,7 @@
 // 학부모가 누를 "홈페이지 원문" 주소는 /{메뉴번호}/subMenu.do?bbsId=..&nttId=.. (브라우저에서 바로 그 글이 열림)
 import * as cheerio from "cheerio";
 import { cleanTitle, parseDate } from "../text.js";
-import { rankNoticeBoards } from "../rank.js";
+import { rankNoticeBoards, isNoticeLabel } from "../rank.js";
 
 export const id = "seoul";
 export const label = "서울 학교 홈페이지";
@@ -58,7 +58,7 @@ export function listBoards(html, pageUrl) {
       .reverse();
     const prev = menus.get(m[1]);
     // 위 메뉴(예: "학교소식")가 첫 하위 메뉴와 같은 주소를 쓰는 경우가 있어, 가정통신 이름을 우선한다
-    const better = !prev || (!prev.label && label) || (label.includes("가정통신") && !prev.label.includes("가정통신"));
+    const better = !prev || (!prev.label && label) || (isNoticeLabel(label) && !isNoticeLabel(prev.label));
     if (better) menus.set(m[1], { config: { host: page.origin, menuNo: m[1] }, label, path });
   });
   return [...menus.values()].filter((b) => b.label);

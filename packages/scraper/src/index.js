@@ -14,6 +14,7 @@ import * as usm from "./platforms/usm.js";
 import * as xboard from "./platforms/xboard.js";
 import { createSession } from "./http.js";
 import { splitCategory, isExcluded } from "./text.js";
+import { WEAK_SCORE } from "./rank.js";
 
 // 순서가 중요하다: 앞의 것부터 matches() 를 확인한다. seoul 은 메뉴 모양만 보므로 맨 뒤.
 export const PLATFORMS = { [nuri.id]: nuri, [egov.id]: egov, [usm.id]: usm, [xboard.id]: xboard, [seoul.id]: seoul };
@@ -78,7 +79,11 @@ export async function detect(homepage) {
         candidates,
         boards: p.listBoards ? p.listBoards(page.text, page.url) : [],
         // 후보가 없을 때 운영자에게 보여 줄 까닭 (예: 로그인해야 열리는 메뉴)
-        note: candidates.length ? null : (p.diagnose?.(page.text, page.url) ?? null),
+        note: !candidates.length
+          ? (p.diagnose?.(page.text, page.url) ?? null)
+          : candidates[0].score < WEAK_SCORE
+            ? `학교 자체 가정통신문 게시판을 못 찾아 "${candidates[0].label}" 을(를) 골랐어요. 교육청 공통·돌봄 게시판일 수 있으니 확인해 주세요.`
+            : null,
       };
     }
   }

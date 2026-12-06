@@ -7,7 +7,7 @@
 // 작성일이 "26.12.04" 처럼 두 자리 연도로 나온다.
 import * as cheerio from "cheerio";
 import { cleanTitle, parseDate } from "../text.js";
-import { rankNoticeBoards } from "../rank.js";
+import { rankNoticeBoards, isNoticeLabel } from "../rank.js";
 
 export const id = "usm";
 export const label = "울산·전북·충북 학교 홈페이지";
@@ -64,7 +64,7 @@ export function listBoards(html, pageUrl) {
       .filter(Boolean)
       .reverse();
     const prev = menus.get(m[2]);
-    const better = !prev || (!prev.label && label) || (label.includes("가정통신") && !prev.label.includes("가정통신"));
+    const better = !prev || (!prev.label && label) || (isNoticeLabel(label) && !isNoticeLabel(prev.label));
     if (better) menus.set(m[2], { config: { host: page.origin, site: m[1], menu: m[2] }, label, path });
   });
   return [...menus.values()].filter((b) => b.label);
