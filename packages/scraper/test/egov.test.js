@@ -171,3 +171,24 @@ test("게시판 주소를 직접 붙여 넣으면 전자정부형으로 알아�
   );
   assert.equal(egov.configFromUrl("https://school.busanedu.net/p-namsan-m/main.do"), null);
 });
+
+test("전남 강진대구중: 첫 화면 '가정통신문 더보기 MORE' 버튼 글자를 메뉴 이름에서 뗀다", () => {
+  const list = egov.discover(fx("jeonnam-gjdaegu-main.html"), "https://gjdaegu.jge.ms.kr/gjdaegu_ms/main.do?sysId=gjdaegu_ms");
+  assert.deepEqual(list.map((b) => b.label), ["가정통신문", "가정통신문(교육청)"]);
+  const config = list[0].config;
+  assert.deepEqual(config, { host: "https://gjdaegu.jge.ms.kr", site: "gjdaegu_ms", mi: "64904", bbsId: "64904" });
+  const posts = egov.parseList(fx("jeonnam-gjdaegu-list.html"), config);
+  assert.equal(posts.length, 10);
+  const d = egov.parseView(fx("jeonnam-gjdaegu-view.html"), config);
+  assert.equal(d.postedAt, "2026-12-02");
+  assert.equal(d.attachments.length, 1);
+});
+
+test("광주 각화중: 목록은 공개, 상세는 로그인 화면으로 보냄 → 로그인 화면으로 알아본다", () => {
+  const [best] = egov.discover(fx("gwangju-gakhwa-main.html"), "https://ngakhwa.jge.ms.kr/gakhwa_ms/main.do");
+  const posts = egov.parseList(fx("gwangju-gakhwa-list.html"), best.config);
+  assert.equal(posts.length, 10);
+  assert.ok(posts.every((p) => p.postedAt), "작성일은 목록에서 얻는다");
+  assert.ok(egov.isLoginPage(fx("gwangju-gakhwa-view.html")));
+  assert.ok(!egov.isLoginPage(fx("busan-namsan-view.html")));
+});

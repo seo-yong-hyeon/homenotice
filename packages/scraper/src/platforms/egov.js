@@ -43,7 +43,12 @@ export const boardUrl = (c) => `${c.host}/${c.site}/na/ntt/selectNttList.do?mi=$
 export const viewUrl = (c, sn) => `${c.host}/${c.site}/na/ntt/selectNttInfo.do?mi=${c.mi}&bbsId=${c.bbsId}&nttSn=${sn}`;
 
 /** 메뉴 글자 정리: "가정통신문(새창열림)" → "가정통신문" */
-const menuText = (s) => cleanTitle(s).replace(/\(?새\s*창\s*(열림)?\)?$/, "").trim();
+/** 메뉴 글자 정리: "가정통신문(새창열림)", "가정통신문 더보기MORE"(전남 첫 화면의 더보기 버튼) → "가정통신문" */
+const menuText = (s) =>
+  cleanTitle(s)
+    .replace(/\(?새\s*창\s*(열림)?\)?$/, "")
+    .replace(/\s*(더\s*보기|MORE|more|\+)+\s*$/, "")
+    .trim();
 
 /**
  * 첫 화면 메뉴에 있는 이 학교의 게시판 전부 (운영자가 직접 고를 때 보여 줄 목록).
@@ -220,5 +225,14 @@ export async function fetchPosts(session, config) {
 export async function fetchDetail(session, config, post) {
   const r = await session.get(post.url || viewUrl(config, post.externalId));
   if (r.status !== 200) throw new Error(`상세 화면 응답 ${r.status}`);
+  if (isLoginPage(r.text)) return { postedAt: null, title: null, attachments: [], loginRequired: true };
   return parseView(r.text, config);
+}
+
+/**
+ * 목록은 공개인데 글을 열면 통합 로그인으로 보내는 학교(광주)가 있다.
+ * 이때 상세는 비워 두고 loginRequired 로 알린다(작성일은 목록의 것을 쓰면 된다).
+ */
+export function isLoginPage(html) {
+  return html.length < 4000 && /location\.href\s*=\s*["'][^"']*login/i.test(html);
 }
