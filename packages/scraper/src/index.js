@@ -5,12 +5,16 @@
 //   fetchPostDetail(board, id) 글 하나 → 작성일, 첨부파일
 //
 // 새 게시판 시스템을 지원하려면 platforms/ 에 파일을 하나 만들고 아래 PLATFORMS 에 넣으면 된다.
-// 각 플랫폼은 { id, label, matches(html), discover(html,url), fetchPosts(session,config), fetchDetail(session,config,id) } 를 가진다.
+// 각 플랫폼은 { id, label, matches(html), discover(html,url), listBoards(html,url), configFromUrl(url), boardUrl(config),
+//               fetchPosts(session,config), fetchDetail(session,config,post) } 를 가진다.
 import * as nuri from "./platforms/nuri.js";
+import * as egov from "./platforms/egov.js";
+import * as seoul from "./platforms/seoul.js";
 import { createSession } from "./http.js";
 import { splitCategory, isExcluded } from "./text.js";
 
-export const PLATFORMS = { [nuri.id]: nuri };
+// 순서가 중요하다: 앞의 것부터 matches() 를 확인한다. seoul 은 메뉴 모양만 보므로 맨 뒤.
+export const PLATFORMS = { [nuri.id]: nuri, [egov.id]: egov, [seoul.id]: seoul };
 export { createSession } from "./http.js";
 export * from "./text.js";
 
@@ -41,7 +45,14 @@ export function boardFromUrl(url) {
 export async function detect(homepage) {
   const session = createSession();
   const start = normalizeHomepage(homepage);
-  let page = await session.get(start, { followScript: true });
+  let page;
+  try {
+    page = await session.get(start, { followScript: true });
+  } catch (e) {
+    // http 를 막아 둔 학교(예: 대구)가 있어, 주소에 http 를 넣었거나 생략했으면 https 로 한 번 더 시도
+    if (!start.startsWith("http://")) throw e;
+    page = await session.get(start.replace(/^http:/, "https:"), { followScript: true });
+  }
   // 누리집은 / 가 짧은 이동 페이지이고 실제 첫 화면은 /main.do
   if (!Object.values(PLATFORMS).some((p) => p.matches(page.text))) {
     try {

@@ -1,0 +1,220 @@
+// 전자정부형 학교 홈페이지 게시판 (na/ntt/selectNttList.do)
+// 확인된 지역: 부산, 대구, 경기, 경북, 제주 (세종·경남도 같은 주소 모양)
+//
+// 게시판 하나는 { host, site, mi, bbsId } 로 정해진다.
+//   목록: {host}/{site}/na/ntt/selectNttList.do?mi=..&bbsId=..
+//   상세: {host}/{site}/na/ntt/selectNttInfo.do?mi=..&bbsId=..&nttSn=..
+// site 는 주소의 첫 칸(예: school.busanedu.net/p-namsan-m 의 p-namsan-m). 한 서버에 여러 학교가 함께 있다.
+//
+// 지역마다 화면 모양이 조금씩 다르다.
+//   목록의 글 링크: 부산은 <a href="selectNttInfo.do?nttSn=..">, 나머지는 <a class="nttInfoBtn" data-id="..">
+//   상세의 첨부파일: 링크(<a href>), RAONK/DEXT5 업로더(AddUploadedFile), xFreeUploader(fileAttachAddTxt),
+//                   부산(data-path 속성), fn_fileDownload('키') 등 여러 방식
+import * as cheerio from "cheerio";
+import { cleanTitle, parseDate } from "../text.js";
+
+export const id = "egov";
+export const label = "전자정부형 학교 홈페이지";
+
+/** 이 홈페이지가 전자정부형인가 */
+export function matches(html) {
+  return /\/na\/ntt\/selectNttList\.do/.test(html);
+}
+
+/** 게시판 목록(또는 상세) 주소 → 게시판 설정. 아니면 null */
+export function configFromUrl(url) {
+  let u;
+  try {
+    u = new URL(String(url).replace(/&amp;/g, "&"));
+  } catch {
+    return null;
+  }
+  const m = /^\/([^/]+)\/na\/ntt\/selectNtt(?:List|Info)\.do$/.exec(u.pathname);
+  if (!m) return null;
+  const mi = u.searchParams.get("mi");
+  const bbsId = u.searchParams.get("bbsId");
+  return mi && bbsId ? { host: u.origin, site: m[1], mi, bbsId } : null;
+}
+
+export const boardUrl = (c) => `${c.host}/${c.site}/na/ntt/selectNttList.do?mi=${c.mi}&bbsId=${c.bbsId}`;
+export const viewUrl = (c, sn) => `${c.host}/${c.site}/na/ntt/selectNttInfo.do?mi=${c.mi}&bbsId=${c.bbsId}&nttSn=${sn}`;
+
+/** 메뉴 글자 정리: "가정통신문(새창열림)" → "가정통신문" */
+const menuText = (s) => cleanTitle(s).replace(/\(?새\s*창\s*(열림)?\)?$/, "").trim();
+
+/**
+ * 첫 화면 메뉴에 있는 이 학교의 게시판 전부 (운영자가 직접 고를 때 보여 줄 목록).
+ * 교육청 등 다른 사이트로 가는 게시판은 뺀다. path 는 위 메뉴 이름들(예: ["초등돌봄교실"]).
+ * @returns {{config:{host,site,mi,bbsId}, label:string, path:string[]}[]}
+ */
+export function listBoards(html, pageUrl) {
+  const $ = cheerio.load(html);
+  const page = new URL(pageUrl);
+  const site = page.pathname.split("/")[1] || null;
+  const boards = new Map();
+  $("a[href*='selectNttList.do']").each((_, el) => {
+    const a = $(el);
+    let config;
+    try {
+      config = configFromUrl(new URL((a.attr("href") || "").replace(/&amp;/g, "&"), page).href);
+    } catch {
+      return;
+    }
+    if (!config || config.host !== page.origin) return;
+    if (site && site !== "main.do" && config.site !== site) return;
+    const label = menuText(a.text() || a.attr("title") || a.find("img").attr("alt") || "");
+    // 위 메뉴 이름: 이 링크를 감싼 li 들의 첫 번째 링크 글자
+    const path = a
+      .parents("li")
+      .slice(1)
+      .toArray()
+      .map((li) => menuText($(li).children("a").first().text()))
+      .filter(Boolean)
+      .reverse();
+    const prev = boards.get(config.bbsId);
+    const better = !prev || (!prev.label && label) || (label.includes("가정통신") && !prev.label.includes("가정통신"));
+    if (better) boards.set(config.bbsId, { config, label, path: prev?.path?.length ? prev.path : path });
+  });
+  return [...boards.values()];
+}
+
+/** 이 메뉴 아래에 있으면 학부모 전체용 가정통신문이 아닐 가능성이 큼 */
+const SIDE_MENU = /돌봄|방과후|유치원|특수|급식|보건|도서|학급|동아리|늘봄|운동부/;
+
+/**
+ * 첫 화면 메뉴에서 가정통신문 게시판 후보를 찾는다. 점수가 높은 순서(같으면 메뉴 순서).
+ * @returns {{config:object, label:string, path:string[], score:number}[]}
+ */
+export function discover(html, pageUrl) {
+  return listBoards(html, pageUrl)
+    .filter((b) => b.label.includes("가정통신"))
+    .map((b, order) => {
+      let score = 1;
+      if (/^가정통신(문)?$/.test(b.label)) score += 2;
+      if (/교육청|교육지원청|공통/.test(b.label)) score -= 2;
+      if (b.path.some((p) => SIDE_MENU.test(p)) || SIDE_MENU.test(b.label)) score -= 2;
+      return { ...b, score, order };
+    })
+    .sort((a, b) => b.score - a.score || a.order - b.order)
+    .map(({ order, ...b }) => b);
+}
+
+/** 목록 화면 HTML → 글 목록 */
+export function parseList(html, config) {
+  const $ = cheerio.load(html);
+  const posts = [];
+  const seen = new Set();
+  $("tbody tr").each((_, tr) => {
+    const row = $(tr);
+    const a = row.find("a[href*='nttSn='], a.nttInfoBtn[data-id], a[data-id][onclick*='Ntt']").first();
+    if (!a.length) return;
+    const sn = /nttSn=(\d+)/.exec(a.attr("href") || "")?.[1] || a.attr("data-id");
+    if (!/^\d+$/.test(sn || "") || seen.has(sn)) return;
+    seen.add(sn);
+    const cells = row.find("td").toArray().map((td) => $(td).text().replace(/\s+/g, " ").trim());
+    const date = cells.map(parseDate).find(Boolean) || null;
+    posts.push({
+      externalId: sn,
+      title: cleanTitle(a.text()),
+      url: viewUrl(config, sn),
+      postedAt: date,
+      pinned: /공지/.test(cells[0] || "") || row.find("td.noti, .notice").length > 0,
+    });
+  });
+  return posts;
+}
+
+/** 스크립트 안의 주석(// … , /* … *\/)을 지운다. 주석 처리된 옛 첨부파일 코드를 읽지 않으려고 */
+function stripJsComments(js) {
+  return js.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+}
+
+/** 상세 화면 HTML → 작성일, 전체 제목, 첨부파일 */
+export function parseView(html, config) {
+  const $ = cheerio.load(html);
+  const host = config.host;
+
+  // 작성일: <li><strong>등록일</strong> 2026.11.30</li> 또는 <th>등록일</th><td>..</td>
+  let postedAt = null;
+  $("li").each((_, li) => {
+    const label = $(li).children("strong, span, em").first().text().trim();
+    if (!postedAt && /^(등록일|작성일)$/.test(label)) postedAt = parseDate($(li).text());
+  });
+  $("th").each((_, th) => {
+    if (!postedAt && /^(등록일|작성일)$/.test($(th).text().trim())) postedAt = parseDate($(th).next("td").text());
+  });
+
+  let title = cleanTitle($(".bbs_ViewA h3, .bbs_ViewA h4").first().text());
+  if (!title) title = cleanTitle($("th.title").first().text());
+  if (!title) {
+    $("th").each((_, th) => {
+      if (!title && $(th).text().trim() === "제목") title = cleanTitle($(th).next("td").text());
+    });
+  }
+
+  const attachments = [];
+  const seen = new Set();
+  const add = (name, path) => {
+    name = cleanTitle(name || "");
+    if (!name || !path) return;
+    let url;
+    try {
+      url = new URL(path.replace(/&amp;/g, "&"), host).href;
+    } catch {
+      return;
+    }
+    if (seen.has(url)) return;
+    seen.add(url);
+    attachments.push({ name, url });
+  };
+
+  // 1) 평범한 링크 (제주 등) / fn_fileDownload('키')
+  $(".bbsV_atchmnfl a, .bbsV_file a, .file a, .fileimg a").each((_, el) => {
+    const a = $(el);
+    const href = a.attr("href") || "";
+    const name = a.text();
+    if (/미리\s*보기|바로\s*보기|다운로드\s*$/.test(name.trim()) && !/\.\w{2,4}\s*$/.test(name.trim())) return;
+    const key = /fn_fileDownload\(\s*'([^']+)'/.exec(href + (a.attr("onclick") || ""))?.[1];
+    if (key) add(name, `/common/nttFileDownload.do?fileKey=${key}`);
+    else if (href && !/^javascript:|^#/.test(href)) add(name, href);
+  });
+  // 2) 부산: <li class="nttKuploadFile" data-nm=".." data-path="..">
+  $("[data-nm][data-path]").each((_, el) => add($(el).attr("data-nm"), $(el).attr("data-path")));
+  // 3) 업로더에 넣는 자바스크립트 (주석 처리된 줄은 무시)
+  const scripts = $("script")
+    .toArray()
+    .map((s) => stripJsComments($(s).html() || ""))
+    .join("\n");
+  const q = `'([^']*)'|"([^"]*)"`;
+  // DEXT5/RAONK: AddUploadedFile(키, 이름, 경로, 크기, ...)
+  for (const m of scripts.matchAll(new RegExp(`AddUploadedFile\\(\\s*(?:${q})\\s*,\\s*(?:${q})\\s*,\\s*(?:${q})`, "g"))) {
+    add(m[3] ?? m[4], m[5] ?? m[6]);
+  }
+  // xFreeUploader: fileAttachAddTxt(이름, 경로, ...)
+  for (const m of scripts.matchAll(new RegExp(`fileAttachAddTxt\\(\\s*(?:${q})\\s*,\\s*(?:${q})`, "g"))) {
+    add(m[1] ?? m[2], m[3] ?? m[4]);
+  }
+  return { postedAt, title: title || null, attachments };
+}
+
+/**
+ * 게시판의 최신 글(첫 페이지만)을 읽는다.
+ * @returns {Promise<{method:'list', posts:object[]}>}
+ */
+export async function fetchPosts(session, config) {
+  const r = await session.get(boardUrl(config));
+  if (r.status !== 200) throw new Error(`목록 화면 응답 ${r.status}`);
+  const posts = parseList(r.text, config);
+  if (!posts.length) {
+    if (/로그인|권한이 없/.test(r.text) && !/<tbody/.test(r.text)) throw new Error("회원만 볼 수 있는 게시판이에요");
+    throw new Error("목록에서 글을 하나도 찾지 못했어요 (홈페이지 구조가 바뀌었을 수 있어요)");
+  }
+  return { method: "list", posts };
+}
+
+/** 글 하나의 상세 정보. post 는 fetchPosts 가 돌려준 글({externalId, url}) */
+export async function fetchDetail(session, config, post) {
+  const r = await session.get(post.url || viewUrl(config, post.externalId));
+  if (r.status !== 200) throw new Error(`상세 화면 응답 ${r.status}`);
+  return parseView(r.text, config);
+}

@@ -73,6 +73,8 @@ export function discover(html, pageUrl) {
     .sort((a, b) => b.score - a.score);
 }
 
+export const boardUrl = (c) =>
+  `${c.host}/boardCnts/list.do?boardID=${c.boardId}&m=${c.menuId}&s=${c.sysId}`;
 const listUrl = (c) => `${c.host}/boardCnts/list.do?boardID=${c.boardId}&m=${c.menuId}&s=${c.sysId}`;
 const rssUrl = (c) => `${c.host}/${c.sysId}/${c.menuId}/board/${c.boardId}/rss.do`;
 export const viewUrl = (c, seq) => `${c.host}/boardCnts/view.do?boardID=${c.boardId}&boardSeq=${seq}&lev=0&m=${c.menuId}&s=${c.sysId}`;

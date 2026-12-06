@@ -31,14 +31,14 @@ export class FetchError extends Error {
   }
 }
 
-/** 요청 한 번(리다이렉트 따라가지 않음) */
-function requestOnce(url, { headers, timeout }) {
+/** 요청 한 번(리다이렉트 따라가지 않음). body 가 있으면 POST */
+function requestOnce(url, { headers, timeout, body }) {
   return new Promise((resolve, reject) => {
     const u = new URL(url);
     const mod = u.protocol === "https:" ? https : http;
-    const req = mod.get(
+    const req = mod.request(
       u,
-      { agent: u.protocol === "https:" ? httpsAgent : httpAgent, headers, timeout },
+      { method: body ? "POST" : "GET", agent: u.protocol === "https:" ? httpsAgent : httpAgent, headers, timeout },
       (res) => {
         const chunks = [];
         res.on("data", (c) => chunks.push(c));
@@ -48,6 +48,7 @@ function requestOnce(url, { headers, timeout }) {
     );
     req.on("timeout", () => req.destroy(new FetchError("시간 초과", { code: "TIMEOUT", url })));
     req.on("error", (e) => reject(e instanceof FetchError ? e : new FetchError(e.message, { code: e.code, url })));
+    req.end(body);
   });
 }
 
@@ -110,22 +111,27 @@ export function createSession({ timeout = DEFAULT_TIMEOUT } = {}) {
    * GET 요청. HTTP 리다이렉트를 따라가고, followScript 가 켜져 있으면 자바스크립트 이동도 따라간다.
    * @returns {Promise<{status:number, url:string, text:string}>}
    */
-  async function get(url, { followScript = false } = {}) {
+  async function get(url, { followScript = false, form = null } = {}) {
     let current = new URL(url);
+    // form 이 있으면 첫 요청만 POST(화면이 자바스크립트로 목록을 불러오는 학교용). 리다이렉트 뒤에는 GET.
+    let body = form ? new URLSearchParams(form).toString() : undefined;
     for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
       const res = await requestOnce(current.href, {
         timeout,
+        body,
         headers: {
           "User-Agent": USER_AGENT,
           Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
           "Accept-Language": "ko-KR,ko;q=0.9",
           "Accept-Encoding": "gzip, deflate, br",
           ...(cookieHeader(current) ? { Cookie: cookieHeader(current) } : {}),
+          ...(body ? { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8", "Content-Length": Buffer.byteLength(body) } : {}),
         },
       });
       storeCookies(current, res.headers["set-cookie"]);
       if (res.status >= 300 && res.status < 400 && res.headers.location) {
         current = new URL(res.headers.location, current);
+        body = undefined;
         continue;
       }
       const text = decodeText(decompress(res.body, res.headers["content-encoding"]), res.headers["content-type"]);
@@ -141,5 +147,8 @@ export function createSession({ timeout = DEFAULT_TIMEOUT } = {}) {
     throw new FetchError("리다이렉트가 너무 많아요", { code: "TOO_MANY_REDIRECTS", url });
   }
 
-  return { get };
+  /** 폼 POST (form: {이름: 값}). 응답 모양은 get 과 같다. */
+  const post = (url, form) => get(url, { form });
+
+  return { get, post };
 }

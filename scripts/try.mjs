@@ -2,7 +2,9 @@
 //   npm run try -- seyeon.gwe.ms.kr
 //   npm run try -- seyeon.gwe.ms.kr bomoonms.djsch.kr nonsan.cnems.kr
 //   게시판 주소를 직접 넣어도 됨: npm run try -- "http://dslove.cnees.kr/boardCnts/list.do?boardID=213406&m=0201&s=dslove"
-import { detect, fetchBoard, fetchPostDetail, boardFromUrl } from "@homenotice/scraper";
+import { detect, fetchBoard, fetchPostDetail, boardFromUrl, PLATFORMS } from "@homenotice/scraper";
+
+const urlOf = (platform, config) => PLATFORMS[platform].boardUrl?.(config) ?? JSON.stringify(config);
 
 async function show(board) {
   const { method, posts } = await fetchBoard(board);
@@ -34,10 +36,11 @@ for (const site of sites) {
     }
     if (!d.candidates.length) {
       console.log(`  ✖ ${d.platform} 형식인데 "가정통신" 이름의 메뉴가 없어요. 메뉴의 게시판들:`);
-      for (const b of d.boards.slice(0, 15)) console.log(`     - ${b.label || "(이름 없음)"}  ${b.config.host}/boardCnts/list.do?boardID=${b.config.boardId}&m=${b.config.menuId}&s=${b.config.sysId}`);
+      for (const b of d.boards.slice(0, 15)) console.log(`     - ${b.label || "(이름 없음)"}  ${urlOf(d.platform, b.config)}`);
       continue;
     }
-    console.log(`  시스템: ${d.platform}   게시판 후보: ${d.candidates.map((c) => `${c.label}(${c.config.boardId})`).join(", ")}`);
+    console.log(`  시스템: ${d.platform}   게시판 후보: ${d.candidates.map((c) => c.label + (c.path?.length ? `(${c.path.join(">")})` : "")).join(", ")}
+  게시판 주소: ${urlOf(d.platform, d.candidates[0].config)}`);
     await show({ platform: d.platform, config: d.candidates[0].config });
   } catch (e) {
     console.log(`  ✖ 오류: ${e.code ? `[${e.code}] ` : ""}${e.message}`);
