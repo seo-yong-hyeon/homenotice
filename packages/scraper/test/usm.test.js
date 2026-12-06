@@ -99,3 +99,13 @@ test("울산 남목고: 글이 없는 게시판은 오류가 아니라 빈 목�
   const notBoard = { get: async (url) => ({ status: 200, url, text: "<html><body>학교 소개</body></html>" }) };
   await assert.rejects(usm.fetchPosts(notBoard, config), /찾지 못했어요/);
 });
+
+test("전북 가천초: 영문 메뉴 코드(MABAEBC)와 index.do / view/번호.do 주소", () => {
+  const [best] = usm.discover(fx("jeonbuk-kacheon-main.html"), "https://school.jbedu.kr/kacheon/index.do");
+  assert.deepEqual(best.config, { host: "https://school.jbedu.kr", site: "kacheon", menu: "MABAEBC" });
+  const posts = usm.parseList(fx("jeonbuk-kacheon-list.html"), best.config);
+  assert.ok(posts.length >= 10);
+  assert.equal(posts[0].url, "https://school.jbedu.kr/kacheon/MABAEBC/view/7007809.do");
+  assert.ok(posts.every((p) => p.postedAt));
+  assert.deepEqual(boardFromUrl("https://school.jbedu.kr/kacheon/MABAEBC/index.do").config, best.config);
+});

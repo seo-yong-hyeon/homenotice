@@ -12,7 +12,9 @@ import { rankNoticeBoards, isNoticeLabel } from "../rank.js";
 export const id = "usm";
 export const label = "울산·전북·충북 학교 홈페이지";
 
-const MENU_HREF = /href=["']\/[\w-]+\/M\d{2,}\/?["']/;
+// 메뉴 코드는 숫자(M010302) 또는 영문(MABAEBC, 전북 일부)이고, 주소 끝에 index.do 가 붙는 학교도 있다
+const MENU_HREF = /href=["'](?:https?:\/\/[^/"']+)?\/[\w-]+\/M[0-9A-Z]{2,}\/?(?:index\.do)?["']/;
+const MENU_PATH = /^\/([\w-]+)\/(M[0-9A-Z]{4,})\/?(?:index\.do)?$/;
 
 /** 이 홈페이지가 메뉴코드형인가 */
 export function matches(html) {
@@ -27,7 +29,7 @@ export function configFromUrl(url) {
   } catch {
     return null;
   }
-  const m = /^\/([\w-]+)\/(M\d{4,})(?:\/(?:list|view\/\d+)?)?\/?$/.exec(u.pathname);
+  const m = /^\/([\w-]+)\/(M[0-9A-Z]{4,})(?:\/(?:index\.do|list(?:\.do)?|view\/\d+(?:\.do)?)?)?\/?$/.exec(u.pathname);
   return m ? { host: u.origin, site: m[1], menu: m[2] } : null;
 }
 
@@ -53,7 +55,13 @@ export function listBoards(html, pageUrl) {
   const menus = new Map();
   $("a[href]").each((_, el) => {
     const a = $(el);
-    const m = /^\/([\w-]+)\/(M\d{4,})\/?$/.exec(a.attr("href") || "");
+    let target;
+    try {
+      target = new URL(a.attr("href") || "", page);
+    } catch {
+      return;
+    }
+    const m = target.origin === page.origin ? MENU_PATH.exec(target.pathname) : null;
     if (!m || (site && m[1] !== site)) return;
     const label = cleanTitle(a.text() || a.attr("title") || "");
     const path = a
@@ -91,7 +99,8 @@ export function parseList(html, config) {
     posts.push({
       externalId: no,
       title: cleanTitle(a.text()),
-      url: viewUrl(config, no),
+      // 학교가 쓰는 주소 모양 그대로(…/view/123 또는 …/view/123.do)
+      url: new URL((a.attr("href") || "").replace(/\?$/, ""), config.host).href,
       postedAt: parseShortDate(dateCell) || cells.map(parseShortDate).find(Boolean) || null,
       pinned: row.hasClass("tch-ann") || /공지/.test(cells[0] || ""),
     });
