@@ -1,0 +1,133 @@
+// Expo 푸시 알림 발송
+//
+//   createExpoPush({ fetch, accessToken })  → { send(messages) } : Expo 서버에 100개씩 묶어 보낸다
+//   notifyNewPosts({ store, push, alerts }) : 새 글을 학교별로 묶어 구독 기기에 알림 → 무효 토큰 정리 → notified_at 기록
+//
+// Expo 응답의 표(ticket)는 보낸 메시지 순서와 같다. status:"error" 이고 details.error 가 "DeviceNotRegistered" 이면
+// 앱이 지워졌거나 알림 권한이 꺼진 기기이므로 기기 정보를 지운다.
+
+import { chunk } from "./util.js";
+
+export const EXPO_PUSH_URL = "https://exp.host/--/api/v2/push/send";
+export const EXPO_BATCH_SIZE = 100;
+
+/**
+ * @param {object} [opts]
+ * @param {typeof fetch} [opts.fetch] 테스트에서는 가짜 fetch 를 넣는다
+ * @param {string} [opts.accessToken] Expo 계정의 "푸시 보안" 을 켠 경우에만 필요 (EXPO_ACCESS_TOKEN)
+ * @param {string} [opts.url]
+ */
+export function createExpoPush({ fetch: fetchImpl = globalThis.fetch, accessToken, url = EXPO_PUSH_URL } = {}) {
+  return {
+    /**
+     * @param {{to:string, title?:string, body?:string, data?:object}[]} messages
+     * @returns {Promise<{tickets:object[], invalidTokens:string[], errors:string[]}>}
+     *   tickets[i] 는 messages[i] 의 결과. 묶음 하나가 통째로 실패하면 그 묶음의 표는 {status:"error", message} 로 채운다.
+     */
+    async send(messages) {
+      const tickets = [];
+      const invalidTokens = [];
+      const errors = [];
+      for (const batch of chunk(messages, EXPO_BATCH_SIZE)) {
+        let batchTickets;
+        try {
+          const res = await fetchImpl(url, {
+            method: "POST",
+            headers: {
+              accept: "application/json",
+              "accept-encoding": "gzip, deflate",
+              "content-type": "application/json",
+              ...(accessToken ? { authorization: `Bearer ${accessToken}` } : {}),
+            },
+            body: JSON.stringify(batch),
+          });
+          const json = await res.json().catch(() => null);
+          if (!res.ok || !Array.isArray(json?.data)) {
+            const why = json?.errors?.map((e) => e.message).join(", ") || `HTTP ${res.status}`;
+            throw new Error(`Expo 발송 실패: ${why}`);
+          }
+          batchTickets = json.data;
+        } catch (err) {
+          errors.push(String(err?.message || err));
+          batchTickets = batch.map(() => ({ status: "error", message: String(err?.message || err) }));
+        }
+        batch.forEach((m, i) => {
+          const t = batchTickets[i] || { status: "error", message: "응답에 결과가 없음" };
+          tickets.push(t);
+          if (t.status === "error" && t.details?.error === "DeviceNotRegistered") invalidTokens.push(m.to);
+        });
+      }
+      return { tickets, invalidTokens, errors };
+    },
+  };
+}
+
+/** Expo 푸시 토큰 모양인가 (ExponentPushToken[...] / ExpoPushToken[...]) */
+export function isExpoPushToken(token) {
+  return /^Expo(nent)?PushToken\[[^\]]+\]$/.test(String(token || ""));
+}
+
+/**
+ * 학교 하나의 새 글들 → 알림 문구. 한 번에 여러 개면 하나로 묶는다(알림 폭탄 방지).
+ * @param {{name?:string}} school
+ * @param {{id, title, url, schoolId}[]} posts
+ */
+export function buildMessage(school, posts) {
+  const name = school?.name || "학교";
+  const first = posts[0];
+  if (posts.length === 1) {
+    return {
+      title: `${name} 가정통신문`,
+      body: first.title,
+      data: { type: "post", schoolId: first.schoolId, postId: first.id, url: first.url },
+    };
+  }
+  return {
+    title: `${name} 가정통신문 ${posts.length}건`,
+    body: `${first.title} 외 ${posts.length - 1}건`,
+    data: { type: "posts", schoolId: first.schoolId, postIds: posts.map((p) => p.id) },
+  };
+}
+
+/**
+ * @param {object} args
+ * @param {object} args.store
+ * @param {{send:Function}} args.push createExpoPush() 결과
+ * @param {{id, schoolId, schoolName?, title, url}[]} args.alerts crawlBoard 결과의 alerts 를 모은 것 (schoolName 이 붙어 있으면 문구에 사용)
+ * @param {() => Date} [args.now]
+ * @returns {Promise<{schools:number, devices:number, sent:number, failed:number, removedTokens:number, notifiedPosts:number, errors:string[]}>}
+ */
+export async function notifyNewPosts({ store, push, alerts, now = () => new Date() }) {
+  const summary = { schools: 0, devices: 0, sent: 0, failed: 0, removedTokens: 0, notifiedPosts: 0, errors: [] };
+  const bySchool = new Map();
+  for (const a of alerts) {
+    if (!bySchool.has(a.schoolId)) bySchool.set(a.schoolId, []);
+    bySchool.get(a.schoolId).push(a);
+  }
+  for (const [schoolId, posts] of bySchool) {
+    summary.schools++;
+    const devices = (await store.listSubscribedDevices(schoolId)).filter((d) => isExpoPushToken(d.pushToken));
+    summary.devices += devices.length;
+    const msg = buildMessage({ name: posts[0].schoolName }, posts);
+    const messages = devices.map((d) => ({ to: d.pushToken, sound: "default", priority: "high", channelId: "default", ...msg }));
+    let ok = true;
+    if (messages.length) {
+      const { tickets, invalidTokens, errors } = await push.send(messages);
+      const sent = tickets.filter((t) => t.status === "ok").length;
+      summary.sent += sent;
+      summary.failed += tickets.length - sent;
+      summary.errors.push(...errors);
+      if (invalidTokens.length) {
+        await store.deleteDevicesByTokens(invalidTokens);
+        summary.removedTokens += invalidTokens.length;
+      }
+      // 묶음이 전부 통신 오류로 실패했으면 notified_at 을 남기지 않는다(나중에 다시 보낼 수 있게)
+      ok = sent > 0 || errors.length === 0;
+    }
+    if (ok) {
+      await store.markNotified(posts.map((p) => p.id), now());
+      summary.notifiedPosts += posts.length;
+    }
+  }
+  return summary;
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@homenotice/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "가정통신문 수집·저장·알림 핵심 로직 (수집 서버에서 사용)",
+  "exports": {
+    ".": "./src/index.js",
+    "./memory": "./src/store/memory.js",
+    "./supabase": "./src/store/supabase.js"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "@homenotice/scraper": "0.1.0",
+    "@supabase/supabase-js": "2.119.2"
+  }
+}
