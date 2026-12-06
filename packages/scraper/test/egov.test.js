@@ -44,6 +44,20 @@ const cases = [
     config: { host: "https://school.jje.go.kr", site: "gosan", mi: "103470", bbsId: "114643" },
     first: { externalId: "40787517", postedAt: "2026-12-05" },
   },
+  {
+    name: "세종 고운중",
+    file: "sejong-gowoon",
+    page: "https://gowoon.sjedums.kr/gowoon-m/main.do?sso=ok",
+    config: { host: "https://gowoon.sjedums.kr", site: "gowoon-m", mi: "7866", bbsId: "4490" },
+    first: { externalId: "202977", title: "이응패스 종료에 따른 모두의카드 전환 홍보", postedAt: "2026-12-03" },
+  },
+  {
+    name: "경남 가조중",
+    file: "gyeongnam-gajo",
+    page: "https://gajo-m.gne.go.kr/gajo-m/main.do",
+    config: { host: "https://gajo-m.gne.go.kr", site: "gajo-m", mi: "129926", bbsId: "110343" },
+    first: { externalId: "100674633", title: "교복 지원 정책 개선을 위한 설문조사 안내", postedAt: "2026-11-26" },
+  },
 ];
 
 for (const c of cases) {
@@ -125,6 +139,23 @@ test("상세 화면: 제주(평범한 링크 첨부, 미리보기 링크는 제�
     {
       name: "학부모용 학교폭력 예방교육 '어울림 더하기' 콘텐츠 활용 안내.pdf",
       url: "https://www.jje.go.kr/board/download.jje?boardId=BBS_0000840&dataSid=1488860&fileSid=1426787",
+    },
+  ]);
+});
+
+test("상세 화면: 세종·경남(fileKey 링크, 이름 뒤 '(다운로드 : N회)' 는 뗀다)", () => {
+  const sj = egov.parseView(fx("sejong-gowoon-view.html"), cases[5].config);
+  assert.equal(sj.postedAt, "2026-12-03");
+  assert.deepEqual(sj.attachments.map((a) => a.name), [
+    "세종특별자치시 대중교통과_대중교통비 지원제도 변경 안내(청소년용).hwpx",
+    "세종특별자치시 대중교통과_리플릿(어플설치하기).png",
+  ]);
+  assert.equal(sj.attachments[0].url, "https://gowoon.sjedums.kr/common/nttFileDownload.do?fileKey=a1b30886416b23d0dfe0ecee7c654474");
+  const gn = egov.parseView(fx("gyeongnam-gajo-view.html"), cases[6].config);
+  assert.deepEqual(gn.attachments, [
+    {
+      name: "가정통신문(교복지원 정책개선을 위한 설문조사 안내).hwp",
+      url: "https://gajo-m.gne.go.kr/common/nttFileDownload.do?fileKey=2cf8f52475a7098e735b60b3d50cc6b4",
     },
   ]);
 });

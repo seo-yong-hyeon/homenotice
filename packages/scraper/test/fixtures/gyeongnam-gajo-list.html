@@ -1,0 +1,2434 @@
+
+
+
+<!DOCTYPE html>
+<html lang="ko">
+	<head>
+		<meta charset="utf-8">
+		
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		<meta name="Robots" content="noindex,follow"/>
+		<meta name="format-detection" content="telephone=no, address=no, email=no" />
+		<meta property="og:type" content="website"/>
+		
+			
+			
+				<meta property="og:title" content="경상남도 학교통합홈페이지"/>
+				<meta property="og:description" content="경상남도교육청 가조중학교 홈페이지입니다."/>
+			
+		
+		<meta property="og:url" content="https://gajo-m.gne.go.kr"/>
+		<meta name="referrer" content="strict-origin-when-cross-origin">
+		<link rel="icon" href="/favicon/gajo-m.ico" type="image/x-icon">
+		<link rel="shortcut icon" href="/favicon/gajo-m.ico" type="image/x-icon">
+		
+		
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		
+		
+			
+			
+				<link href="/css/sch/web/common/print.css" rel="stylesheet" type="text/css" media="print"/>
+				
+		
+		
+		
+			
+			
+			
+			
+				
+			
+		
+		
+<script>
+//메뉴 스크랩 등록
+function menuScrpIns() {
+	var mi = '129926';
+	var path = window.location.pathname;
+	if(mi == "" || mi == null){
+		alert("메뉴를 인식할 수 없습니다. \n올바른 메뉴인지 확인해주십시오.");
+	} else {
+		$.ajax({
+			type : "POST",
+			dataType : "json",
+			data : {
+				mi : mi,
+				path : path,
+			},
+			url : "/gajo-m/mp/menu/insertMenuScrpInfo.do",
+			success : function(result){
+				if(result.resultAt == 'L'){
+					alert("로그인 정보가 없습니다. \n다시 로그인한 후 이용해 주세요.");
+				} else if(result.resultAt == 'D'){
+					alert("해당 메뉴는 이미 스크랩이 되어 있습니다. \n스크랩된 메뉴는 마이페이지에서 확인하실 수 있습니다.");
+				} else if(result.resultAt == 'N'){
+					alert("오류가 발생하였습니다. \n관리자에게 문의하십시오.");
+				} else if(result.resultAt == 'Y') {
+					alert("스크랩 되었습니다. \n추가된 메뉴는 마이페이지에서 확인하실 수 있습니다.");
+				}
+			},
+			error : function(result){
+				alert("오류가 발생하였습니다. \n관리자에게 문의하십시오.");
+			}
+		});
+	}
+}
+</script>
+
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0">
+        <title>가조중학교</title>    
+        <meta name="keywords" content="가조중학교">
+		<meta name="description" content="가조중학교 홈페이지에 오신 것을 환영합니다. ">
+        <link href="/css/sch/web/gajo-m/common.css" rel="stylesheet">
+        <link href="/css/sch/web/gajo-m/sub.css" rel="stylesheet">
+        <link href="/css/sch/web/gajo-m/layout.css" rel="stylesheet">
+        <link href="/css/sch/web/gajo-m/con_common.css" rel="stylesheet">
+        <link href="/css/sch/web/common/sub.css" rel="stylesheet">
+        <link href="/css/sch/co/na/ntt.css" rel="stylesheet">
+        <link href="/css/sch/com/jquery/jquery-ui.min.css" rel="stylesheet" />
+        <script type="text/javascript" src="/js/sch/html5shiv.js"></script>
+		<script type="text/javascript" src="/js/sch/jquery.min.js"></script>
+		<script type="text/javascript" src="/js/sch/jquery-ui.min.js"></script>
+        <script type="text/javascript" src="/js/sch/jquery.form.min.js"></script>
+		<script type="text/javascript" src="/js/sch/jquery.easing.1.3.js"></script>
+		<script type="text/javascript" src="/js/sch/jquery.bpopup.min.js"></script>
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="/js/sch/web/common/common.js"></script>
+<script src="/js/sch/web/common/common_search.js"></script>
+
+<script type="text/javascript" src="/js/sch/common.js?v=20260922_1"></script>
+
+
+<link href="/css/sch/web/common/common_header.css" rel="stylesheet">
+<link href="/css/sch/web/common/common_footer.css" rel="stylesheet">
+<link href="/css/sch/web/common/common_style.css" rel="stylesheet">
+<link href="/css/sch/com/jquery/jquery-ui.min.css" rel="stylesheet" />
+<link href="/css/sch/web/common/schl_con_common.css" rel="stylesheet">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 영상정보처리 지침-->
+<!-- 흰색 -->
+
+
+
+
+<!-- 빨강색 -->
+
+
+
+<!-- 노란색 -->
+
+
+<!-- 주황색 -->
+
+
+<!--초록색 -->
+
+
+<!--파랑 -->
+
+
+
+
+<!--흰색 -->
+
+<!-- 전체 흰색 -->
+
+
+<!--갈색 -->
+
+
+<!-- 이메일주소무단수집거부 -->
+
+<!--파란색 -->
+
+
+
+
+
+<!-- <script type="text/javascript" src="/js/sch/jquery.tm.horizon.js"></script> -->
+
+
+
+
+
+	<link href="/css/sch/web/common/template/00120/00120_login_admin.css" rel="stylesheet"/>
+	<link href="/css/sch/web/common/template/00120/00120_logout.css" rel="stylesheet"/>
+	<link href="/css/sch/web/common/template/00120/00120_common.css" rel="stylesheet"/>
+	
+	
+	<link href="/css/sch/web/gajo-m/page_view.css" rel="stylesheet"/>
+
+<link rel="stylesheet" href="/css/sch/co/lo/common.css" media="all"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="text/javascript" src="/js/sch/web/common/oncontextmenu.js"></script>
+
+<script type="text/javascript" src="/js/sch/web/common/noOpenerReferrer.js"></script>
+
+
+
+	<script>
+	<!-- 페이시 실행시 넷퍼넬 액션 적용 -->
+// 	$(document).ready(function(){
+// 		goAction('schhome'); //  관리자에서 추가한 액션명 입력 (넷퍼넬관리자에서 등록한 액션명 으로 변경처리 필요)
+// 	});
+	
+// 	function goAction(aid){
+// 		var dp = document.getElementById("debug_print");
+// 		var frm = document.ftest;
+		
+// 		NetFunnel_Action({action_id:aid,use_mobile_ui:"true", skin_id:"default"},{
+// 			success:function(ev,ret){
+// 			//실제 제어하고자 했던 Business Logic을 호출하시면 됩니다.
+// 				var msg = "success:"
+// 					+",code="+ret.code
+// 					+",key="+ret.data.key
+// 					+",ip="+ret.data.ip
+// 					+",port="+ret.data.port
+// 					+",nnext="+ret.data.nnext
+// 					+",nwait="+ret.data.nwait
+// 					+",tps="+ret.data.tps
+// 					+",ttl="+ret.data.ttl;
+// 				/* dp.innerHTML += "<br>"+msg; */
+// 			}
+// 		});
+		
+// 	}	
+	
+	</script>
+<!-- //넷퍼널 js --> 
+		
+
+<!-- 구글번역  -->
+
+	<link href="/css/sch/com/googleTranslate.css" rel="stylesheet">
+	
+	<script type="text/javascript">
+	function googleTranslateElementInit() {
+	new google.translate.TranslateElement({pageLanguage: 'ko', includedLanguages: 'ko,en,vi,zh-CN,tl,ja,ru,th,mn', layout: google.translate.TranslateElement.InlineLayout.SIMPLE, autoDisplay: false, multilanguagePage: true}, 'google_translate_element');
+	}
+	</script>
+	<!-- 한국어,베트남어,중국,필리핀,일본,러시아,태국,몽골 -->
+	
+	<script type="text/javascript">
+	function getTranslateCookie() {
+	    return document.cookie
+	        .split(';')
+	        .map(v => v.trim())
+	        .filter(v => v.startsWith("googtrans="))
+	        .map(v => v.split('=')[1])
+	        .pop() || "";
+	}
+	
+	function deleteAllGoogleCookies() {
+	    var paths = ['', '/', '/gajo-m', '/gajo-m/na', '/gajo-m/na/ntt'];
+	    paths.forEach(p => {
+	        document.cookie = "googtrans=; path=" + p + "; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+	    });
+	}
+	
+	//웹빌더가 아닌 기존 누리집의 PC/모바일 버전 보기 html을 footer에 동적으로 생성한다.
+	function appendToggleViewBtn() {
+		if('N' === "Y"){
+			return;
+		}
+		
+		const boxFooter = document.querySelector(".box_footer");
+		
+		if(!boxFooter){
+			
+		}else{
+			const btn = document.createElement("button");
+	        btn.id = "toggleViewBtn";
+	        btn.textContent = "PC버전 보기";
+	        
+	        boxFooter.appendChild(btn);
+	        
+            const script = document.createElement("script");
+            script.type = "text/javascript";
+            script.src = "/js/sch/web/common/view.js";
+            script.onload = ()=> {
+                if (typeof ViewModeManager === "function") {
+                	ViewModeManager();
+                }else{
+                }
+            };
+            
+            boxFooter.appendChild(script);
+			
+		}
+		
+	}
+
+	var translateSe = "";
+	var translateArray = translateSe.split(",");
+	var translateAt = 'N';
+	var menuTranslateAt = 'Y'
+		$(function () {
+			var language = getTranslateCookie();
+			if (language === "/ko/ko") {
+		        deleteAllGoogleCookies();
+		    }
+			
+			let html = "";
+			html += '<div id="header-top">';
+			html += '  <div class="container">';
+			html += '    <!-- 배너 -->';
+			html += '    <p class="gov-info notranslate" translate="no"><img src="/static/image/common/eg_logo.png" alt="eg(전자정부)" />이 누리집은 대한민국 공식 전자정부 누리집입니다.</p>';
+			html += '    <span class="lang_atte" style="display: none">다국어 번역 서비스는 구글 웹사이트 번역 기능을 이용하므로 오역이 있을 수 있습니다.</span>';
+			
+			if(translateAt === "Y" && (!menuTranslateAt || menuTranslateAt.trim() === "") || (translateAt === "Y" && menuTranslateAt === "Y")){
+				html += '    <!-- 구글 번역 -->';
+				html += '    <div id="google_translate_elementA">';
+				html += '      <div id="google_translate_element"></div>';
+				html += '      <div id="langs">';
+				html += '        <span class="lang">';
+				html += '          <img src="/images/sch/00_common/con_com/ico_lang.png" alt="번역서비스" />';
+				html += '          <select name="transSel" id="transSel" class="transSel notranslate" aria-label="번역서비스 - 번역 언어를 선택해주세요">';
+				html += '            <option value="한국어" data="0">한국어</option>';
+
+				if (translateArray.includes("en")) {
+				  html += '            <option value="영어" data="4">영어(English)</option>';
+				}
+				if (translateArray.includes("vi")) {
+				  html += '            <option value="베트남어" data="3">베트남어(Tiếng Việt)</option>';
+				}
+				if (translateArray.includes("zh-CN")) {
+				  html += '            <option value="중국어" data="6">중국어(中文)</option>';
+				}
+				if (translateArray.includes("tl")) {
+				  html += '            <option value="필리핀어" data="8">필리핀어(Filipino)</option>';
+				}
+				if (translateArray.includes("ja")) {
+				  html += '            <option value="일본어" data="5">일본어(日本語)</option>';
+				}
+				if (translateArray.includes("ru")) {
+				  html += '            <option value="러시아어" data="1">러시아어(Русский)</option>';
+				}
+				if (translateArray.includes("th")) {
+				  html += '            <option value="태국어" data="7">태국어(แบบไทย)</option>';
+				}
+				if (translateArray.includes("mn")) {
+				  html += '            <option value="몽골어" data="2">몽골어(Монгол)</option>';
+				}
+
+				html += '          </select>';
+				html += '        </span>';
+				html += '      </div>';
+				html += '    </div>';
+			}
+			
+			html += '  </div>';
+			html += '</div>';
+			
+			if('N' === "Y"){
+				$("header.forTemplate.forPC").before(html);
+			}else{
+				var sysId = 'gajo-m';
+				if(sysId == "dreameon" || sysId == "help") {
+					$("#header").before(html);
+				} else {
+					$(".area_header").before(html);
+				}
+			}
+			
+			// 현재 구글 번역 언어로 select 자동 선택
+			var currentLang = getCookie("googtrans");
+			var langCode = "ko";
+
+			if (currentLang) {
+			    var parts = currentLang.split("/");
+			    langCode = parts[parts.length - 1];
+			}
+
+			var codeToName = {
+			    "ko": "한국어",
+			    "en": "영어",
+			    "vi": "베트남어",
+			    "zh-CN": "중국어",
+			    "tl": "필리핀어",
+			    "ja": "일본어",
+			    "ru": "러시아어",
+			    "th": "태국어",
+			    "mn": "몽골어"
+			};
+
+			$("[name=transSel]").val(codeToName[langCode]);
+			
+			//추가
+			function waitForTranslateIframe(callback) {
+			    const check = setInterval(function() {
+			        const frame = $('.VIpgJd-ZVi9od-xl07Ob-OEVmcd:first');
+			        if (frame.length > 0 && frame.contents().find('a span.text').length > 0) {
+			            clearInterval(check);
+			            callback(frame);
+			        }
+			    }, 300);
+			}
+			//추가
+	
+			$("[name=transSel]").change(function(e) {
+				var transVal = this.value;
+				
+				if(transVal != ""){
+					e.preventDefault();
+					var placement = $("[name=transSel] option:selected").attr("data");
+					if(placement != 0 ){
+						$(".lang_atte").show();
+					}else{
+						$(".lang_atte").hide();
+					}
+					
+					// iframe 준비될 때까지 기다렸다가 클릭
+			        waitForTranslateIframe(function() {
+						var lang_num = $("[name=transSel] option").length;
+						var $frame = $('.VIpgJd-ZVi9od-xl07Ob-OEVmcd:first');
+						var langs = $('.VIpgJd-ZVi9od-xl07Ob-OEVmcd:first').contents().find('a span.text');
+					 	if(langs.length != lang_num) placement = Number(placement)+1;
+						langs.eq(placement).click();
+						
+						// 번역 통계
+						$.ajax({
+							type : "POST",
+							dataType : "json",
+							url : "/gajo-m/st/translate/insertTranslateInfo.do",
+							data : { sysId : "gajo-m",
+								     transTy : transVal
+								   },
+							success : function(data) {
+							},
+							error : function(data) {
+							}
+						});
+			        });
+					
+					return false;
+				}
+			});
+			
+			if('N' !== "Y"){
+				appendToggleViewBtn();
+			}
+		})
+	</script>
+
+<!-- 푸터 링크 색상/폰트 클래스 -->
+<style>
+/* ========================
+   푸터 링크 색상 클래스
+   .footer_link    : 일반 템플릿
+   .footer-link-group : 웹빌더 템플릿
+======================== */
+
+/* 색상 */
+.footer_link li a.pc_red,   .footer-link-group li a.pc_red,
+.footer_link li strong.pc_red, .footer-link-group li strong.pc_red   { color: #e33d65 !important; } /* 빨간 */
+.footer_link li a.pc_blue,  .footer-link-group li a.pc_blue,
+.footer_link li strong.pc_blue,.footer-link-group li strong.pc_blue  { color: #155eb6 !important; } /* 파란 */
+.footer_link li a.pc_navy,  .footer-link-group li a.pc_navy,
+.footer_link li strong.pc_navy,.footer-link-group li strong.pc_navy  { color: #17335a !important; } /* 남색 */
+.footer_link li a.pc_org,   .footer-link-group li a.pc_org,
+.footer_link li strong.pc_org, .footer-link-group li strong.pc_org   { color: #f58220 !important; } /* 오렌지 */
+.footer_link li a.pc_black, .footer-link-group li a.pc_black,
+.footer_link li strong.pc_black,.footer-link-group li strong.pc_black { color: #000    !important; } /* 검정 */
+.footer_link li a.pc_green, .footer-link-group li a.pc_green,
+.footer_link li strong.pc_green,.footer-link-group li strong.pc_green { color: #34a210 !important; } /* 초록 */
+.footer_link li a.pc_mint,  .footer-link-group li a.pc_mint,
+.footer_link li strong.pc_mint,.footer-link-group li strong.pc_mint  { color: #00b0a0 !important; } /* 민트 */
+.footer_link li a.pc_white, .footer-link-group li a.pc_white,
+.footer_link li strong.pc_white,.footer-link-group li strong.pc_white { color: #fff    !important; } /* 흰색 */
+
+/* 폰트 굵기/크기 (기본 500, 기본 14px) */
+.footer_link li .f_weightB, .footer-link-group li .f_weightB { font-weight: 700 !important; }
+.footer_link li .fs16,      .footer-link-group li .fs16      { font-size: 16px  !important; }
+.footer_link li .fs18,      .footer-link-group li .fs18      { font-size: 18px  !important; }
+.footer_link li .fs20,      .footer-link-group li .fs20      { font-size: 20px  !important; }
+</style>
+
+
+	</head>
+    <body>
+        
+
+
+
+
+<iframe name="filterCheckIframe" id="filterCheckIframe" title="필터체크용아이프레임" style="display:none;width:0px;height:0px;"></iframe>
+<input id="filterCheck1"  type="hidden" value="ready"/>
+<input id="filterCheck2" type="hidden" value="ready"/>
+<input id="filterCheck3" type="hidden" value="ready"/>
+<input id="filterCheck4" type="hidden" value="ready"/>
+<input id="filterCheck5" type="hidden" value="ready"/>
+
+    <!-- 리스트 팝업 헤더 -->
+
+    
+
+
+			<!-- 리스트 팝업  -->
+
+		
+			<!-- /리스트 팝업  -->
+    <!-- //리스트 팝업 헤더 -->
+    
+    
+    
+    	<!-- 바로가기 -->
+        <div id="skipArea">
+            <a href="#gnb">메인메뉴 바로가기</a> 
+            <a href="#container">본문으로 바로가기</a>
+        </div>
+        <!-- //바로가기 -->
+        <div id="wrap">
+        	<!-- header  -->
+            
+
+
+
+			<div class="area_header"> 
+				<!-- 헤더 -->
+				<header>
+					<!-- 웹로고 -->
+					<h1>
+<a href='/gajo-m/main.do' target='_self'><img src='/images/sch/schl/gajo-m/common/logo.png' alt='가조중학교' /></a>
+</h1>
+					<!-- 웹로고 -->
+					
+					<!-- 웹 검색 -->
+					<div class="box_search_0">
+<form name="siteSearchForm" method="POST" action="https://search.gne.go.kr/sch/front/Search.jsp" target="_blank">
+<label for="qt" class="hid">검색</label>
+<input type="hidden" id="reqSysId" name="sysId" value='gajo-m'/>
+<input type="hidden" id="dNm_w" class="dNm" name="dNm" value='gajo-m.gne.go.kr'/>
+<input type="text" placeholder="검색어를 입력해주세요" id="qt" name="qt" title="검색">
+<button><span>검색 새창 열림</span></button>
+</form>
+</div>
+
+					<!-- //웹 검색 -->
+					
+					<!-- 로그인체크 -->
+					
+					
+					<!-- //로그인체크 -->					
+					
+					<div class="top_menu">
+					
+						<ul>
+							<li><a title="홈" href="/gajo-m/main.do">홈</a></li>
+
+                            
+                            	<li><a href="/sso/business.jsp" onclick="NetFunnel_Action({action_id:'schhome'}, '/sso/business.jsp');return false;" title="로그인">로그인</a></li>
+
+                            
+                            
+							<li><a href="/gajo-m/sitemap.do" title="사이트맵">사이트맵</a></li>
+<li><a href="https://dreameon.gne.go.kr/dreameon/main.do" title="꿈e온 새 창으로 이동" target="_blank">꿈e온</a></li>
+
+						</ul>
+					</div>
+					<div id="web"> 
+						<!--START-->
+						<nav id="webNavi">
+							<ul id="gnb">
+							<li class="mNavi" data-id="114234"><a href="/gajo-m/gt/grt/selectGrtView.do?mi=114235"  >학교소개</a>
+								<ul class="box">
+									<li data-id="114235"><a href="/gajo-m/gt/grt/selectGrtView.do?mi=114235"  >교직원인사말</a>
+									<li data-id="114236"><a href="/gajo-m/hm/hist/selectHistList.do?mi=114236"  >학교연혁</a>
+									<li data-id="129905"><a href="/gajo-m/ss/schulSymbol/selectSongSymbolInfo.do?mi=129905"  >학교상징</a>
+									<li data-id="129906"><a href="/gajo-m/cm/cntnts/cntntsView.do?mi=129906&cntntsId=6984"  >학교현황</a>
+									<li data-id="129910"><a href="/gajo-m/cm/cntnts/cntntsView.do?mi=129910&cntntsId=6985"  >교육목표</a>
+									<li data-id="129913"><a href="/gajo-m/jo/jobshare/selectJobShareView.do?mi=129913"  >교직원소개</a>
+									<li data-id="129915"><a href="/gajo-m/lm/location/view.do?mi=129915"  >찾아오시는 길</a>
+									<li data-id="558408"><a href="/gajo-m/common/schlState.do?mi=558408"  >학교알리미</a>
+								</ul>
+							</li>
+							<li class="mNavi" data-id="129917"><a href="/gajo-m/sv/schdulView/schdulCalendarView.do?mi=129924"  >학교소식</a>
+								<ul class="box">
+									<li data-id="129924"><a href="/gajo-m/sv/schdulView/schdulCalendarView.do?mi=129924"  >학사일정</a>
+									<li data-id="129921"><a href="/gajo-m/na/ntt/selectNttList.do?mi=502114&bbsId=110339"  >공지사항</a>
+									<li data-id="129926"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129926&bbsId=110343"  >가정통신문</a>
+									<li data-id="129927"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129927&bbsId=110344"  >교육활동사진</a>
+									<li data-id="129928"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129928&bbsId=110345"  >보건실</a>
+									<li data-id="129933"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129933&bbsId=110349"  >자유학기제</a>
+									<li data-id="129929"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129930&bbsId=110346"  >급식실</a>
+									<li data-id="129935"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129935&bbsId=110351"  >방과후학교</a>
+									<li data-id="129939"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129939&bbsId=110354"  >교육활동홍보방</a>
+									<li data-id="129942"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129942&bbsId=110357"  >학부모참여방</a>
+									<li data-id="575296"><a href="/gajo-m/na/ntt/selectNttList.do?mi=575296&bbsId=5277236"  >진로진학상담</a>
+								</ul>
+							</li>
+							<li class="mNavi" data-id="129943"><a href="/gajo-m/cv/clashmpg/selectChViewList.do?mi=129945"  >학생마당</a>
+								<ul class="box">
+									<li data-id="129945"><a href="/gajo-m/cv/clashmpg/selectChViewList.do?mi=129945"  >학급홈페이지</a>
+									<li data-id="129946"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129946&bbsId=110361"  >학생회</a>
+									<li data-id="129947"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129947&bbsId=110362"  >건의사항</a>
+									<li data-id="129948"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129948&bbsId=110363"  >학교폭력신고함</a>
+								</ul>
+							</li>
+							<li class="mNavi" data-id="129949"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129953&bbsId=110367"  >교사마당</a>
+								<ul class="box">
+									<li data-id="129953"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129953&bbsId=110367"  >교직원자료실</a>
+									<li data-id="129954"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129954&bbsId=110368"  >행정게시판</a>
+									<li data-id="129966"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129968&bbsId=110379"  >학습마당</a>
+									<li data-id="573703"><a href="/gajo-m/na/ntt/selectNttList.do?mi=573703&bbsId=5251804"  >성고충상담실</a>
+								</ul>
+							</li>
+							<li class="mNavi" data-id="129995"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129996&bbsId=110405"  >열린마당</a>
+								<ul class="box">
+									<li data-id="129996"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129996&bbsId=110405"  >자유게시판</a>
+									<li data-id="129997"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129997&bbsId=110406"  >학부모상담실</a>
+									<li data-id="129998"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129998&bbsId=110407"  >불법찬조금신고센터</a>
+									<li data-id="129999"><a href="/gajo-m/common/civCompInfo.do?mi=130000"  >전자민원</a>
+									<li data-id="137403"><a href="/gajo-m/na/ntt/selectNttList.do?mi=137403&bbsId=117156"  >졸업생마당</a>
+								</ul>
+							</li>
+							<li class="mNavi" data-id="129980"><a href="/gajo-m/na/ntt/selectNttList.do?mi=256797&bbsId=235768"  >정보공개방</a>
+								<ul class="box">
+									<li data-id="256797"><a href="/gajo-m/na/ntt/selectNttList.do?mi=256797&bbsId=235768"  >학교평가보고서</a>
+									<li data-id="129981"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129981&bbsId=110391"  >학교규칙</a>
+									<li data-id="129982"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129982&bbsId=110392"  >교육과정운영계획</a>
+									<li data-id="129983"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129983&bbsId=110393"  >학교운영위원회</a>
+									<li data-id="698507"><a href=" https://www.gne.go.kr/user/schlAcntg/bgt/BD_selectBgtList.do?&q_instNm=가조중학교"  >학교회계현황(예산)</a>
+									<li data-id="698508"><a href="https://www.gne.go.kr/user/schlAcntg/stlm/BD_selectStlmList.do?&q_instNm=가조중학교"  >학교회계현황(결산)</a>
+									<li data-id="129984"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129984&bbsId=110394"  >학교회계현황</a>
+									<li data-id="572246"><a href="/gajo-m/na/ntt/selectNttList.do?mi=572246&bbsId=5249766"  >학생·학부모가 참여하는 학교예산 편성</a>
+									<li data-id="129985"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129985&bbsId=110395"  >공표목록</a>
+									<li data-id="129986"><a href="/gajo-m/common/openInfoSys.do?mi=129986"  >정보공개제도안내</a>
+									<li data-id="129988"><a href="/gajo-m/api/openApi.do?mi=129988"  >정보목록</a>
+									<li data-id="129989"><a href="/gajo-m/common/infoApply.do?mi=129989"  >정보공개청구</a>
+									<li data-id="129991"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129991&bbsId=110401"  >업무추진비공개(2025년 이전)</a>
+									<li data-id="602082"><a href="https://www.gne.go.kr/user/cntr/BD_bizExpenseInfoList.do?&q_instNm=가조중학교"  >업무추진비 공개(2026년 이후)</a>
+									<li data-id="129993"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129993&bbsId=110403"  >정보통신윤리</a>
+									<li data-id="240730"><a href="/gajo-m/na/ntt/selectNttList.do?mi=240730&bbsId=219804"  >정보공개업무담당자</a>
+									<li data-id="242984"><a href="/gajo-m/na/ntt/selectNttList.do?mi=242984&bbsId=222148"  >상품권구매공개방(2025년 이전)</a>
+									<li data-id="601984"><a href="https://www.gne.go.kr/user/cntr/BD_voucherInfoList.do?&q_instNm=가조중학교"  >상품권구매공개방(2026년 이후)</a>
+									<li data-id="251151"><a href="/gajo-m/na/ntt/selectNttList.do?mi=251151&bbsId=230063"  >학교발전기금</a>
+									<li data-id="257812"><a href="/gajo-m/na/ntt/selectNttList.do?mi=257812&bbsId=236700"  >기관장출장공개</a>
+									<li data-id="558207"><a href="/gajo-m/cm/cntnts/cntntsView.do?mi=558207&cntntsId=21301"  >수의계약 내역</a>
+									<li data-id="270711"><a href="/gajo-m/na/ntt/selectNttList.do?mi=270711&bbsId=249278"  >개인정보처리방침</a>
+									<li data-id="532821"><a href="/gajo-m/common/rcritPblanc.do?mi=532821"  >채용정보</a>
+									<li data-id="572172"><a href="/gajo-m/na/ntt/selectNttList.do?mi=572172&bbsId=5249645"  >자율학교</a>
+									<li data-id="577259"><a href="/gajo-m/na/ntt/selectNttList.do?mi=577259&bbsId=5280517"  >학교시설 개방실적</a>
+								</ul>
+							</li>
+							<li class="mNavi" data-id="542457"><a href="#check" onclick="menuAccessCheck('542457', 'gajo-m')" >원격수업안내</a>
+							</li>
+								</ul>
+						</nav>
+						<!--END-->
+					</div>
+				</header>
+				<!-- 헤더--> 
+			</div>
+			<!-- //web --> 
+			<!-- tablet, moblie -->
+			<div id="tablet">
+				<div id="mNavi">
+					<div id="mtitle"><a href="#">메뉴닫기</a></div>
+					<nav id="mgnb">
+						<div class="snb">
+						<ul>
+							<li><a title="홈" href="/gajo-m/main.do">홈</a></li>
+
+                            
+                            	<li><a href="/sso/business.jsp" onclick="NetFunnel_Action({action_id:'schhome'}, '/sso/business.jsp');return false;" title="로그인">로그인</a></li>
+
+                            
+                            
+							<li><a href="/gajo-m/sitemap.do" title="사이트맵">사이트맵</a></li>
+<li><a href="https://dreameon.gne.go.kr/dreameon/main.do" title="꿈e온 새 창으로 이동" target="_blank">꿈e온</a></li>
+
+						</ul>
+							
+						</div>
+						<!--M_START-->
+							<ul>
+							<li><a class="dep" href="/gajo-m/gt/grt/selectGrtView.do?mi=114235"  >학교소개</a>
+									<ul>
+										<li><a href="/gajo-m/gt/grt/selectGrtView.do?mi=114235"    class="dep2">교직원인사말</a>
+										<li><a href="/gajo-m/hm/hist/selectHistList.do?mi=114236"    class="dep2">학교연혁</a>
+										<li><a href="/gajo-m/ss/schulSymbol/selectSongSymbolInfo.do?mi=129905"    class="dep2">학교상징</a>
+										<li><a href="/gajo-m/cm/cntnts/cntntsView.do?mi=129906&cntntsId=6984"    class="dep2">학교현황</a>
+										<li><a href="/gajo-m/cm/cntnts/cntntsView.do?mi=129910&cntntsId=6985"    class="dep2">교육목표</a>
+										<li><a href="/gajo-m/jo/jobshare/selectJobShareView.do?mi=129913"    class="dep2">교직원소개</a>
+										<li><a href="/gajo-m/lm/location/view.do?mi=129915"    class="dep2">찾아오시는 길</a>
+										<li><a href="/gajo-m/common/schlState.do?mi=558408"    class="dep2">학교알리미</a>
+										</li>
+									</ul>
+								</li>
+							<li><a class="dep" href="/gajo-m/sv/schdulView/schdulCalendarView.do?mi=129924"  >학교소식</a>
+									<ul>
+										<li><a href="/gajo-m/sv/schdulView/schdulCalendarView.do?mi=129924"    class="dep2">학사일정</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=502114&bbsId=110339"    class="dep2">공지사항</a>
+											<ul>
+												<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=502114&bbsId=110339"   class="dep3">공지사항</a>
+												<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=169826&bbsId=149932"   class="dep3">동영상</a>
+											</ul>
+										</li>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=129926&bbsId=110343"    class="dep2">가정통신문</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=129927&bbsId=110344"    class="dep2">교육활동사진</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=129928&bbsId=110345"    class="dep2">보건실</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=129933&bbsId=110349"    class="dep2">자유학기제</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=129930&bbsId=110346"    class="dep2">급식실</a>
+											<ul>
+												<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=129930&bbsId=110346"   class="dep3">급식게시판</a>
+												<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=256874&bbsId=238512"   class="dep3">영양상담실</a>
+												<li><a href="/gajo-m/dv/dietView/selectDietCalendarView.do?mi=502581"   class="dep3">이달의식단</a>
+												<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=252401&bbsId=231418"   class="dep3">오늘의식단(사진)</a>
+												<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=579073&bbsId=5282647"   class="dep3">급식의견함</a>
+											</ul>
+										</li>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=129935&bbsId=110351"    class="dep2">방과후학교</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=129939&bbsId=110354"    class="dep2">교육활동홍보방</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=129942&bbsId=110357"    class="dep2">학부모참여방</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=575296&bbsId=5277236"    class="dep2">진로진학상담</a>
+										</li>
+									</ul>
+								</li>
+							<li><a class="dep" href="/gajo-m/cv/clashmpg/selectChViewList.do?mi=129945"  >학생마당</a>
+									<ul>
+										<li><a href="/gajo-m/cv/clashmpg/selectChViewList.do?mi=129945"    class="dep2">학급홈페이지</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=129946&bbsId=110361"    class="dep2">학생회</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=129947&bbsId=110362"    class="dep2">건의사항</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=129948&bbsId=110363"    class="dep2">학교폭력신고함</a>
+										</li>
+									</ul>
+								</li>
+							<li><a class="dep" href="/gajo-m/na/ntt/selectNttList.do?mi=129953&bbsId=110367"  >교사마당</a>
+									<ul>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=129953&bbsId=110367"    class="dep2">교직원자료실</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=129954&bbsId=110368"    class="dep2">행정게시판</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=129968&bbsId=110379"    class="dep2">학습마당</a>
+											<ul>
+												<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=129968&bbsId=110379"   class="dep3">연간평가계획</a>
+												<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=539105&bbsId=5089015"   class="dep3">학습자료실</a>
+											</ul>
+										</li>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=573703&bbsId=5251804"    class="dep2">성고충상담실</a>
+										</li>
+									</ul>
+								</li>
+							<li><a class="dep" href="/gajo-m/na/ntt/selectNttList.do?mi=129996&bbsId=110405"  >열린마당</a>
+									<ul>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=129996&bbsId=110405"    class="dep2">자유게시판</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=129997&bbsId=110406"    class="dep2">학부모상담실</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=129998&bbsId=110407"    class="dep2">불법찬조금신고센터</a>
+										<li><a href="/gajo-m/common/civCompInfo.do?mi=130000"    class="dep2">전자민원</a>
+											<ul>
+												<li><a href="/gajo-m/common/civCompInfo.do?mi=130000"   class="dep3">전자민원안내</a>
+												<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=130002&bbsId=110410"   class="dep3">행정서비스</a>
+												<li><a href="/gajo-m/cm/cntnts/cntntsView.do?mi=130004&cntntsId=14829"   class="dep3">행정서비스이행표중</a>
+											</ul>
+										</li>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=137403&bbsId=117156"    class="dep2">졸업생마당</a>
+										</li>
+									</ul>
+								</li>
+							<li><a class="dep" href="/gajo-m/na/ntt/selectNttList.do?mi=256797&bbsId=235768"  >정보공개방</a>
+									<ul>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=256797&bbsId=235768"    class="dep2">학교평가보고서</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=129981&bbsId=110391"    class="dep2">학교규칙</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=129982&bbsId=110392"    class="dep2">교육과정운영계획</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=129983&bbsId=110393"    class="dep2">학교운영위원회</a>
+										<li><a href=" https://www.gne.go.kr/user/schlAcntg/bgt/BD_selectBgtList.do?&q_instNm=가조중학교"    class="dep2">학교회계현황(예산)</a>
+										<li><a href="https://www.gne.go.kr/user/schlAcntg/stlm/BD_selectStlmList.do?&q_instNm=가조중학교"    class="dep2">학교회계현황(결산)</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=129984&bbsId=110394"    class="dep2">학교회계현황</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=572246&bbsId=5249766"    class="dep2">학생·학부모가 참여하는 학교예산 편성</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=129985&bbsId=110395"    class="dep2">공표목록</a>
+										<li><a href="/gajo-m/common/openInfoSys.do?mi=129986"    class="dep2">정보공개제도안내</a>
+										<li><a href="/gajo-m/api/openApi.do?mi=129988"    class="dep2">정보목록</a>
+										<li><a href="/gajo-m/common/infoApply.do?mi=129989"    class="dep2">정보공개청구</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=129991&bbsId=110401"    class="dep2">업무추진비공개(2025년 이전)</a>
+										<li><a href="https://www.gne.go.kr/user/cntr/BD_bizExpenseInfoList.do?&q_instNm=가조중학교"    class="dep2">업무추진비 공개(2026년 이후)</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=129993&bbsId=110403"    class="dep2">정보통신윤리</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=240730&bbsId=219804"    class="dep2">정보공개업무담당자</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=242984&bbsId=222148"    class="dep2">상품권구매공개방(2025년 이전)</a>
+										<li><a href="https://www.gne.go.kr/user/cntr/BD_voucherInfoList.do?&q_instNm=가조중학교"    class="dep2">상품권구매공개방(2026년 이후)</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=251151&bbsId=230063"    class="dep2">학교발전기금</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=257812&bbsId=236700"    class="dep2">기관장출장공개</a>
+										<li><a href="/gajo-m/cm/cntnts/cntntsView.do?mi=558207&cntntsId=21301"    class="dep2">수의계약 내역</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=270711&bbsId=249278"    class="dep2">개인정보처리방침</a>
+										<li><a href="/gajo-m/common/rcritPblanc.do?mi=532821"    class="dep2">채용정보</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=572172&bbsId=5249645"    class="dep2">자율학교</a>
+										<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=577259&bbsId=5280517"    class="dep2">학교시설 개방실적</a>
+										</li>
+									</ul>
+								</li>
+							<li><a class="dep" href="#check" onclick="menuAccessCheck('542457', 'gajo-m')" >원격수업안내</a>
+								</li>
+							</ul>
+						<!--M_END-->
+					</nav>
+				</div>
+				
+				<!-- 모바일로고 -->
+				<div id='tabletHeader'>
+<div id='tabletLogo'><a href='/gajo-m/main.do' target='_self'><img src='/images/sch/schl/gajo-m/common/logo.png' alt='가조중학교' /></a>
+</div>
+</div><div id="tabletGnb"><div id="menuOpen"><a href="#menuOpen" title="메뉴열기"><img src="/images/sch/web/gajo-m/common/btn_menu_t.png" alt="메뉴열기"></a></div></div>
+				<!-- 모바일로고 -->
+				
+				<!-- 태블릿 검색 -->
+					<div id="tabletSearch">
+<div id="searchOpen"><a href="#searchOpen" title="검색열기"><img src="/images/sch/web/gajo-m/common/btn_search_t.png" alt="검색열기"></a></div>
+</div>
+<div id="mSearch">
+<form name="searchFrm" id="searchFrm" method="POST" action="https://search.gne.go.kr/sch/front/Search.jsp" target="_blank">
+<div class="con">
+<p>
+<input type="hidden" id="reqSysId_1" name="sysId" value='gajo-m'/>
+<input type="hidden" id="dNm_m" class="dNm" name="dNm" value='gajo-m.gne.go.kr'/>
+<label for="search_qt" class="hid">검색어</label><input type="text" placeholder="검색어를 입력해주세요" id="search_qt" name="qt" class="inputText" title="통합 검색어">
+<button type="button" class="btnSearch commonSearchBtnSearch" id="searchTextBtn"><span>검색</span></button>
+</p>
+<button type="button" class="btnSearchClose"><span>통합검색 닫기</span></button>
+</div>
+</form>
+</div>
+
+				<!-- 태블릿 검색 --> 
+			</div>
+
+
+
+   
+            <!-- //header  --> 
+            <div class="box_mot_1"> 
+	            <!-- container -->
+	            <div id="sub_container">
+	            	<!-- 서브 비주얼 -->
+	            	<div class='S_visual'>
+<p>
+ <img src='/images/sch/schl/gajo-m/sub/S_visual.png' alt=''>
+</p>
+ </div>
+
+                    <!-- //서브비주얼 -->
+					<div class="sub_content">
+						<!-- 왼쪽메뉴 시작 -->
+		                
+
+
+
+	                <section id="sideContent">
+	                	<!--START-->
+
+
+										<h1>학교소식</h1>
+											<nav class="sideNavi">
+												<ul>
+													<li data-id="129924"><a href="/gajo-m/sv/schdulView/schdulCalendarView.do?mi=129924"  >학사일정</a>													</li>
+													<li data-id="129921"><a href="/gajo-m/na/ntt/selectNttList.do?mi=502114&bbsId=110339"  >공지사항</a>														<ul>
+															<li data-id="502114"><a href="/gajo-m/na/ntt/selectNttList.do?mi=502114&bbsId=110339"  >공지사항</a></li>															<li data-id="169826"><a href="/gajo-m/na/ntt/selectNttList.do?mi=169826&bbsId=149932"  >동영상</a></li>														</ul>
+													</li>
+													<li data-id="129926"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129926&bbsId=110343"  >가정통신문</a>													</li>
+													<li data-id="129927"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129927&bbsId=110344"  >교육활동사진</a>													</li>
+													<li data-id="129928"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129928&bbsId=110345"  >보건실</a>													</li>
+													<li data-id="129933"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129933&bbsId=110349"  >자유학기제</a>													</li>
+													<li data-id="129929"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129930&bbsId=110346"  >급식실</a>														<ul>
+															<li data-id="129930"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129930&bbsId=110346"  >급식게시판</a></li>															<li data-id="256874"><a href="/gajo-m/na/ntt/selectNttList.do?mi=256874&bbsId=238512"  >영양상담실</a></li>															<li data-id="502581"><a href="/gajo-m/dv/dietView/selectDietCalendarView.do?mi=502581"  >이달의식단</a></li>															<li data-id="252401"><a href="/gajo-m/na/ntt/selectNttList.do?mi=252401&bbsId=231418"  >오늘의식단(사진)</a></li>															<li data-id="579073"><a href="/gajo-m/na/ntt/selectNttList.do?mi=579073&bbsId=5282647"  >급식의견함</a></li>														</ul>
+													</li>
+													<li data-id="129935"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129935&bbsId=110351"  >방과후학교</a>													</li>
+													<li data-id="129939"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129939&bbsId=110354"  >교육활동홍보방</a>													</li>
+													<li data-id="129942"><a href="/gajo-m/na/ntt/selectNttList.do?mi=129942&bbsId=110357"  >학부모참여방</a>													</li>
+													<li data-id="575296"><a href="/gajo-m/na/ntt/selectNttList.do?mi=575296&bbsId=5277236"  >진로진학상담</a>													</li>
+												</ul>
+											</nav>
+
+
+
+
+
+
+	                	<!--END-->
+	                </section>
+
+
+   
+		                <!-- //왼쪽메뉴 끝 --> 
+	                	<!-- sub Content -->
+                		<section id="subContent">
+                			
+
+
+
+							<h1 class="hid"><a href="#" name="subContent">가정통신문</a></h1>
+							<p id="location"> 
+								<a href="/gajo-m/main.do"><img src="/images/sch/web/gajo-m/sub/icoHome.gif" alt="메인페이지"></a> 
+								
+								<span>학교소식</span><strong data-id="129926">가정통신문</strong>
+							</p>
+
+
+ 
+	                		<!-- 서브 페이지 내용 -->
+	                		<div class="subContent_body"> 
+	                			
+
+ 
+<style>
+ 
+.commonSnsBox { position: absolute; top: px; right: 0; text-align: right; }
+.commonSnsBox button { display: inline-block; width: 26px; height: 26px; overflow: hidden; margin-left: 3px; background: url("/images/sch/web/common/sub/btnSns.gif") no-repeat 0 0; }
+.commonSnsBox button > span { text-indent: -1000px; font-size: 0; line-height: 0; }
+.commonSnsBox .btnPrint { background-position: 0 0; }
+.commonSnsBox .btnFbook { background-position: -29px 0; }
+.commonSnsBox .btnTwt { background-position: -58px 0; }
+.commonSnsBox .btnKakaoTalk { background-position: -87px 0; }
+.commonSnsBox .btnKakaoStotry { background-position: -116px 0; }
+.commonSnsBox .btnNaverBand { background-position: -145px 0; }
+.commonSnsBox .btnShare { background-position: -174px 0; }
+
+.commonSnsBox .sns_more { display: none; position: absolute; top: 30px; right: 0; width: 100px; *width:107px; border: 1px solid #bbb; border-radius: 2px; padding: 10px 10px 10px 7px; z-index: 30; background-color: #fff; }
+
+@media (max-width:800px) {
+	.commonSnsBox { position: absolute; top: 21px; right: 2%; }
+}
+
+@media (max-width:480px) {
+	.commonSnsBox { top: 17px }
+}
+
+</style>
+<script type="text/javascript">
+	window.addEventListener('load', function () {
+		let scriptLoaded = false;
+		
+		const timeoutId = setTimeout(() => {
+        	if (!scriptLoaded) {
+	          console.warn(`kakao script timeout or failed to load`);
+	        }
+      	}, 5000);
+		
+		const script = document.createElement('script');
+	    script.src = "https://developers.kakao.com/sdk/js/kakao.min.js";
+	    script.onload = () => {
+			scriptLoaded = true;
+	    	clearTimeout(timeoutId);
+	    };
+		script.onerror = () => {
+		  clearTimeout(timeoutId);
+		};
+		document.head.appendChild(script);
+	});
+	
+	//sns
+	function goCommonSns(link) {
+		var isExpanded = link.getAttribute("aria-expanded") === "true";
+		
+		if(isExpanded){
+			link.setAttribute("aria-expanded", "false");
+			link.querySelector("span").textContent = "공유하기 열기";
+		}
+		else{
+			link.setAttribute("aria-expanded", "true");
+			link.querySelector("span").textContent = "공유하기 닫기";
+		}
+		
+		$(".sns_more").slideToggle(300);
+	}
+	
+	function faceLink()
+	{
+		window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href)+'&t='+encodeURIComponent(document.title), 'facebooksharedialog', 'noopener menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=300,width=600');
+	}
+	
+	function twitterLink()
+	{
+		window.open('https://twitter.com/intent/tweet?url='+ encodeURIComponent(location.href)+'&text='+encodeURIComponent(document.title) , 'twitter', 'noopener width=626,height=436');
+	}	
+	
+	/*function kakaostoryLink() 
+	{
+		if (navigator.userAgent.match(/android/i))
+		{
+			// Android
+			setTimeout(function(){ location.href = "intent://" + o.param + "#Intent;" + o.g_proto + ";end"}, 100);
+		}
+		else if (navigator.userAgent.match(/(iphone)|(ipod)|(ipad)/i))
+		{
+			// Apple
+			setTimeout(function(){ location.href = o.a_store; }, 200);		  
+			setTimeout(function(){ location.href = o.a_proto + o.param }, 100);
+		}
+		else
+		{
+			alert('이 기능은 모바일에서만 사용할 수 있습니다.');
+			return;
+		}
+		
+		window.open('https://story.kakao.com/s/share?url='+ encodeURIComponent(location.href)+'&text='+encodeURIComponent(document.title), 'kakaostory', ' noopener menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=400,width=600');
+	
+	}*/
+	
+	function bandLink() 
+	{
+		//window.open('http://band.us/plugin/share?body='+encodeURIComponent(document.title), 'band', 'width=410, height=540, resizable=no');
+	    var _url = encodeURIComponent(location.href);
+	    var _txt = encodeURIComponent(document.title);
+	    var _br  = encodeURIComponent('\r\n');
+		window.open('http://band.us/plugin/share?body=' + _txt + _br + _url, 'band', 'noopener width=410, height=540, resizable=no');
+	}
+	
+</script>
+<div class="commonSnsBox">
+	<button type="button" class="btnPrint" title="인쇄"><span>인쇄</span></button>
+	<button type="button" class="btnShare" title="SNS 바로가기" aria-expanded="false" onClick="javascript:goCommonSns(this)"><span>공유하기 열기</span></button>
+	<div class="sns_more">
+	        <button type="button" class="btnFbook" title="페이스북 새창 열림" onClick="javascript:faceLink()"><span>페이스북 새창열림</span></button>
+	        <button type="button" class="btnTwt" title="트위터 새창 열림" onClick="javascript:twitterLink()"><span>트위터</span></button>
+       		<!--<button type="button" class="btnBlog" title="카카오톡" onClick="javascript:kakaoLink()" id="kakao-link-btn"><span>카카오톡</span></button>-->
+            <!-- <button type="button" class="btnKakaoStotry" title="카카오스토리 새창 열림" onClick="javascript:kakaostoryLink()"><span>카카오스토리</span></button> -->
+            <button type="button" class="btnNaverBand" title="네이버밴드 새창 열림" onClick="javascript:bandLink()"><span>네이버밴드</span></button>
+
+	</div>
+</div>    
+                             
+<h2 id="pageTitle">가정통신문</h2>  
+<div class="hr"></div>
+
+	                			<div>
+                                	<!-- 서브콘텐츠 -->
+                                	
+
+
+
+<div>
+   <!--START-->
+<!-- 129967 UPPER TAB START-->
+
+<!-- 129967 UPPER TAB END-->
+										
+<!-- 539163 UPPER TAB START-->
+
+<!-- 539163 UPPER TAB END-->
+										
+    <!--END-->
+</div>
+	
+
+
+
+									
+
+
+
+
+
+
+
+<script src="/js/sch/calendar.js"></script> 
+
+
+<!-- popover 사용 -->
+<!-- <link href="/css/sch/ap/hc/bootstrap.min.css" rel="stylesheet"> -->
+<!-- <script src="/js/sch/ap/hc/bootstrap.min.js"></script>  -->
+<!-- popover 사용 -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 머리글 -->
+
+
+
+
+
+
+			
+			
+<style type="text/css">
+.inform_bg {width:100%; height:100%; margin:10px 0 20px 0; background-color:#efefef;}	
+.inform_bg img {float:left; width:103px; height:70px; margin:10px 15px 0 0 ;}
+
+.inform_bg ul {display:block; font-size:12px; color:#5e5e5e; font-family:NGNormal; line-height:18px; padding:15px 20px 15px 130px;}
+.inform_bg ul li {background:url('/images/sch/co/na/check.png') no-repeat 0 3px; padding-left:11px; white-space:normal;}
+.inform_bg ul li span {color:#eb2915; white-space:normal;}
+</style>			
+		
+
+<div class="inform_bg mb20">
+	<img src="/images/sch/co/na/notice.gif" alt="머리글">
+	
+	<ul>
+		
+			
+			
+				<li>본 사이트는 대한민국 저작권법 및 개인정보보호법을 준수합니다.</li>
+				<li>본문 또는 첨부파일에  <span>타인의 지식재산권 및 기타 권리를 침해하는 내용물은 등록할 수 없습니다</span>. 또한 <span>개인정보(주민등록번호, 성명, 연락처 등)가 포함된 내용이 게시되지 않도록 주의</span>하시기 바랍니다. 이러한 <span>게시물로 인한 모든 책임은 작성자 본인</span>에게 있고, <span>개인정보가 게시되어 노출된 경우에는 작성자가 개인정보 보호법에 따라 처벌 받을 수 있음</span>을 알려드립니다.</li>
+			
+		
+		<li>게시글 등록 시 이미지 파일을 첨부하는 경우 서비스 최적화를 위해 사이즈가 조정됨을 알려드립니다.</li>
+	</ul>
+	
+</div>
+
+
+
+<!-- 해당게시판 게시글 중복체크 -->
+
+
+<script>
+	function goInsertPage(){
+		var tempAt = false;
+		var url = '/gajo-m/na/ntt/insertNttPage.do?mi=129926&bbsId=110343';
+		
+		if('NORMAL' == 'NORMAL' || 'NORMAL' == 'PIC'){
+			$.ajax({
+				type : 'POST',
+				dataType : 'json',
+				data : {
+					bbsId : '110343'
+				},
+				url : '/gajo-m/na/ntt/selectTempNttAt.do',
+				async : false,
+				success:function(result){
+					if(result.tempAt == 'Y'){
+						tempAt = true;
+					}
+				},
+				error:function(){
+					alert('임시저장 게시글 확인 중에 오류가 발생했습니다.\n관리자에게 문의해주세요.');
+				},
+			});	
+		}
+		
+		if(tempAt){
+			if(confirm('임시저장된 게시글이 있습니다.\n불러오시겠습니까?')){
+				$('#tempUseAt').val('Y');
+			}
+			else{
+				$('#tempUseAt').val('N');
+			}
+			
+			$('#insertForm').attr('action', url).submit();
+		}
+		else{
+			location.href = url;	
+		}
+	}
+</script>
+
+<form id="insertForm" method="post">
+	<input type="hidden" id="tempUseAt" name="tempUseAt" value="N"/>
+</form>
+
+
+
+<!-- //머리글 -->
+	
+
+								<!-- 게시판 상단 -->
+								<div class="board_box">
+								<section class="boardTop">
+								<form name="srchForm" id="srchForm" method="post">
+									<input type="hidden" name="clasHmpgId" value="" />
+									<input type="hidden" name="clubHmpgId" value="" />
+
+									
+									<p class="board-total">
+										<span>전체 <strong class="pc_blue">249 </strong>건</span>
+										<span><strong class="pc_blue">1</strong>/25페이지</span>
+									</p>
+									
+									<!-- 게시판 검색 -->
+									<input type="hidden" name="bbsId"  value="110343" id="bbsId"/>
+									<input type="hidden" name="nttSn"  value="" id="nttSn"/>
+										<fieldset class="board-srch">
+											<div>
+										
+											
+											
+												<select name="listCo" class="BD_tm_none selTxt" title="한페이지당 게시물 갯수">           
+		                                            <option value="10" selected >10건</option>
+		                                            <option value="20"  >20건</option>
+		                                            <option value="30"  >30건</option>
+		                                            <option value="40"  >40건</option>
+		                                            <option value="50"  >50건</option>
+		                                        </select>
+		                                        
+                                   				
+												
+												
+												
+												
+												
+												<select name="searchType" title="검색옵션" class="selTxt">
+													<option value="all" >제목+내용</option>
+													<option value="sj"  >제목</option>
+													<option value="cn" >내용</option>
+													<option value="nm" >작성자</option>
+												
+												</select>
+												<input name="searchValue" id="searchValue" title="검색단어" class="txt inpTxt common_imemode_active" type="text" value=''>
+												<button  title="검색" class="btnSearch" onClick="javascript:searchEvent()">검색</button>
+											</div>
+										</fieldset>
+									</form>
+									<!-- //게시판 검색 -->
+								</section>
+								</div>
+								<!-- //게시판 상단 -->
+								
+								<!-- 게시판 리스트 -->
+								<div class="board-text">
+									<table>
+										<caption>
+											<span>가정통신문 게시판 리스트 -번호 제목 작성자 등록일 조회 첨부 제공</span>
+										</caption>
+										
+										
+										
+										<colgroup>
+											<col style="width:5%;" class="widS3">
+											<col style="width:35%;" class="widS15">
+											<col style="width:7%;" class="widS10">
+											<col style="width:10%;" class="widS10">
+											<col style="width:4%;" class="BD_tm_none">
+											<col style="width:4%;" class="BD_tm_none">
+										</colgroup>
+										<thead>
+											<tr>
+												<th scope="col">번호</th>
+												<th scope="col">제목</th>
+												<th scope="col">작성자</th>
+												<th scope="col">등록일</th>
+												<th scope="col" class="BD_tm_none">
+												
+													
+													
+														조회
+													
+												
+												</th>
+												
+										<th scope="col" class="ac BD_tm_none">첨부</th>
+											</tr>
+										</thead>
+										<tbody>
+										
+											
+										
+											<tr>
+											<td class="widS5" >
+												
+													
+														249
+													
+													
+												
+												</td>
+												
+												<td class="ta_l">
+												
+												
+													
+													
+												
+												
+
+												
+												<a href="/gajo-m/na/ntt/selectNttInfo.do?nttSn=100674633&mi=129926">
+											
+												
+												
+													
+												
+											
+														
+												&nbsp;교복 지원 정책 개선을 위한 설문조사 안내
+												
+												
+												</a>
+												
+												
+												</td>
+												<td class="widS5">가조중</td>
+												<td>
+												
+												
+													
+														
+															
+															
+															
+															2026.11.26
+															
+														
+													
+												
+												</td>
+												<td class="BD_tm_none">55</td> 
+												<td class="BD_tm_none">
+												
+													
+														
+														
+															<img src="/images/sch/co/na/down_icon.gif" alt="첨부파일">
+														
+													
+												
+												</td> 
+											</tr>
+												
+										
+											<tr>
+											<td class="widS5" >
+												
+													
+														248
+													
+													
+												
+												</td>
+												
+												<td class="ta_l">
+												
+												
+													
+													
+												
+												
+
+												
+												<a href="/gajo-m/na/ntt/selectNttInfo.do?nttSn=100659706&mi=129926">
+											
+												
+												
+													
+												
+											
+														
+												&nbsp;진로문화체험학습 안내
+												
+												
+												</a>
+												
+												
+												</td>
+												<td class="widS5">가조중</td>
+												<td>
+												
+												
+													
+														
+															
+															
+															
+															2026.11.18
+															
+														
+													
+												
+												</td>
+												<td class="BD_tm_none">68</td> 
+												<td class="BD_tm_none">
+												
+													
+														
+														
+															<img src="/images/sch/co/na/down_icon.gif" alt="첨부파일">
+														
+													
+												
+												</td> 
+											</tr>
+												
+										
+											<tr>
+											<td class="widS5" >
+												
+													
+														247
+													
+													
+												
+												</td>
+												
+												<td class="ta_l">
+												
+												
+													
+													
+												
+												
+
+												
+												<a href="/gajo-m/na/ntt/selectNttInfo.do?nttSn=100641357&mi=129926">
+											
+												
+												
+													
+												
+											
+														
+												&nbsp;2026. 경남온라인학교 교육과정 설명회 개최 안내
+												
+												
+												</a>
+												
+												
+												</td>
+												<td class="widS5">가조중</td>
+												<td>
+												
+												
+													
+														
+															
+															
+															
+															2026.11.11
+															
+														
+													
+												
+												</td>
+												<td class="BD_tm_none">69</td> 
+												<td class="BD_tm_none">
+												
+													
+														
+														
+															<img src="/images/sch/co/na/down_icon.gif" alt="첨부파일">
+														
+													
+												
+												</td> 
+											</tr>
+												
+										
+											<tr>
+											<td class="widS5" >
+												
+													
+														246
+													
+													
+												
+												</td>
+												
+												<td class="ta_l">
+												
+												
+													
+													
+												
+												
+
+												
+												<a href="/gajo-m/na/ntt/selectNttInfo.do?nttSn=100637789&mi=129926">
+											
+												
+												
+													
+												
+											
+														
+												&nbsp;2026. 학교주도적 학교평가 설문조사 실시 안내
+												
+												
+												</a>
+												
+												
+												</td>
+												<td class="widS5">가조중</td>
+												<td>
+												
+												
+													
+														
+															
+															
+															
+															2026.11.10
+															
+														
+													
+												
+												</td>
+												<td class="BD_tm_none">73</td> 
+												<td class="BD_tm_none">
+												
+													
+														
+														
+															<img src="/images/sch/co/na/down_icon.gif" alt="첨부파일">
+														
+													
+												
+												</td> 
+											</tr>
+												
+										
+											<tr>
+											<td class="widS5" >
+												
+													
+														245
+													
+													
+												
+												</td>
+												
+												<td class="ta_l">
+												
+												
+													
+													
+												
+												
+
+												
+												<a href="/gajo-m/na/ntt/selectNttInfo.do?nttSn=100592263&mi=129926">
+											
+												
+												
+													
+												
+											
+														
+												&nbsp;경남교육(경남교육청) 유튜브‘구독 이벤트’참여 안내
+												
+												
+												</a>
+												
+												
+												</td>
+												<td class="widS5">가조중</td>
+												<td>
+												
+												
+													
+														
+															
+															
+															
+															2026.10.21
+															
+														
+													
+												
+												</td>
+												<td class="BD_tm_none">97</td> 
+												<td class="BD_tm_none">
+												
+													
+														
+														
+															<img src="/images/sch/co/na/down_icon.gif" alt="첨부파일">
+														
+													
+												
+												</td> 
+											</tr>
+												
+										
+											<tr>
+											<td class="widS5" >
+												
+													
+														244
+													
+													
+												
+												</td>
+												
+												<td class="ta_l">
+												
+												
+													
+													
+												
+												
+
+												
+												<a href="/gajo-m/na/ntt/selectNttInfo.do?nttSn=100592061&mi=129926">
+											
+												
+												
+													
+												
+											
+														
+												&nbsp;2026. 거창교육지원청 행복학교 일반화 아카데미 제9강 신청
+												
+												
+												</a>
+												
+												
+												</td>
+												<td class="widS5">가조중</td>
+												<td>
+												
+												
+													
+														
+															
+															
+															
+															2026.10.21
+															
+														
+													
+												
+												</td>
+												<td class="BD_tm_none">84</td> 
+												<td class="BD_tm_none">
+												
+													
+														
+														
+															<img src="/images/sch/co/na/down_icon.gif" alt="첨부파일">
+														
+													
+												
+												</td> 
+											</tr>
+												
+										
+											<tr>
+											<td class="widS5" >
+												
+													
+														243
+													
+													
+												
+												</td>
+												
+												<td class="ta_l">
+												
+												
+													
+													
+												
+												
+
+												
+												<a href="/gajo-m/na/ntt/selectNttInfo.do?nttSn=100572792&mi=129926">
+											
+												
+												
+													
+												
+											
+														
+												&nbsp;경남교육의 가치를 담은 브랜드 슬로건 공모전 참여 안내
+												
+												
+												</a>
+												
+												
+												</td>
+												<td class="widS5">가조중</td>
+												<td>
+												
+												
+													
+														
+															
+															
+															
+															2026.10.13
+															
+														
+													
+												
+												</td>
+												<td class="BD_tm_none">89</td> 
+												<td class="BD_tm_none">
+												
+													
+														
+														
+															<img src="/images/sch/co/na/down_icon.gif" alt="첨부파일">
+														
+													
+												
+												</td> 
+											</tr>
+												
+										
+											<tr>
+											<td class="widS5" >
+												
+													
+														242
+													
+													
+												
+												</td>
+												
+												<td class="ta_l">
+												
+												
+													
+													
+												
+												
+
+												
+												<a href="/gajo-m/na/ntt/selectNttInfo.do?nttSn=100546033&mi=129926">
+											
+												
+												
+													
+												
+											
+														
+												&nbsp;2026. 거창교육지원청 행복학교 일반화 아카데미 제8강 신청
+												
+												
+												</a>
+												
+												
+												</td>
+												<td class="widS5">가조중</td>
+												<td>
+												
+												
+													
+														
+															
+															
+															
+															2026.09.29
+															
+														
+													
+												
+												</td>
+												<td class="BD_tm_none">74</td> 
+												<td class="BD_tm_none">
+												
+													
+														
+														
+															<img src="/images/sch/co/na/down_icon.gif" alt="첨부파일">
+														
+													
+												
+												</td> 
+											</tr>
+												
+										
+											<tr>
+											<td class="widS5" >
+												
+													
+														241
+													
+													
+												
+												</td>
+												
+												<td class="ta_l">
+												
+												
+													
+													
+												
+												
+
+												
+												<a href="/gajo-m/na/ntt/selectNttInfo.do?nttSn=100542986&mi=129926">
+											
+												
+												
+													
+												
+											
+														
+												&nbsp;2026학년도 진로문화체험학습 안내
+												
+												
+												</a>
+												
+												
+												</td>
+												<td class="widS5">가조중</td>
+												<td>
+												
+												
+													
+														
+															
+															
+															
+															2026.09.28
+															
+														
+													
+												
+												</td>
+												<td class="BD_tm_none">86</td> 
+												<td class="BD_tm_none">
+												
+													
+														
+														
+															<img src="/images/sch/co/na/down_icon.gif" alt="첨부파일">
+														
+													
+												
+												</td> 
+											</tr>
+												
+										
+											<tr>
+											<td class="widS5" >
+												
+													
+														240
+													
+													
+												
+												</td>
+												
+												<td class="ta_l">
+												
+												
+													
+													
+												
+												
+
+												
+												<a href="/gajo-m/na/ntt/selectNttInfo.do?nttSn=100540323&mi=129926">
+											
+												
+												
+													
+												
+											
+														
+												&nbsp;인플루엔자 등 호흡기감염병 예방 수칙 안내 (질병관리청)
+												
+												
+												</a>
+												
+												
+												</td>
+												<td class="widS5">가조중</td>
+												<td>
+												
+												
+													
+														
+															
+															
+															
+															2026.09.23
+															
+														
+													
+												
+												</td>
+												<td class="BD_tm_none">81</td> 
+												<td class="BD_tm_none">
+												
+													
+														
+														
+															<img src="/images/sch/co/na/down_icon.gif" alt="첨부파일">
+														
+													
+												
+												</td> 
+											</tr>
+												
+										
+										</tbody>
+										
+										
+										
+										
+									</table>
+								</div>
+								<!-- //게시판 리스트 -->
+								<!-- 페이징 -->
+								<form name="pagingForm" action="/gajo-m/na/ntt/selectNttList.do" method="post">
+<input type="hidden" name="currPage" value="1" />
+<input type="hidden" name="listUseAt" value="Y" />
+<input type="hidden" name="manageAt" value="N" />
+<input type="hidden" name="confmUseAt" value="N" />
+<input type="hidden" name="ntcePdEstbsAt" value="N" />
+<input type="hidden" name="sysId" value="gajo-m" />
+<input type="hidden" name="menuTy" value="BBS" />
+<input type="hidden" name="cntntsId" value="110343" />
+<input type="hidden" name="bbsTy" value="NORMAL" />
+<input type="hidden" name="maxSn" value="10" />
+<input type="hidden" name="noticeAt" value="Y" />
+<input type="hidden" name="menuId" value="129926" />
+<input type="hidden" name="mi" value="129926" />
+<input type="hidden" name="useAt" value="Y" />
+<input type="hidden" name="minSn" value="0" />
+<input type="hidden" name="bbsId" value="110343" />
+<div class="ac">
+<ul class="pagination">
+<li class="page-pre disabled"><a href="#wrap" onclick="goPaging(1)" class="first" title="처음페이지"><<</a></li>
+<li class="active"><a class="on" title="현재페이지">1</a></li>
+<li><a href="#wrap" onclick="goPaging(2)">2</a></li><li><a href="#wrap" onclick="goPaging(3)">3</a></li><li><a href="#wrap" onclick="goPaging(4)">4</a></li><li><a href="#wrap" onclick="goPaging(5)">5</a></li><li><a href="#wrap" onclick="goPaging(6)">6</a></li><li><a href="#wrap" onclick="goPaging(7)">7</a></li><li><a href="#wrap" onclick="goPaging(8)">8</a></li><li><a href="#wrap" onclick="goPaging(9)">9</a></li><li><a href="#wrap" onclick="goPaging(10)">10</a></li><li class="page-next"><a href="#wrap" onclick="goPaging(11)" class="last" title="다음페이지">></a></li>
+<li class="page-next"><a href="#wrap" onclick="goPaging(25)" class="last" title="마지막페이지">>></a></li>
+</ul>
+</div>
+</form>
+<script>function goPaging(pageSn){document.pagingForm.currPage.value=pageSn;document.pagingForm.submit();}</script>
+
+								<!-- //페이징 -->
+								<!-- 버튼 -->
+									
+										
+											
+											
+											
+												<div class="btn_st ar mgt20 nttInsDiv">
+													
+													
+													<!-- 쓰기권한 조회 -->
+													
+												</div>
+											
+										
+									
+									
+									
+									
+								<!-- //버튼 -->	
+<script type="text/javascript">
+
+	//검색
+	function searchEvent() {
+	    $("#srchForm").attr('action', "/gajo-m/na/ntt/selectNttList.do").submit();
+	}
+
+ 	$(function(){
+ 		
+ 		
+	
+ 		
+ 		//검색 ( 엔터 )
+ 		$('#searchValue').keypress(function(event){
+ 		    if ( event.which == 13 ) {
+ 		    	searchEvent();
+ 		    	return false;
+ 		    }
+ 		});
+ 		
+ 		//승인여부 조회
+ 		$(".confmAtBtn").click(function(){
+ 			var url = $(this).attr("data-url");
+ 			$("#srchForm").attr('action', url).submit();
+ 		});
+ 		
+ 		//첨부파일 목록,바로보기
+ 		$(".listFileDown").click(function(){
+			var nttSn = $(this).attr("data-id");
+			var nttTitle = $(this).attr("data-title");
+
+			$.get("/gajo-m/na/ntt/selectNttFileListPage.do", { nttSn: nttSn, bbsId: $("#bbsId").val() }, function(html){
+				var $wrap = $("<div></div>").html(html);
+				var $info = $wrap.find("#fileListResult");
+
+				if ($info.attr("data-read-auth") == "Y") {
+					$("#fileListModalTitle").text(nttTitle);
+					$("#fileListModalBody").empty().append($wrap.contents());
+					$("#fileListModal").show();
+				} else {
+					alert($info.attr("data-msg"));
+				}
+			});
+		});
+
+		$("#fileListModalClose").click(function(){
+			$("#fileListModal").hide();
+		});
+ 	})
+
+</script>
+
+<style>
+	#fileListModal { display:none; position:fixed; z-index:9999; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.5); }
+	#fileListModal .fileListModalBox {
+		background:#fff; width:90%; max-width:760px; margin:100px auto; padding:0;
+		border-radius:8px; box-shadow:0 4px 16px rgba(0,0,0,0.2); overflow:hidden; box-sizing:border-box;
+	}
+	#fileListModal .fileListModalHead {
+		display:flex; justify-content:space-between; align-items:center;
+		padding:14px 20px; border-bottom:1px solid #eee;
+	}
+	#fileListModal #fileListModalBody { padding:16px 20px; max-height:60vh; overflow-y:auto; }
+
+	@media (max-width:600px) {
+		#fileListModal .fileListModalBox { width:94%; margin:60px auto; }
+		#fileListModal .fileListModalHead { padding:12px 14px; }
+		#fileListModal #fileListModalBody { padding:12px 14px; }
+	}
+</style>
+<div id="fileListModal">
+	<div class="fileListModalBox">
+		<div class="fileListModalHead">
+			<strong id="fileListModalTitle" style="font-size:15px;"></strong>
+			<a href="javascript:" id="fileListModalClose" style="font-size:18px; color:#999; text-decoration:none;">&times;</a>
+		</div>
+		<div id="fileListModalBody"></div>
+	</div>
+</div>
+
+
+									<!-- //서브콘텐츠 -->
+                                </div>
+	                     	</div>			
+		                    <!-- //서브 페이지 내용 끝 -->
+		                   	
+
+
+<!-- confirm -->
+<link href="/css/sch/com/jquery/jquery-confirm.min.css" rel="stylesheet">
+<script src="/js/sch/jquery-confirm.min.js"></script>
+
+<!--  자료관리자 수정 화면 (사용자페이지 팝업) -->
+	
+	                 	</section>		
+	                 	<!-- //sub Content 끝 -->		
+					</div>
+					<!-- footer -->
+		            
+
+
+
+
+				<div class="area_footer">
+					<div class="box_footer">
+					<footer>
+						<div class="footer_link">
+							<ul>
+								<li><a href="/gajo-m/na/ntt/selectNttList.do?mi=270711&bbsId=249278" title="개인정보처리방침" target="_self"><strong>개인정보처리방침</strong></a></li>
+<li class="point2"><a href="/gajo-m/common/openInfoCprEm.do" title="이메일주소무단수집거부">이메일주소무단수집거부</a></li>
+
+							</ul>
+						</div>
+						<!-- 방문자수 -->
+						
+						<!-- 방문자수 -->
+						<div class="footer_info">
+							<div class="box_info clearfix">
+								<address>(50118) 경상남도 거창군 가조면 가조가야로 1101-23 (가조면, 가조중학교) <span style='font-weight:bold'>교장실:943-4272 교무실:942-0148 행정실 942-0008</span> <span style='font-weight:bold'>FAX 943-6175</span></address>
+								</div>
+								<p class="copyright">Copyright (C) 가조중학교 all rights reserved.</p>
+							</div>
+							</div>
+					</footer>
+					</div>
+				</div>
+
+   
+		            <!-- // footer -->
+				</div>	
+	            <!-- //container -->
+	    	</div>
+        </div>
+		
+		
+
+
+
+
+
+
+
+		
+	
+
+
+	
+	<!-- <link href="/css/sch/web/common/quickMenuSub.css" rel="stylesheet"> -->
+	<script type="text/javascript">
+	$(function(){
+		selectAutoChViewList();
+		function selectAutoChViewList(){
+			var quickListHtml= "";
+			var optionPtrn = "<li><a href='%URL'%TARGET%TITLE>%DATA</a></li>";
+			$.ajax({
+				type : "POST",
+				url : "/gajo-m/gl/link/selectLinkList.do",
+				success : function(result){
+					for(var i=0;i<result.length;i++){
+						 
+						var glanWordsInfo = result[i].glanWordsInfo;
+						
+						var glanLinkInfo = result[i].glanLinkInfo;
+						
+						var glanLinkUseAt = result[i].glanLinkUseAt;
+						
+						var newWinAt = result[i].newWinAt;
+						if(glanLinkUseAt == "Y"){
+							
+							var targetInfo = "";
+							var titleAddMsg = "";
+							if(newWinAt == "Y"){
+								targetInfo = " target='_blank' ";
+								titleAddMsg ="(새창)";
+							}
+							
+							if(glanLinkInfo.indexOf("http://") < 0 && glanLinkInfo.indexOf("https://") < 0){
+								glanLinkInfo = "http://"+glanLinkInfo;
+							} 
+							
+							quickListHtml += optionPtrn.replace('%URL', glanLinkInfo).replace('%TARGET',targetInfo).replace('%TITLE', ' title="'+glanWordsInfo+" 바로가기"+titleAddMsg+'"').replace('%DATA',glanWordsInfo);
+						}
+ 					}
+					$('#quickList').html(quickListHtml);
+				},
+				error : function(result){   
+					alert("오류가 발생하였습니다.\n관리자에게 문의하세요.");
+				}	
+			});
+		}
+				
+	})		
+ 	</script>
+ 	
+	<!-- 퀵메뉴 -->
+	<div class="w_quickSub">
+		<h2>퀵메뉴</h2>
+		<ul id="quickList">
+		</ul>
+	</div>
+	<!-- //퀵메뉴 --> 
+
+	
+		 
+        <script type="text/javascript" src="/js/sch/common-scroll.js"></script>
+        <script type="text/javascript" src="/js/sch/common.js"></script>
+        <script type="text/javascript" src="/js/sch/sub.js"></script>
+        <script type="text/javascript" src="/js/sch/template/00120/common.js"></script>
+        
+
+
+
+
+<!--승인대기 회원 카운트 수 표시 -->
+<div class="alert" id="confmViewDiv" style="display: none;">
+	<div class="top_bar copy">
+		<h3>알림!</h3>
+		<p>
+			<a href="javascript:" class='b-close' title="닫기"><input type="hidden" value=""><img src="/images/sch/co/lo/cancel.png" alt="닫기"/></a>
+		</p>
+	</div>
+	<div class="login copy">
+		<p class="user_img">
+			<img src="/images/sch/co/lo/user.png" alt="사용자">
+		</p>
+		<form id="mberListForm" name="mberListForm" method="post">
+			<input type="hidden" name="sysId" value="gajo-m"/>
+		</form>
+		<p class="user_txt" id='confmViewDivCnt'></p>
+		
+	</div>
+</div>
+
+<div class="ssoAlert" id="ssoClasDiv" style="display: none; ">
+	<div class="top_bar copy">
+		<h3>알림!</h3>
+		<p>
+			<a href="javascript:" class='b-close' title="닫기"><input type="hidden" value=""><img src="/images/sch/co/lo/cancel.png" alt="닫기"/></a>
+		</p>
+	</div>
+	<div class="login copy">
+		<p class="user_img">
+			<img src="/images/sch/co/lo/user.png" alt="사용자">
+		</p>
+		<p class="user_txt" id='ssoClasDivCnt'></p>
+		
+	</div>
+</div>
+
+<div class="nttAlert" id="nttAlert" style="display: none;">
+	<div class="top_bar copy">
+		<h3>알림!</h3>
+		<p>
+			<a href="javascript:" class='b-close' title="닫기"><input type="hidden" value=""><img src="/images/sch/co/lo/cancel.png" alt="닫기"/></a>
+		</p>
+	</div>
+	<div class="login copy">
+		<p class="user_img">
+			<img src="/images/sch/co/lo/user.png" alt="사용자">
+		</p>
+		<p class="user_txt" id='ssoNttDivCnt'></p>
+		
+	</div>
+</div>
+
+
+
+
+<script>
+$( document ).ready(function() {
+	var mberCnt = "";
+	var agreCnt = "";
+	var clasCnt = "";
+	var sttCnt = "";
+	//회원 승인 대기 수 알림 ( 승인대기 회원, 학급홈페이지 승인대기정보, 학년코드, 개인정보동의여부, 비밀번호 변경 여부)
+	var strCtx ="gajo-m";
+	
+	if(mberCnt !="" && strCtx!='apple'){
+		alertMberCnt( mberCnt , agreCnt );
+	}
+	if(clasCnt !="" && strCtx!='apple'){
+		alertSsoCnt( clasCnt);
+	}
+	if(sttCnt !="" && strCtx!='apple'){
+		alertNttCnt(sttCnt);
+	}
+});
+	
+	
+	function aplyWaitMber(){
+		
+			$('#mberListForm').attr('action','').submit();
+		
+		
+	}
+	
+	//회원 승인 대기 수 알림 ( 승인대기 회원, 학급홈페이지 승인대기정보, 학년코드, 개인정보동의여부, 비밀번호 변경 여부)
+	function alertMberCnt( mberCnt, agreCnt){
+		if ( mberCnt > 0 ) {
+			var addHtmlCnt ="<a href=\"javascript:aplyWaitMber();\"><strong>승인 대기 회원은 <strong>&nbsp;<strong style=\"font-size:20px;\">"+mberCnt+"명</strong></a>";
+			
+			addHtmlCnt +="입니다.";
+			
+			var windowWidth = $( window ).width();
+			//모바일
+			if(windowWidth < 500) {
+				var addHtmlCnt ="승인 대기 회원은 "+mberCnt+"명\n";
+			
+				addHtmlCnt +=" 입니다.";
+			
+			//윈도우
+			} else {
+				$('#confmViewDivCnt').html(addHtmlCnt);
+				
+				$('#confmViewDiv').bPopup({
+					modalClose : false,
+					opacity : 0.3,
+					speed : 450,
+	 				autoClose : 5000,
+	 				followSpeed: 1000,
+					transition: 'slideDown',
+					transitionClose: 'slideBack',
+					positionStyle: 'fixed',
+					onClose:function(){
+					 }
+				
+					
+				});
+				
+				// 닫기
+				$(".b-close").click(function(){
+					$('#confmViewDiv').bPopup().close();
+				});
+				
+			}
+		}
+	}
+	
+	
+	function alertSsoCnt(clasCnt){
+		if ( clasCnt > 0 ) {
+			var addHtmlCnt ="<strong>통합로그인 승인 대기 회원은 <strong>&nbsp;<strong style='font-size:20px;'>"+clasCnt+"명</strong>";
+			
+			addHtmlCnt +="입니다.";
+			
+			var windowWidth = $( window ).width();
+			//모바일
+			if(windowWidth < 500) {
+				var addHtmlCnt ="통합로그인 승인 대기 회원은 "+clasCnt+"명\n";
+			
+				addHtmlCnt +=" 입니다.";
+			
+			//윈도우
+			} else {
+				$('#ssoClasDivCnt').html(addHtmlCnt);
+				
+				$('#ssoClasDiv').bPopup({
+					modalClose : false,
+					opacity : 0.3,
+					speed : 450,
+	 				autoClose : 5000,
+	 				followSpeed: 1000,
+					transition: 'slideDown',
+					transitionClose: 'slideBack',
+					positionStyle: 'fixed',
+					onClose:function(){
+					 }
+				
+					
+				});
+				
+				// 닫기
+				$(".b-close").click(function(){
+					$('#ssoClasDiv').bPopup().close();
+				});
+				
+			}
+		}
+	}
+	
+
+	function alertNttCnt(sttCnt){
+		var addHtmlCnt ="";
+		var nttCnt = "";
+		
+		if ( sttCnt > 0 ) {
+			var windowWidth = $( window ).width();
+			//모바일
+			if(windowWidth < 500) {
+				var addHtmlCnt ="신고센터 새 게시물은 "+nttCnt+"건입니다\n";
+			//윈도우
+			} else {
+				$('#ssoNttDivCnt').html(addHtmlCnt);
+				
+				$('#nttAlert').bPopup({
+					modalClose : false,
+					opacity : 0.3,
+					speed : 450,
+	 				autoClose : 5000,
+	 				followSpeed: 1000,
+					transition: 'slideDown',
+					transitionClose: 'slideBack',
+					positionStyle: 'fixed',
+					onClose:function(){
+					 }
+				
+					
+				});
+				
+				// 닫기
+				$(".b-close").click(function(){
+					$('#nttAlert').bPopup().close();
+				});
+				
+			}
+		}
+	}
+	
+</script>		
+    </body>
+</html>
+
+
+
+
+
+
+
+
+

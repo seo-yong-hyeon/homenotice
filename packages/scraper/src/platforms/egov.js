@@ -155,7 +155,8 @@ export function parseView(html, config) {
   const attachments = [];
   const seen = new Set();
   const add = (name, path) => {
-    name = cleanTitle(name || "");
+    // 경남·세종은 파일 이름 뒤에 "(다운로드 : 8회)" 가 붙어 있다
+    name = cleanTitle(name || "").replace(/\s*\(\s*다운로드\s*:?\s*\d+\s*회?\s*\)\s*$/, "");
     if (!name || !path) return;
     let url;
     try {
