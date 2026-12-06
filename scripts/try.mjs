@@ -10,6 +10,7 @@ async function show(board) {
   const { method, posts } = await fetchBoard(board);
   console.log(`  읽은 방법: ${method === "rss" ? "RSS" : "목록 화면"}   글 ${posts.length}개`);
   for (const p of posts.slice(0, 5)) console.log(`   · ${p.postedAt ?? "날짜?   "}  ${p.title}`);
+  if (!posts.length) { console.log("  (아직 글이 없는 게시판)"); return; }
   const detail = await fetchPostDetail(board, posts[0]);
   if (detail.loginRequired) { console.log("  최신 글 상세: 로그인해야 볼 수 있음 (목록의 작성일·제목만 사용)"); return; }
   console.log(`  최신 글 상세: 작성일 ${detail.postedAt ?? "?"}, 첨부 ${detail.attachments.length}개${detail.attachments[0] ? ` (${detail.attachments[0].name})` : ""}`);

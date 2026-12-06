@@ -6,7 +6,7 @@
 //   RSS : {host}/{sysId}/{menuId}/board/{boardId}/rss.do
 //   상세: {host}/boardCnts/view.do?boardID=..&boardSeq=..&lev=0&m=..&s=..
 import * as cheerio from "cheerio";
-import { cleanTitle, parseDate, isNoAccessPage } from "../text.js";
+import { cleanTitle, parseDate, isNoAccessPage, isEmptyBoard } from "../text.js";
 
 export const id = "nuri";
 export const label = "학교통합누리집";
@@ -197,7 +197,9 @@ export async function fetchPosts(session, config) {
     try {
       const r = await session.get(rssUrl(config));
       if (r.status === 200 && r.text.includes("<rss")) {
-        return { method: "rss", posts: parseRss(r.text, config) };
+        const posts = parseRss(r.text, config);
+        // RSS 가 비어 있으면(강원 간성초의 교육청 게시판 등) 목록 화면으로 한 번 더 확인
+        if (posts.length) return { method: "rss", posts };
       }
     } catch {
       /* RSS 실패 → 목록으로 */
@@ -206,6 +208,7 @@ export async function fetchPosts(session, config) {
   const r = await session.get(listUrl(config));
   if (r.status !== 200) throw new Error(`목록 화면 응답 ${r.status}`);
   const posts = parseList(r.text, config);
+  if (!posts.length && isEmptyBoard(r.text)) return { method: "list", posts: [] };
   if (!posts.length) throw new Error("목록에서 글을 하나도 찾지 못했어요 (홈페이지 구조가 바뀌었을 수 있어요)");
   return { method: "list", posts };
 }

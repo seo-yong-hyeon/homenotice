@@ -88,3 +88,14 @@ test("게시판 주소를 직접 붙여 넣으면 메뉴코드형으로 알아�
   assert.deepEqual(boardFromUrl("https://school.cbe.go.kr/gakri-m/M010602/list").config, cases[2].config);
   assert.equal(usm.configFromUrl("https://school.use.go.kr/usgm-m/M01/"), null, "첫 화면 주소(M01)는 게시판이 아님");
 });
+
+test("울산 남목고: 글이 없는 게시판은 오류가 아니라 빈 목록", async () => {
+  const html = fx("ulsan-nammok-list-empty.html");
+  const config = { host: "https://school.use.go.kr", site: "nammok-h", menu: "M010304" };
+  assert.deepEqual(usm.parseList(html, config), []);
+  const session = { get: async (url) => ({ status: 200, url, text: html }) };
+  assert.deepEqual(await usm.fetchPosts(session, config), { method: "list", posts: [] });
+  // 게시판이 아닌 화면은 여전히 오류
+  const notBoard = { get: async (url) => ({ status: 200, url, text: "<html><body>학교 소개</body></html>" }) };
+  await assert.rejects(usm.fetchPosts(notBoard, config), /찾지 못했어요/);
+});

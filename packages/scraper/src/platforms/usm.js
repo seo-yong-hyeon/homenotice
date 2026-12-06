@@ -6,7 +6,7 @@
 //   상세: {host}/{site}/{menu}/view/{번호}
 // 작성일이 "26.12.04" 처럼 두 자리 연도로 나온다.
 import * as cheerio from "cheerio";
-import { cleanTitle, parseDate } from "../text.js";
+import { cleanTitle, parseDate, isEmptyBoard } from "../text.js";
 import { rankNoticeBoards, isNoticeLabel } from "../rank.js";
 
 export const id = "usm";
@@ -126,6 +126,7 @@ export async function fetchPosts(session, config) {
   const r = await session.get(boardUrl(config));
   if (r.status !== 200) throw new Error(`목록 화면 응답 ${r.status}`);
   const posts = parseList(r.text, config);
+  if (!posts.length && isEmptyBoard(r.text)) return { method: "list", posts: [] };
   if (!posts.length) throw new Error("목록에서 글을 하나도 찾지 못했어요 (게시판이 아니거나 홈페이지 구조가 바뀌었을 수 있어요)");
   return { method: "list", posts };
 }

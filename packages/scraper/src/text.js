@@ -48,3 +48,12 @@ export function isNoAccessPage(html) {
   if (s.length > 6000) return false;
   return /location\.href\s*=\s*["'][^"']*login/i.test(s) || /alert\(\s*["'][^"']*(읽기\s*권한이\s*없|로그인\s*(이|을|후)|권한이\s*없습니다)/.test(s);
 }
+
+/**
+ * 글이 하나도 없는 게시판 화면인가 ("등록된 게시물이 없습니다" 또는 빈 표).
+ * 새 학기에 새로 만든 게시판(울산 남목고 등)을 "고장"으로 세지 않으려고 쓴다.
+ */
+export function isEmptyBoard(html) {
+  const s = String(html ?? "");
+  return /(등록된|조회된|검색된)\s*(게시물|게시글|글|내용|자료)이\s*없|게시물이\s*없습니다|데이터가\s*없습니다/.test(s) || /<tbody[^>]*>\s*<\/tbody>/.test(s);
+}

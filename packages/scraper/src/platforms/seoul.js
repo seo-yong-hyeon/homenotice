@@ -8,7 +8,7 @@
 //   2) 화면이 하는 것과 똑같이 목록/상세를 POST 로 요청한다.
 // 학부모가 누를 "홈페이지 원문" 주소는 /{메뉴번호}/subMenu.do?bbsId=..&nttId=.. (브라우저에서 바로 그 글이 열림)
 import * as cheerio from "cheerio";
-import { cleanTitle, parseDate } from "../text.js";
+import { cleanTitle, parseDate, isEmptyBoard } from "../text.js";
 import { rankNoticeBoards, isNoticeLabel } from "../rank.js";
 
 export const id = "seoul";
@@ -159,6 +159,7 @@ export async function fetchPosts(session, config) {
   const r = await session.post(ajaxUrl(config, form, "List"), { ...form, pageIndex: "1" });
   if (r.status !== 200) throw new Error(`목록 응답 ${r.status}`);
   const posts = parseList(r.text, { ...config, bbsId: form.bbsId });
+  if (!posts.length && isEmptyBoard(r.text)) return { method: "list", posts: [] };
   if (!posts.length) throw new Error("목록에서 글을 하나도 찾지 못했어요 (홈페이지 구조가 바뀌었을 수 있어요)");
   return { method: "list", posts };
 }

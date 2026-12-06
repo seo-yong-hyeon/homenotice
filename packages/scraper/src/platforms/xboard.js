@@ -6,7 +6,7 @@
 //   상세: {host}{path}?mode=view&number=561&tbnum=1
 // 가정통신문(xhomenews) 상세 화면에는 작성일이 없어서 목록의 날짜를 쓴다.
 import * as cheerio from "cheerio";
-import { cleanTitle, parseDate } from "../text.js";
+import { cleanTitle, parseDate, isEmptyBoard } from "../text.js";
 import { rankNoticeBoards } from "../rank.js";
 
 export const id = "xboard";
@@ -114,6 +114,7 @@ export async function fetchPosts(session, config) {
   const r = await session.get(boardUrl(config));
   if (r.status !== 200) throw new Error(`목록 화면 응답 ${r.status}`);
   const posts = parseList(r.text, config);
+  if (!posts.length && isEmptyBoard(r.text)) return { method: "list", posts: [] };
   if (!posts.length) throw new Error("목록에서 글을 하나도 찾지 못했어요 (홈페이지 구조가 바뀌었을 수 있어요)");
   return { method: "list", posts };
 }

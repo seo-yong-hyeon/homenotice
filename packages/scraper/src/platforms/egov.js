@@ -11,7 +11,7 @@
 //   상세의 첨부파일: 링크(<a href>), RAONK/DEXT5 업로더(AddUploadedFile), xFreeUploader(fileAttachAddTxt),
 //                   부산(data-path 속성), fn_fileDownload('키') 등 여러 방식
 import * as cheerio from "cheerio";
-import { cleanTitle, parseDate, isNoAccessPage } from "../text.js";
+import { cleanTitle, parseDate, isNoAccessPage, isEmptyBoard } from "../text.js";
 import { rankNoticeBoards, isNoticeLabel } from "../rank.js";
 
 export const id = "egov";
@@ -253,6 +253,7 @@ export async function fetchPosts(session, config) {
   const r = await session.get(boardUrl(config));
   if (r.status !== 200) throw new Error(`목록 화면 응답 ${r.status}`);
   const posts = parseList(r.text, config);
+  if (!posts.length && isEmptyBoard(r.text)) return { method: "list", posts: [] };
   if (!posts.length) {
     if (/로그인|권한이 없/.test(r.text) && !/<tbody/.test(r.text)) throw new Error("회원만 볼 수 있는 게시판이에요");
     throw new Error("목록에서 글을 하나도 찾지 못했어요 (홈페이지 구조가 바뀌었을 수 있어요)");
