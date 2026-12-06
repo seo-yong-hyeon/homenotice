@@ -14,7 +14,7 @@ import * as usm from "./platforms/usm.js";
 import * as xboard from "./platforms/xboard.js";
 import { createSession } from "./http.js";
 import { splitCategory, isExcluded } from "./text.js";
-import { WEAK_SCORE } from "./rank.js";
+import { WEAK_SCORE, rankNoticeBoards } from "./rank.js";
 
 // 순서가 중요하다: 앞의 것부터 matches() 를 확인한다. seoul 은 메뉴 모양만 보므로 맨 뒤.
 export const PLATFORMS = { [nuri.id]: nuri, [egov.id]: egov, [usm.id]: usm, [xboard.id]: xboard, [seoul.id]: seoul };
@@ -98,7 +98,14 @@ export async function detect(homepage) {
   }
   for (const p of Object.values(PLATFORMS)) {
     if (p.matches(page.text)) {
-      const candidates = p.discover(page.text, page.url);
+      let candidates = p.discover(page.text, page.url);
+      let lockedNote = null;
+      // 광주 새 누리집처럼 메뉴 주소를 서버에 물어봐야 하는 경우 (서버가 허락한 메뉴만 씀)
+      if (!candidates.length && p.checkLockedMenus) {
+        const { boards, locked } = await p.checkLockedMenus(session, page.text, page.url);
+        candidates = rankNoticeBoards(boards);
+        if (!candidates.length && locked.length) lockedNote = p.lockedNote(locked[0]);
+      }
       return {
         homepage: start,
         finalUrl: page.url,
@@ -107,7 +114,7 @@ export async function detect(homepage) {
         boards: p.listBoards ? p.listBoards(page.text, page.url) : [],
         // 후보가 없을 때 운영자에게 보여 줄 까닭 (예: 로그인해야 열리는 메뉴)
         note: !candidates.length
-          ? (p.diagnose?.(page.text, page.url) ?? null)
+          ? (lockedNote ?? p.diagnose?.(page.text, page.url) ?? null)
           : candidates[0].score < WEAK_SCORE
             ? `학교 자체 가정통신문 게시판을 못 찾아 "${candidates[0].label}" 을(를) 골랐어요. 교육청 공통·돌봄 게시판일 수 있으니 확인해 주세요.`
             : null,

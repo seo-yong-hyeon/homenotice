@@ -197,7 +197,7 @@ test("광주 고실중: 가정통신문 메뉴가 로그인 전용이면 까닭�
   const html = fx("gwangju-gosil-main.html");
   assert.ok(egov.matches(html));
   assert.deepEqual(egov.discover(html, "https://ngosil.jge.ms.kr/gosil_ms/main.do"), []);
-  assert.match(egov.diagnose(html), /가정통신문.*로그인한 회원만/);
+  assert.match(egov.diagnose(html), /가정통신문.*로그인한 회원에게만/);
   assert.equal(egov.diagnose(fx("busan-namsan-main.html")), null);
 });
 
@@ -205,4 +205,28 @@ test("부산 개금고: 메뉴 이름이 '가정&학생통신문' 이어도 찾�
   const [best] = egov.discover(fx("busan-kaekeum-main.html"), "http://school.busanedu.net/kaekeum-h/main.do");
   assert.equal(best.label, "가정&학생통신문");
   assert.equal(best.config.bbsId, "1022416");
+});
+
+test("광주 새 누리집 메뉴(menuAccessCheck): 서버가 허락하면 게시판으로 쓰고, 막으면 locked", async () => {
+  const html = fx("gwangju-gosil-main.html");
+  const calls = [];
+  const answer = (access) => ({
+    post: async (url, form) => {
+      calls.push([url, form]);
+      return {
+        status: 200,
+        url,
+        text: JSON.stringify({
+          menuTy: '"BBS"',
+          menuUrl: JSON.stringify(`/gosil_ms/na/ntt/selectNttList.do?mi=${form.menuId}&bbsId=5144`),
+          accessVal: JSON.stringify(access),
+        }),
+      };
+    },
+  });
+  const open = await egov.checkLockedMenus(answer("Y"), html, "https://ngosil.jge.ms.kr/gosil_ms/main.do");
+  assert.deepEqual(calls[0], ["https://ngosil.jge.ms.kr/gosil_ms/mn/menu/menuAccess.do", { menuId: "9287" }]);
+  assert.deepEqual(open.boards[0].config, { host: "https://ngosil.jge.ms.kr", site: "gosil_ms", mi: "9287", bbsId: "5144" });
+  const closed = await egov.checkLockedMenus(answer("N"), html, "https://ngosil.jge.ms.kr/gosil_ms/main.do");
+  assert.deepEqual(closed, { boards: [], locked: ["가정통신문"] });
 });

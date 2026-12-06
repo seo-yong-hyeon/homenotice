@@ -22,7 +22,45 @@ export const label = "전자정부형 학교 홈페이지";
  * 학교 자체 메뉴(href="/학교/na/ntt/…")만 센다. 충북 학교 화면의 교육청 배너(https://www.cbe.go.kr/…/selectNttList.do) 같은 바깥 링크는 제외.
  */
 export function matches(html) {
-  return /href=["']\/[^/"']+\/na\/ntt\/selectNttList\.do/.test(html);
+  return /href=["']\/[^/"']+\/na\/ntt\/selectNttList\.do/.test(html) || MENU_ACCESS.test(html);
+}
+
+/** 광주 새 누리집: 메뉴가 주소 대신 menuAccessCheck('메뉴번호', '학교') 로 되어 있다 */
+const MENU_ACCESS = /onclick=["']menuAccessCheck\(\s*'(\d+)'\s*,\s*'([\w-]+)'\s*\)/;
+
+/**
+ * menuAccessCheck 메뉴 가운데 가정통신문 같은 것을, 브라우저가 하는 것과 똑같이 서버에 물어본다
+ * (POST /{학교}/mn/menu/menuAccess.do → {accessVal, menuUrl}).
+ * 서버가 열어 준(Y) 메뉴만 게시판으로 쓰고, 막은(N) 메뉴는 locked 로 돌려준다. 막힌 주소로 직접 들어가지 않는다.
+ * @returns {Promise<{boards:{config:object,label:string,path:string[]}[], locked:string[]}>}
+ */
+export async function checkLockedMenus(session, html, pageUrl) {
+  const $ = cheerio.load(html);
+  const origin = new URL(pageUrl).origin;
+  const seen = new Set();
+  const menus = [];
+  $("a[onclick*='menuAccessCheck(']").each((_, el) => {
+    const m = MENU_ACCESS.exec(`onclick="${$(el).attr("onclick")}"`);
+    const label = menuText($(el).text());
+    if (!m || !isNoticeLabel(label) || seen.has(m[1])) return;
+    seen.add(m[1]);
+    menus.push({ mi: m[1], site: m[2], label });
+  });
+  const boards = [];
+  const locked = [];
+  for (const menu of menus.slice(0, 3)) {
+    try {
+      const r = await session.post(`${origin}/${menu.site}/mn/menu/menuAccess.do`, { menuId: menu.mi });
+      const data = JSON.parse(r.text);
+      const access = JSON.parse(data.accessVal || '""');
+      const config = configFromUrl(new URL(JSON.parse(data.menuUrl || '""'), origin).href);
+      if (access === "Y" && config) boards.push({ config, label: menu.label, path: [] });
+      else locked.push(menu.label);
+    } catch {
+      locked.push(menu.label);
+    }
+  }
+  return { boards, locked };
 }
 
 /** 게시판 목록(또는 상세) 주소 → 게시판 설정. 아니면 null */
@@ -94,17 +132,19 @@ export function discover(html, pageUrl) {
 
 /**
  * 가정통신문 게시판을 못 찾았을 때 운영자에게 보여 줄 까닭. 모르면 null.
- * 광주 일부 학교는 메뉴가 주소 대신 menuAccessCheck('메뉴번호', '학교') 로 되어 있어 로그인해야 열린다.
+ * 광주 새 누리집은 메뉴가 주소 대신 menuAccessCheck('메뉴번호', '학교') 로 되어 있고, 서버가 허락해야 열린다.
  */
 export function diagnose(html) {
   const $ = cheerio.load(html);
   const locked = $("a[onclick*='menuAccessCheck(']")
     .toArray()
     .map((a) => menuText($(a).text()))
-    .filter((t) => t.includes("가정통신"));
-  if (locked.length) return `"${locked[0]}" 메뉴가 로그인한 회원만 열 수 있게 되어 있어요. 학교에 공개 게시판으로 바꿀 수 있는지 문의해야 해요.`;
-  return null;
+    .filter(isNoticeLabel);
+  return locked.length ? lockedNote(locked[0]) : null;
 }
+
+export const lockedNote = (label) =>
+  `"${label}" 메뉴는 학교 홈페이지가 로그인한 회원에게만 열어 줘요. 학교에 공개 게시판으로 바꿀 수 있는지 문의해야 해요.`;
 
 /** 목록 화면 HTML → 글 목록 */
 export function parseList(html, config) {
