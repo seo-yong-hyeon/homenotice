@@ -16,9 +16,12 @@ import { cleanTitle, parseDate } from "../text.js";
 export const id = "egov";
 export const label = "전자정부형 학교 홈페이지";
 
-/** 이 홈페이지가 전자정부형인가 */
+/**
+ * 이 홈페이지가 전자정부형인가.
+ * 학교 자체 메뉴(href="/학교/na/ntt/…")만 센다. 충북 학교 화면의 교육청 배너(https://www.cbe.go.kr/…/selectNttList.do) 같은 바깥 링크는 제외.
+ */
 export function matches(html) {
-  return /\/na\/ntt\/selectNttList\.do/.test(html);
+  return /href=["']\/[^/"']+\/na\/ntt\/selectNttList\.do/.test(html);
 }
 
 /** 게시판 목록(또는 상세) 주소 → 게시판 설정. 아니면 null */

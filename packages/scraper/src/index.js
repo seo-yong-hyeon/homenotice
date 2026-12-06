@@ -10,11 +10,12 @@
 import * as nuri from "./platforms/nuri.js";
 import * as egov from "./platforms/egov.js";
 import * as seoul from "./platforms/seoul.js";
+import * as usm from "./platforms/usm.js";
 import { createSession } from "./http.js";
 import { splitCategory, isExcluded } from "./text.js";
 
 // 순서가 중요하다: 앞의 것부터 matches() 를 확인한다. seoul 은 메뉴 모양만 보므로 맨 뒤.
-export const PLATFORMS = { [nuri.id]: nuri, [egov.id]: egov, [seoul.id]: seoul };
+export const PLATFORMS = { [nuri.id]: nuri, [egov.id]: egov, [usm.id]: usm, [seoul.id]: seoul };
 export { createSession } from "./http.js";
 export * from "./text.js";
 
@@ -54,10 +55,14 @@ export async function detect(homepage) {
     page = await session.get(start.replace(/^http:/, "https:"), { followScript: true });
   }
   // 누리집은 / 가 짧은 이동 페이지이고 실제 첫 화면은 /main.do
+  // 한 서버에 여러 학교가 있는 곳(school.use.go.kr/학교 등)은 서버 맨 앞이 아니라 학교 폴더 안의 main.do 를 본다
   if (!Object.values(PLATFORMS).some((p) => p.matches(page.text))) {
+    const u = new URL(page.url);
+    const first = u.pathname.split("/")[1];
+    const guess = first && !first.includes(".") ? `/${first}/main.do` : "/main.do";
     try {
-      const main = await session.get(new URL("/main.do", page.url).href, { followScript: true });
-      if (main.status === 200) page = main;
+      const main = await session.get(new URL(guess, u).href, { followScript: true });
+      if (main.status === 200 && Object.values(PLATFORMS).some((p) => p.matches(main.text))) page = main;
     } catch {
       /* 그대로 진행 */
     }
