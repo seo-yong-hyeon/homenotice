@@ -16,12 +16,21 @@
 - [ ] README 의 지원 현황 표 갱신
 
 ## 트랙 B — 수집·알림 핵심 로직 (`packages/core` 새로 만들기) · 브랜치 `feat/core-crawler`
-- [ ] 게시판 하나 수집: `fetchBoard` → 처음 보는 글 찾기 → 상세 읽기 → 저장할 글 목록
+- [x] 게시판 하나 수집: `fetchBoard` → 처음 보는 글 찾기 → 상세 읽기 → 저장할 글 목록
   - baseline(처음 등록 시 알림 없음), 최근 3일 규칙, 제외 단어, 연속 실패 횟수, 홈페이지에서 사라진 글 처리
-- [ ] 저장소 인터페이스 (Supabase 구현 + 테스트용 메모리 구현). DB 는 `001_init.sql` 구조를 따름
-- [ ] 수집 대상 고르기: 마지막 확인 후 `interval_minutes` 가 지난 게시판만, 한 번에 N개
-- [ ] Expo 푸시 발송: 학교 구독 기기 조회 → 100개씩 묶어 발송 → 무효 토큰 정리 (fetch 는 테스트에서 가짜로)
-- [ ] 위 전부 테스트 (실제 DB·실제 푸시 없이)
+- [x] 저장소 인터페이스 (Supabase 구현 + 테스트용 메모리 구현). DB 는 `001_init.sql` 구조를 따름
+- [x] 수집 대상 고르기: 마지막 확인 후 `interval_minutes` 가 지난 게시판만, 한 번에 N개
+- [x] Expo 푸시 발송: 학교 구독 기기 조회 → 100개씩 묶어 발송 → 무효 토큰 정리 (fetch 는 테스트에서 가짜로)
+- [x] 위 전부 테스트 (실제 DB·실제 푸시 없이)
+
+메모 (트랙 B, 2026-12-07)
+- 실제 작업 브랜치는 `claude/core-crawler-416022` (worktree 이름을 따름).
+- 진입점은 `runCrawl({ store, push, ... })`. 트랙 D 에서 부르는 예시 코드는 `packages/core/README.md`.
+- 수집 대상은 기본으로 `status='active'` 학교만. 운영 시작 전(draft)에 baseline 을 미리 만들려면 `statuses: ["active","draft"]`.
+- 지워진 글 판단: 첫 페이지 글 번호의 가운데 값보다 큰데 목록에 없는 글만 숨김(뒤 페이지로 밀려난 글과 구별).
+- 알림 폭탄 방지 장치를 하나 더 넣음: 한 번에 알림 대상이 10개 넘으면 알림 생략, 작성일 모르는 새 글은 3개 이하일 때만 알림.
+- 같은 학교 새 글 여러 개는 알림 하나로 묶음("○○중학교 가정통신문 3건").
+- `@supabase/supabase-js` 2.119.2 를 `packages/core` 의존성으로 추가 → `package-lock.json` 이 바뀜(아침 병합 때 `npm install` 로 정리).
 
 ## 트랙 C — 학부모·학생 앱 (`apps/mobile` 새로 만들기, Expo) · 브랜치 `feat/mobile-app`
 - [ ] Expo(SDK 최신 안정판) + expo-router 프로젝트

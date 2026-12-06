@@ -8,6 +8,7 @@
 ```
 homenotice/
 ├─ packages/scraper   게시판 읽기 모듈 (완료: 학교통합누리집)
+├─ packages/core      수집·저장·알림 핵심 로직 (runCrawl) — 사용법은 packages/core/README.md
 ├─ supabase/          데이터베이스 설계 (001_init.sql)
 ├─ scripts/try.mjs    실제 홈페이지를 읽어 보는 시험 도구
 ├─ apps/web           (예정) 운영자 화면 + 수집 서버 API + 개인정보 처리방침 — Next.js, 버셀 서울(icn1)
