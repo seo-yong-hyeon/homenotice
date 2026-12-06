@@ -40,6 +40,7 @@ export async function GET(req) {
 
 ```json
 { "candidates": 12, "picked": 10, "crawled": 10, "skipped": 0, "failed": 1, "newPosts": 2, "alerts": 1,
+  "retriedAlerts": 0, "prunedLogs": 0,
   "notify": { "schools": 1, "devices": 37, "sent": 37, "failed": 0, "removedTokens": 0, "notifiedPosts": 1, "errors": [] },
   "boards": [{ "boardId": "…", "ok": true, "method": "rss", "found": 15, "newPosts": 1, "alerts": 1, "hidden": 0 }] }
 ```
@@ -56,7 +57,17 @@ export async function GET(req) {
 | `concurrency` | 3 | 동시에 읽는 게시판 수 |
 | `statuses` | `["active"]` | 이 상태의 학교만 수집. `["active","draft"]` 로 하면 운영 시작 전에 baseline 을 미리 만들 수 있음 |
 | `crawlOptions` | | `recentDays`(3), `maxDetailsPerRun`(30), `detailDelayMs`(0), `maxAlertsPerRun`(10), `maxUndatedAlerts`(3) |
+| `retryAlertHours` | 24 | 못 보낸 알림을 다시 보내는 기한(시간). 0 이면 안 함 |
+| `keepLogDays` | 30 | 한국 시간 새벽 4시대에 이보다 오래된 `crawl_logs` 를 지움. 0 이면 안 지움 |
 | `log` | 없음 | 진행 상황 한 줄씩 |
+
+## 운영자 화면용 함수
+
+```js
+import { listBrokenBoards, subscriberStats } from "@homenotice/core";
+await listBrokenBoards({ store });            // [{ board, reason: "연속 5번 실패 — 인증서 오류", severity }] 심한 순
+await subscriberStats({ store, schoolIds });  // [{ schoolId, total, parent, student }] 숫자만
+```
 
 ## 규칙 (CLAUDE.md 설계 원칙)
 
@@ -70,7 +81,9 @@ export async function GET(req) {
   상세 읽기만 실패한 글은 목록 정보로 저장하고 `crawl_logs.error` 에 경고를 남긴다.
 - **지워진 글**: 첫 페이지만 보므로 "안 보임 = 지워짐" 이 아니다. 글 번호가 숫자일 때 지금 목록의 **가운데 번호보다 큰데** 빠진 글만 숨긴다(`hidden=true`).
   다시 나타나면 되살린다. 맨 위 고정 공지가 오래된 번호여도 기준이 흔들리지 않는다.
-- **푸시 실패**: 묶음 전체가 통신 오류로 실패하면 `notified_at` 을 남기지 않는다. `DeviceNotRegistered` 기기는 지운다(구독도 함께 지워짐).
+- **푸시 실패**: 429·5xx·연결 끊김은 1초→2초 기다렸다 최대 2번 더 보낸다. 그래도 묶음 전체가 실패하면 `notified_at` 을 남기지 않고
+  `push_pending=true` 로 남겨 다음 수집 때 다시 보낸다(처음 본 지 24시간 안의 글만). `DeviceNotRegistered` 기기는 지운다(구독도 함께 지워짐).
+  → **`supabase/migrations/002_push_pending.sql` 을 001 다음에 꼭 실행해야 한다**(없으면 글 저장이 실패함).
 
 ## 저장소 인터페이스
 

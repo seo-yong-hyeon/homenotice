@@ -15,6 +15,7 @@ export const RUN_DEFAULTS = {
   limit: 10, // 한 번에 수집할 최대 게시판 수 (서버 함수 실행 시간 제한 안에 끝나도록)
   concurrency: 3, // 동시에 읽는 게시판 수
   statuses: ["active"], // 이 상태의 학교만 수집 (운영 시작 전 draft, 중지 paused 는 제외)
+  retryAlertHours: 24, // 발송이 실패해 남은 알림(push_pending)을 이 시간 안에 처음 본 글이면 다음 수집 때 다시 보냄
   keepLogDays: 30, // 수집 기록 보관 날수. 한국 시간 새벽 4시대에 이보다 오래된 기록을 지움 (0 이면 안 지움)
 };
 
@@ -29,6 +30,7 @@ export const RUN_DEFAULTS = {
  * @param {string[]} [args.statuses]
  * @param {object} [args.crawlOptions] crawlBoard 의 options (recentDays 등)
  * @param {number} [args.keepLogDays]
+ * @param {number} [args.retryAlertHours] 0 이면 못 보낸 알림을 다시 보내지 않음
  * @param {(msg:string) => void} [args.log]
  */
 export async function runCrawl({
@@ -41,6 +43,7 @@ export async function runCrawl({
   statuses = RUN_DEFAULTS.statuses,
   crawlOptions = {},
   keepLogDays = RUN_DEFAULTS.keepLogDays,
+  retryAlertHours = RUN_DEFAULTS.retryAlertHours,
   log = () => {},
 } = {}) {
   if (!store) throw new Error("runCrawl: store 가 필요해요");
@@ -63,7 +66,19 @@ export async function runCrawl({
     }
   });
 
-  const alerts = results.flatMap((r) => (r.alerts || []).map((a) => ({ ...a, schoolName: r.schoolName })));
+  const fresh = results.flatMap((r) => (r.alerts || []).map((a) => ({ ...a, schoolName: r.schoolName })));
+  let retried = [];
+  if (push && retryAlertHours > 0) {
+    try {
+      const since = new Date(startedAt.getTime() - retryAlertHours * 3_600_000);
+      const freshIds = new Set(fresh.map((a) => a.id));
+      retried = (await store.listPendingAlerts(since)).filter((a) => !freshIds.has(a.id));
+      if (retried.length) log(`지난번에 못 보낸 알림 ${retried.length}개 다시 보냄`);
+    } catch (err) {
+      log(`못 보낸 알림 조회 오류 - ${errorText(err)}`);
+    }
+  }
+  const alerts = [...retried, ...fresh];
   let notify = null;
   if (push && alerts.length) {
     try {
@@ -94,7 +109,8 @@ export async function runCrawl({
     skipped: results.length - crawled.length,
     failed: crawled.filter((r) => !r.ok).length,
     newPosts: crawled.reduce((n, r) => n + (r.saved?.length || 0), 0),
-    alerts: alerts.length,
+    alerts: fresh.length,
+    retriedAlerts: retried.length,
     notify,
     prunedLogs,
     boards: results.map((r) => ({

@@ -74,6 +74,7 @@
 - [B] Expo 일시 오류 재시도: 429(요청 너무 많음)·5xx·연결 끊김이면 1초→2초 기다렸다 최대 2번 더 보냄, 400 같은 요청 오류는 바로 포기 — Expo 서버가 잠깐 불안정해도 알림이 빠지지 않게 · `packages/core/src/push.js` createExpoPush({ retries, retryDelayMs })
 - [B] 오래된 수집 기록 정리: runCrawl 이 한국 시간 새벽 4시대에 30일 넘은 crawl_logs 를 지움(keepLogDays 로 조절, 0 이면 끔) — 게시판 100개면 하루 1만 4천 줄씩 쌓여 무료 DB 용량을 넘기지 않게 · `packages/core/src/maintenance.js` pruneCrawlLogs
 - [B] 고장 게시판 목록·구독 기기 수 통계: listBrokenBoards(연속 3번 실패 / 한 번도 못 읽음 / 24시간째 성공 없음, 이유와 마지막 오류를 붙여 심한 순), subscriberStats(학교별 구독 기기 수, 학부모/학생 별 — 숫자만) — 트랙 D 운영자 대시보드에서 바로 쓰도록 · `packages/core/src/maintenance.js`
+- [B] 못 보낸 알림 다시 보내기: 알림 대상 글을 push_pending=true 로 저장하고 발송 성공 때 해제. Expo 장애로 통째로 실패하면 다음 수집 때(처음 본 지 24시간 안이면) 다시 보냄 — 서버가 잠깐 멈춰도 가정통신문 알림이 사라지지 않게 · `supabase/migrations/002_push_pending.sql`, `packages/core/src/run.js` (002 실행 필요)
 
 ## 아침에 합치기 (사용자와 함께)
 - [ ] 각 브랜치 검토 후 `main` 에 병합, `npm install` 로 package-lock 정리
@@ -82,6 +83,7 @@
 
 ## 사용자 확인 필요
 - 새 Supabase 프로젝트 만들기 (지역: Northeast Asia - Seoul) → `001_init.sql` 실행
+  → 이어서 `002_push_pending.sql` 도 실행 (트랙 B 의 "못 보낸 알림 다시 보내기"용. 안 하면 수집 때 글 저장이 실패함)
 - NEIS API 키를 `apps/web/.env.local` 에 넣기
 - Expo 계정, 앱 이름·아이콘, 구글/애플 개발자 등록
 - 버셀 프로젝트 연결과 배포

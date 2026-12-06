@@ -167,7 +167,22 @@ export function createSupabaseStore({ url, serviceRoleKey, client } = {}) {
 
     async markNotified(postIds, at) {
       const iso = at instanceof Date ? at.toISOString() : at;
-      for (const part of chunk(postIds, IN_CHUNK)) check(await db.from("posts").update({ notified_at: iso }).in("id", part), "알림 기록");
+      for (const part of chunk(postIds, IN_CHUNK)) check(await db.from("posts").update({ notified_at: iso, push_pending: false }).in("id", part), "알림 기록");
+    },
+
+    async listPendingAlerts(since) {
+      const data = check(
+        await db
+          .from("posts")
+          .select("id, school_id, title, url, schools!inner(name, status)")
+          .eq("push_pending", true)
+          .gte("first_seen_at", since instanceof Date ? since.toISOString() : since)
+          .eq("schools.status", "active")
+          .order("id")
+          .limit(500),
+        "못 보낸 알림",
+      );
+      return data.map((r) => ({ id: r.id, schoolId: r.school_id, schoolName: r.schools?.name ?? null, title: r.title, url: r.url }));
     },
   };
 }

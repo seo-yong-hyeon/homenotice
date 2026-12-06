@@ -87,24 +87,26 @@ export async function crawlBoard({ board, store, scraper, now = () => new Date()
     });
   }
 
+  // 알림 보낼 글 고르기 (저장 전에 정해서 push_pending 으로 함께 저장 → 발송이 실패해도 다음 수집 때 다시 보냄)
+  let alertRows = [];
+  if (board.baselineDone) {
+    const candidates = rows.filter((p) => p.notify);
+    const dated = candidates.filter((p) => p.postedAt && isRecent(p.postedAt, startedAt, opt.recentDays));
+    const undated = candidates.filter((p) => !p.postedAt);
+    alertRows = [...dated, ...(undated.length <= opt.maxUndatedAlerts ? undated : [])];
+    if (undated.length > opt.maxUndatedAlerts) warnings.push(`작성일을 모르는 새 글 ${undated.length}개는 알림 생략`);
+    if (alertRows.length > opt.maxAlertsPerRun) {
+      warnings.push(`알림 대상이 ${alertRows.length}개로 너무 많아 알림 생략 (홈페이지 개편 의심)`);
+      alertRows = [];
+    }
+  }
+  for (const r of alertRows) r.pushPending = true;
+
   // 저장 (동시에 다른 수집이 먼저 넣은 글은 건너뛰므로, 실제로 저장된 것만 이어서 처리)
   const inserted = rows.length ? await store.insertPosts(rows) : [];
   const idByExt = new Map(inserted.map((s) => [String(s.externalId), s.id]));
   const saved = rows.filter((r) => idByExt.has(r.externalId)).map((r) => ({ ...r, id: idByExt.get(r.externalId) }));
-
-  // 알림 보낼 글 고르기
-  let alerts = [];
-  if (board.baselineDone) {
-    const candidates = saved.filter((p) => p.notify);
-    const dated = candidates.filter((p) => p.postedAt && isRecent(p.postedAt, startedAt, opt.recentDays));
-    const undated = candidates.filter((p) => !p.postedAt);
-    alerts = [...dated, ...(undated.length <= opt.maxUndatedAlerts ? undated : [])];
-    if (undated.length > opt.maxUndatedAlerts) warnings.push(`작성일을 모르는 새 글 ${undated.length}개는 알림 생략`);
-    if (alerts.length > opt.maxAlertsPerRun) {
-      warnings.push(`알림 대상이 ${alerts.length}개로 너무 많아 알림 생략 (홈페이지 개편 의심)`);
-      alerts = [];
-    }
-  }
+  const alerts = saved.filter((r) => r.pushPending);
 
   // 홈페이지에서 사라진 글 숨기기 / 다시 나타난 글 되살리기
   const restoreIds = known.filter((k) => k.hidden).map((k) => k.id);

@@ -72,7 +72,7 @@ test("글 저장: (board_id, external_id) 가 겹치면 건너뛰는 upsert", as
   assert.deepEqual(saved, [{ id: 7, externalId: "102" }]);
   const [, rows, opts] = has(client.queries[0], "upsert");
   assert.deepEqual(opts, { onConflict: "board_id,external_id", ignoreDuplicates: true });
-  assert.deepEqual(rows[0], { board_id: "b1", school_id: "s1", external_id: "102", title: "t", category: null, url: "u", posted_at: "2026-12-07", attachments: [], notify: true, first_seen_at: "2026-12-07T00:00:00.000Z" });
+  assert.deepEqual(rows[0], { board_id: "b1", school_id: "s1", external_id: "102", title: "t", category: null, url: "u", posted_at: "2026-12-07", attachments: [], notify: true, push_pending: false, first_seen_at: "2026-12-07T00:00:00.000Z" });
 });
 
 test("게시판 상태 쓰기는 DB 열 이름으로, 모르는 항목은 거부", async () => {
@@ -122,4 +122,20 @@ test("구독 기기 수는 행을 받지 않고 개수만 센다(head)", async (
   });
   assert.deepEqual(await createSupabaseStore({ client }).countSubscribers("s1"), { total: 10, parent: 7, student: 2 });
   assert.equal(has(client.queries[0], "select")[2].head, true);
+});
+
+test("못 보낸 알림 조회: push_pending 이고 운영 중 학교의 최근 글만", async () => {
+  const client = fakeClient(() => ({ data: [{ id: 3, school_id: "s1", title: "t", url: "u", schools: { name: "세연중학교", status: "active" } }], error: null }));
+  const r = await createSupabaseStore({ client }).listPendingAlerts(new Date("2026-12-06T00:00:00Z"));
+  assert.deepEqual(r, [{ id: 3, schoolId: "s1", schoolName: "세연중학교", title: "t", url: "u" }]);
+  const q = client.queries[0];
+  assert.deepEqual(has(q, "gte"), ["gte", "first_seen_at", "2026-12-06T00:00:00.000Z"]);
+  assert.ok(q.calls.some((c) => c[0] === "eq" && c[1] === "push_pending" && c[2] === true));
+  assert.ok(q.calls.some((c) => c[0] === "eq" && c[1] === "schools.status" && c[2] === "active"));
+});
+
+test("알림 기록은 notified_at 과 push_pending 해제를 함께", async () => {
+  const client = fakeClient(() => ({ data: null, error: null }));
+  await createSupabaseStore({ client }).markNotified([1, 2], new Date("2026-12-07T00:00:00Z"));
+  assert.deepEqual(has(client.queries[0], "update")[1], { notified_at: "2026-12-07T00:00:00.000Z", push_pending: false });
 });

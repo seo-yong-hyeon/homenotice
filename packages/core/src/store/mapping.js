@@ -58,6 +58,7 @@ export function postToRow(p) {
     posted_at: p.postedAt ?? null,
     attachments: p.attachments ?? [],
     notify: p.notify ?? true,
+    push_pending: !!p.pushPending,
     first_seen_at: p.firstSeenAt instanceof Date ? p.firstSeenAt.toISOString() : p.firstSeenAt,
   };
 }

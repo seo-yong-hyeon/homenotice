@@ -118,3 +118,55 @@ test("저장소 오류가 나도 다른 게시판은 계속하고 결과에 남�
 test("store 가 없으면 바로 알려 준다", async () => {
   await assert.rejects(() => runCrawl({}), /store/);
 });
+
+test("Expo 가 통째로 실패한 알림은 다음 수집 때 다시 보낸다(한 번만)", async () => {
+  const { store, scraper, fetch, now } = world();
+  const push = createExpoPush({ fetch, retries: 0 });
+  await runCrawl({ store, scraper, push, now });
+
+  now.advance(15);
+  scraper.posts = [post(102, "겨울방학 안내", "2026-12-07"), ...scraper.posts];
+  fetch.status = 503;
+  const r1 = await runCrawl({ store, scraper, push, now });
+  assert.equal(r1.notify.notifiedPosts, 0);
+  const p102 = () => store.data.posts.find((p) => p.external_id === "102");
+  assert.equal(p102().push_pending, true);
+  assert.equal(p102().notified_at, null);
+
+  // 다음 수집: 아직 10분이 안 됐어도(읽을 게시판이 없어도) 못 보낸 알림은 다시 보낸다
+  now.advance(5);
+  fetch.status = 200;
+  const r2 = await runCrawl({ store, scraper, push, now });
+  assert.equal(r2.picked, 0);
+  assert.equal(r2.retriedAlerts, 1);
+  assert.equal(r2.notify.sent, 1);
+  assert.equal(p102().push_pending, false);
+  assert.ok(p102().notified_at);
+
+  // 그다음엔 다시 보내지 않음
+  now.advance(15);
+  const before = fetch.requests.length;
+  const r3 = await runCrawl({ store, scraper, push, now });
+  assert.equal(r3.retriedAlerts, 0);
+  assert.equal(fetch.requests.length, before);
+});
+
+test("하루가 지난 못 보낸 알림은 다시 보내지 않는다(늦은 알림 방지)", async () => {
+  const { store, scraper, fetch, now } = world();
+  const push = createExpoPush({ fetch, retries: 0 });
+  await runCrawl({ store, scraper, push, now });
+  now.advance(15);
+  scraper.posts = [post(102, "겨울방학 안내", "2026-12-07"), ...scraper.posts];
+  fetch.status = 503;
+  await runCrawl({ store, scraper, push, now });
+  fetch.status = 200;
+  now.advance(25 * 60);
+  const r = await runCrawl({ store, scraper, push, now });
+  assert.equal(r.retriedAlerts, 0);
+});
+
+test("baseline 으로 저장한 글은 push_pending 이 아니다", async () => {
+  const { store, scraper, now } = world();
+  await runCrawl({ store, scraper, now });
+  assert.ok(store.data.posts.every((p) => p.push_pending === false));
+});
