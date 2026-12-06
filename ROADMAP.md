@@ -54,6 +54,8 @@
 - 게시판 읽기 모듈은 `serverExternalPackages` 로 묶지 않고 불러온다(모듈이 `certs/` 를 파일 경로로 읽기 때문). 배포 때 `certs/` 가 함께 올라가도록 `outputFileTracingIncludes` 설정.
 - "수집 시험(개발용)" 버튼: 개발용 모드에서만 게시판을 한 번 읽어 글을 저장(알림 없음). 트랙 B 연결 후에는 core 로 바꾸거나 지운다.
 - `/api/cron/crawl` 은 `Authorization: Bearer <CRON_SECRET>` 확인만 하고 `connected:false` 를 돌려준다(트랙 B 연결 예정).
+- 확인 못 한 것: Supabase 로그인·저장은 프로젝트가 없어 실제로 돌려 보지 못했다(코드만 작성). Supabase 를 만든 뒤 로그인 → 학교 저장 → 목록을 한 번 확인할 것.
+- 트랙 A 가 새 게시판 시스템(egov 등)을 추가하면 `apps/web/lib/boards.js` 의 `boardLink`(게시판 주소 보여 주기)와 `validateBoardChoice`(설정 검사)에 그 시스템을 한 줄씩 넣어야 화면에 게시판 주소가 보인다(넣지 않아도 저장·미리보기는 됨).
 
 ## 여유 작업 (자기 트랙의 체크박스를 다 끝낸 뒤)
 사용자 요청: "할 일을 다 했는데 여유가 있으면 추가 기능을 생각해서 넣거나, UI를 최신 트렌드에 맞게 계속 다듬어 달라."
