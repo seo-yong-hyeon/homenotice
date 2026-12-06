@@ -17,6 +17,7 @@ import {
 } from '@/components/ui';
 import { repo, type Attachment, type PostWithSchool } from '@/data';
 import { formatLongDate, isRecent } from '@/lib/date';
+import { fileKind } from '@/lib/file-kind';
 import { useReadState } from '@/store/read';
 import { MaxContentWidth, MinTouch, Space, useColors } from '@/theme';
 
@@ -108,6 +109,14 @@ export default function PostDetail() {
           첨부파일이 없어요. 내용은 홈페이지 원문에서 볼 수 있어요.
         </AppText>
       )}
+      {post.attachments.some((a) => fileKind(a.name)?.isHwp) ? (
+        <View style={[styles.tip, { backgroundColor: c.surfaceMuted }]}>
+          <Icon name={Icons.info} size={20} color={c.textSecondary} />
+          <AppText variant="caption" muted style={{ flex: 1 }}>
+            한글 문서(.hwp)가 열리지 않으면 앱 장터에서 무료 앱 “한컴오피스 Viewer”를 설치해 보세요.
+          </AppText>
+        </View>
+      ) : null}
 
       <View style={{ marginTop: Space.xxl, gap: Space.sm }}>
         <Button
@@ -125,20 +134,26 @@ export default function PostDetail() {
 
 function AttachmentRow({ file, last }: { file: Attachment; last: boolean }) {
   const c = useColors();
+  const kind = fileKind(file.name);
   return (
     <Pressable
       onPress={() => openInApp(file.url)}
       accessibilityRole="link"
-      accessibilityLabel={`첨부파일 ${file.name} 열기`}
+      accessibilityLabel={`첨부파일 ${file.name}${kind ? `, ${kind.label}` : ''} 열기`}
       style={({ pressed }) => [
         styles.fileRow,
         { backgroundColor: pressed ? c.surfaceMuted : 'transparent' },
         !last && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: c.border },
       ]}>
       <Icon name={Icons.doc} size={26} color={c.primary} />
-      <AppText style={{ flex: 1 }} numberOfLines={2}>
-        {file.name}
-      </AppText>
+      <View style={{ flex: 1 }}>
+        <AppText numberOfLines={2}>{file.name}</AppText>
+        {kind ? (
+          <AppText variant="caption" muted>
+            {kind.label}
+          </AppText>
+        ) : null}
+      </View>
       <AppText variant="caption" style={{ color: c.primary, fontWeight: '700' }}>
         열기
       </AppText>
@@ -155,6 +170,13 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   metaRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: Space.sm },
+  tip: {
+    flexDirection: 'row',
+    gap: Space.sm,
+    padding: Space.md,
+    borderRadius: 12,
+    marginTop: Space.md,
+  },
   fileRow: {
     flexDirection: 'row',
     alignItems: 'center',

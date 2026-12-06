@@ -77,6 +77,7 @@
 - [C] 통신문 제목 검색 — 홈 위쪽 검색칸. 띄어쓰기 무시("방과 후" = "방과후"), 말머리도 함께 찾음. 지금은 불러온 최근 글(50개) 안에서만 찾는다 — Supabase 로 바꿀 때 서버 검색(`ilike`)으로 넓히면 됨. `apps/mobile/src/components/search-field.tsx`. 이 커밋에서 코드 모양(prettier 설정 `apps/mobile/.prettierrc.json`)도 통일함
 - [C] 첫 실행 3단계 "알림 허락 안내" — 휴대폰의 알림 허용 창을 갑자기 띄우지 않고, 무엇을 언제 알리는지 먼저 설명한 뒤 "알림 받기" 를 누를 때만 띄운다("나중에 하기" 가능). 알림 허용 창은 한 번 거절하면 앱에서 다시 띄울 수 없어서, 맥락을 주고 묻는 것이 권장 방식(Apple HIG 알림 지침). `apps/mobile/src/app/onboarding/notify.tsx`
 - [C] 마지막 목록 기기에 보관 — 앱을 켜면 지난 목록이 바로 보이고(기다림 줄이기), 인터넷이 끊기면 "인터넷에 연결되지 않았어요 · 오늘 08:10에 받은 목록이에요 · 다시 시도" 안내와 함께 지난 목록을 보여 준다. 학교 글 목록만 보관(개인정보 없음). 개발 중 확인: 브라우저 콘솔에서 `globalThis.__MOCK_OFFLINE__ = true`. `apps/mobile/src/data/cache.ts`
+- [C] 첨부파일 종류 표시와 한글 파일 안내 — 파일 이름 밑에 "한글 문서 / PDF / 그림 / 엑셀" 등을 쉬운 말로 보여 주고, .hwp 가 있으면 "열리지 않으면 무료 앱 한컴오피스 Viewer 를 설치해 보세요" 안내. 가정통신문 첨부는 대부분 hwp 인데 휴대폰에서 못 여는 학부모가 많아서. `apps/mobile/src/lib/file-kind.ts`
 
 ## 아침에 합치기 (사용자와 함께)
 - [ ] 각 브랜치 검토 후 `main` 에 병합, `npm install` 로 package-lock 정리
