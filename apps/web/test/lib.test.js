@@ -146,3 +146,14 @@ test("시간 표시", () => {
   assert.equal(timeAgo("2026-12-07T09:00:00Z", now), "3시간 전");
   assert.equal(formatDate("2026-12-04"), "12월 4일");
 });
+
+test("대시보드 숫자: 기간 안의 수집·실패·새 글만 센다", async () => {
+  const store = createMemoryStore({ persist: false });
+  const s = await store.createSchool({ school: { name: "가", homepage: "a.kr" }, board: { platform: "nuri", config: NURI } });
+  const boardId = (await store.getSchool(s.id)).boards[0].id;
+  await store.recordCrawl(boardId, { ok: true, method: "rss", posts: [{ externalId: "1", title: "t", url: "u" }] });
+  await store.recordCrawl(boardId, { ok: false, error: "x" });
+  const since = new Date(Date.now() - 3600e3).toISOString();
+  assert.deepEqual(await store.stats({ since }), { checks: 2, failures: 1, newPosts: 1 });
+  assert.deepEqual(await store.stats({ since: new Date(Date.now() + 3600e3).toISOString() }), { checks: 0, failures: 0, newPosts: 0 });
+});

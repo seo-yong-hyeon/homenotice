@@ -74,6 +74,8 @@
 
 ## 추가로 만든 것
 (각 세션이 적는다)
+- [D] 학교 목록 위 **요약 카드**(운영 중 학교, 확인 필요, 24시간 새 글, 24시간 수집 성공률)와 "읽지 못하는 학교" 경고 — 운영자가 손봐야 할 것을 먼저 보게. `apps/web/app/admin/page.js`, 저장소 `stats()`
+  - 근거: 관리자 대시보드는 요약 카드로 핵심 숫자를 맨 위에, 상태는 색과 글자를 함께 쓰라는 권고(색약 대비) — adminlte.io "Admin Dashboard Design (2026)", designrush "Dashboard Design Principles for 2026"
 
 ## 아침에 합치기 (사용자와 함께)
 - [ ] 각 브랜치 검토 후 `main` 에 병합, `npm install` 로 package-lock 정리

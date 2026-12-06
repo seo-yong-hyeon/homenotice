@@ -8,6 +8,7 @@
 //   addBoard / updateSchool / updateBoard / deleteBoard / deleteSchool
 //   listPosts({schoolId, limit})        최근 글
 //   listCrawlLogs({schoolId, boardId, onlyFailed, limit})  수집 기록
+//   stats({since})                      대시보드 숫자(수집 횟수·실패·새 글)
 //   recordCrawl(boardId, result)        (개발용만) 수집 시험 결과 저장
 import { supabaseConfig, appMode } from "../config.js";
 import { createMemoryStore } from "./memory.js";

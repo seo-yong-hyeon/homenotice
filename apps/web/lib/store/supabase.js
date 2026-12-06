@@ -107,6 +107,20 @@ export function createSupabaseStore({ url, serviceKey }) {
       }));
     },
 
+    async stats({ since }) {
+      const count = async (q, what) => {
+        const { count: n, error } = await q;
+        if (error) throw new Error(`${what}: ${error.message}`);
+        return n ?? 0;
+      };
+      const [checks, failures, newPosts] = await Promise.all([
+        count(db.from("crawl_logs").select("id", { count: "exact", head: true }).gte("started_at", since), "수집 횟수"),
+        count(db.from("crawl_logs").select("id", { count: "exact", head: true }).gte("started_at", since).eq("ok", false), "실패 횟수"),
+        count(db.from("posts").select("id", { count: "exact", head: true }).gte("first_seen_at", since).eq("hidden", false), "새 글"),
+      ]);
+      return { checks, failures, newPosts };
+    },
+
     // 실제 수집·저장은 트랙 B(packages/core)가 맡는다. 운영 환경에서 화면이 직접 글을 저장하지 않는다.
     async recordCrawl() {
       throw new Error("운영 환경의 수집은 /api/cron/crawl 이 맡아요 (트랙 B 연결 예정)");

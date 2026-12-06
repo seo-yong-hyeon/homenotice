@@ -145,6 +145,17 @@ export function createMemoryStore({ file = join(process.cwd(), ".dev-data", "sto
         });
     },
 
+    /** 대시보드 숫자: since 이후 수집 횟수·실패 횟수·새 글 수 */
+    async stats({ since }) {
+      const d = load();
+      const logs = d.crawl_logs.filter((l) => l.started_at >= since);
+      return {
+        checks: logs.length,
+        failures: logs.filter((l) => !l.ok).length,
+        newPosts: d.posts.filter((p) => !p.hidden && p.first_seen_at >= since).length,
+      };
+    },
+
     /** 수집 결과 저장(개발용 "수집 시험"에서 사용). 이미 있는 글은 건너뛴다. @returns 새 글 수 */
     async recordCrawl(boardId, result) {
       const d = load();

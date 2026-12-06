@@ -112,6 +112,11 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 20px 0; }
 .stat .label { color: var(--muted); font-size: .92rem; }
 .stat .value { font-size: 1.9rem; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .stat.bad .value { color: var(--danger); }
+.stat.bad { border-color: color-mix(in srgb, var(--danger) 40%, var(--border)); }
+.stat.ok .value { color: var(--ok); }
+.stat.warn .value { color: var(--warn); }
+.stat-link { display: block; color: inherit; text-decoration: none; }
+.stat-link:hover { border-color: var(--primary); }
 
 /* 버튼 */
 .btn {

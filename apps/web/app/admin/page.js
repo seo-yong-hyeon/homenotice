@@ -11,7 +11,9 @@ const FAIL_WARN = 3; // 연속 실패가 이만큼이면 빨간색
 export default async function AdminHome({ searchParams }) {
   await requireAdmin();
   const sp = await searchParams;
-  const schools = await getStore().listSchools();
+  const store = getStore();
+  const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+  const [schools, day] = await Promise.all([store.listSchools(), store.stats({ since })]);
   const filter = ["active", "draft", "paused", "failing"].includes(sp?.f) ? sp.f : "all";
   const count = (fn) => schools.filter(fn).length;
   const isFailing = (s) => s.fail_count >= FAIL_WARN;
@@ -36,6 +38,43 @@ export default async function AdminHome({ searchParams }) {
       </div>
 
       {sp?.deleted && <p className="notice ok" role="status">학교를 삭제했어요.</p>}
+
+      {schools.length > 0 && (
+        <>
+          {/* 한눈에 보기: "지금 손봐야 할 것"을 맨 앞에. 색만으로 구분하지 않고 글자로도 상태를 적는다. */}
+          <section className="grid grid-4" aria-label="요약" style={{ marginBottom: 16 }}>
+            <Stat label="운영 중인 학교" value={count((s) => s.status === "active")} sub={`전체 ${schools.length}곳`} />
+            <Stat
+              label="확인 필요"
+              value={count(isFailing)}
+              sub={count(isFailing) ? `연속 ${FAIL_WARN}회 이상 실패` : "모두 정상"}
+              tone={count(isFailing) ? "bad" : "ok"}
+              href={count(isFailing) ? "/admin?f=failing" : undefined}
+            />
+            <Stat label="최근 24시간 새 글" value={day.newPosts} sub="모든 학교 합계" />
+            <Stat
+              label="최근 24시간 수집"
+              value={day.checks ? `${Math.round(((day.checks - day.failures) / day.checks) * 100)}%` : "-"}
+              sub={day.checks ? `${day.checks}번 중 실패 ${day.failures}번` : "아직 수집 기록 없음"}
+              tone={day.failures ? "warn" : undefined}
+              href="/admin/logs"
+            />
+          </section>
+
+          {schools.filter(isFailing).length > 0 && filter !== "failing" && (
+            <div className="notice bad" role="status" style={{ marginBottom: 16 }}>
+              <strong>게시판을 읽지 못하는 학교가 있어요</strong>
+              <ul className="small" style={{ margin: "4px 0 0", paddingLeft: 18 }}>
+                {schools.filter(isFailing).slice(0, 5).map((s) => (
+                  <li key={s.id}>
+                    <Link href={`/admin/schools/${s.id}`}>{s.name}</Link> — 연속 {s.fail_count}회 실패{s.last_error ? `: ${s.last_error}` : ""}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </>
+      )}
 
       <nav className="row" aria-label="상태로 거르기" style={{ marginBottom: 14 }}>
         {tabs.map(([key, label, n]) => (
@@ -109,4 +148,16 @@ export default async function AdminHome({ searchParams }) {
       )}
     </>
   );
+}
+
+function Stat({ label, value, sub, tone, href }) {
+  const body = (
+    <>
+      <div className="label">{label}</div>
+      <div className="value">{value}</div>
+      {sub && <div className="small muted">{sub}</div>}
+    </>
+  );
+  const cls = `stat${tone ? ` ${tone}` : ""}${href ? " stat-link" : ""}`;
+  return href ? <Link href={href} className={cls}>{body}</Link> : <div className={cls}>{body}</div>;
 }
