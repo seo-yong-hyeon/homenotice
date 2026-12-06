@@ -6,7 +6,12 @@ import { Platform } from 'react-native';
 import { deviceApi } from '@/data';
 import { usePrefs } from '@/store/prefs';
 
-import { configureForegroundNotifications, postIdFromNotification, registerForPushAsync, type PushResult } from './push';
+import {
+  configureForegroundNotifications,
+  postIdFromNotification,
+  registerForPushAsync,
+  type PushResult,
+} from './push';
 
 configureForegroundNotifications();
 

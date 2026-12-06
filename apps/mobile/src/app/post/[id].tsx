@@ -3,7 +3,18 @@ import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Alert, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { AppText, Button, Card, Icon, Icons, LoadingView, NewBadge, SectionTitle, StateView, Tag } from '@/components/ui';
+import {
+  AppText,
+  Button,
+  Card,
+  Icon,
+  Icons,
+  LoadingView,
+  NewBadge,
+  SectionTitle,
+  StateView,
+  Tag,
+} from '@/components/ui';
 import { repo, type Attachment, type PostWithSchool } from '@/data';
 import { formatLongDate, isRecent } from '@/lib/date';
 import { useReadState } from '@/store/read';
@@ -83,7 +94,9 @@ export default function PostDetail() {
         {formatLongDate(post.posted_at ?? post.first_seen_at)}
       </AppText>
 
-      <SectionTitle>첨부파일 {post.attachments.length ? `${post.attachments.length}개` : ''}</SectionTitle>
+      <SectionTitle>
+        첨부파일 {post.attachments.length ? `${post.attachments.length}개` : ''}
+      </SectionTitle>
       {post.attachments.length ? (
         <Card>
           {post.attachments.map((a, i) => (
@@ -97,7 +110,11 @@ export default function PostDetail() {
       )}
 
       <View style={{ marginTop: Space.xxl, gap: Space.sm }}>
-        <Button label="홈페이지 원문 보기" icon={Icons.external} onPress={() => openInApp(post.url)} />
+        <Button
+          label="홈페이지 원문 보기"
+          icon={Icons.external}
+          onPress={() => openInApp(post.url)}
+        />
         <AppText variant="caption" muted style={{ textAlign: 'center' }}>
           학교 홈페이지가 앱 안에서 열려요.
         </AppText>

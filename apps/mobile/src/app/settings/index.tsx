@@ -1,7 +1,16 @@
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Alert, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import {
+  Alert,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Switch,
+  Text,
+  View,
+} from 'react-native';
 
 import { AppText, Card, Icon, Icons, SectionTitle } from '@/components/ui';
 import { repo, type Role, type School } from '@/data';
@@ -19,7 +28,10 @@ export default function Settings() {
   const [schools, setSchools] = useState<School[]>([]);
 
   useEffect(() => {
-    repo.getSchools(prefs.schoolIds).then(setSchools).catch(() => setSchools([]));
+    repo
+      .getSchools(prefs.schoolIds)
+      .then(setSchools)
+      .catch(() => setSchools([]));
   }, [prefs.schoolIds]);
 
   const confirmReset = () => {
@@ -138,14 +150,17 @@ export default function Settings() {
       </Card>
 
       <AppText variant="caption" muted style={styles.footnote}>
-        이 앱은 가입이나 로그인이 없어요. 알림을 보내기 위한 기기 알림 주소(푸시 토큰), 고른 학교, 고른 역할만 저장해요.
+        이 앱은 가입이나 로그인이 없어요. 알림을 보내기 위한 기기 알림 주소(푸시 토큰), 고른 학교,
+        고른 역할만 저장해요.
       </AppText>
 
       <Pressable
         onPress={confirmReset}
         accessibilityRole="button"
         style={({ pressed }) => [styles.resetButton, { opacity: pressed ? 0.6 : 1 }]}>
-        <Text style={{ color: c.danger, fontSize: fs(16), fontWeight: '600' }}>처음부터 다시 설정</Text>
+        <Text style={{ color: c.danger, fontSize: fs(16), fontWeight: '600' }}>
+          처음부터 다시 설정
+        </Text>
       </Pressable>
     </ScrollView>
   );
@@ -230,7 +245,10 @@ function Segmented<T>({
             onPress={() => onChange(o.v)}
             accessibilityRole="radio"
             accessibilityState={{ checked: on }}
-            style={[styles.segmentItem, on && { backgroundColor: c.surface, borderColor: c.primary, borderWidth: 1.5 }]}>
+            style={[
+              styles.segmentItem,
+              on && { backgroundColor: c.surface, borderColor: c.primary, borderWidth: 1.5 },
+            ]}>
             <Text
               style={{
                 fontSize: o.size ?? fs(17),
@@ -279,5 +297,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   footnote: { marginTop: Space.xl, marginHorizontal: Space.xs },
-  resetButton: { marginTop: Space.xl, minHeight: MinTouch, alignItems: 'center', justifyContent: 'center' },
+  resetButton: {
+    marginTop: Space.xl,
+    minHeight: MinTouch,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });

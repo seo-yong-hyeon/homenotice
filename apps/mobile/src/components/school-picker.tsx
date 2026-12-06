@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 
 import { repo, type School } from '@/data';
-import { FontSize, MaxContentWidth, MinTouch, Space, useColors, useFontScale } from '@/theme';
+import { MaxContentWidth, Space, useColors } from '@/theme';
 
+import { SearchField } from './search-field';
 import { AppText, Button, Icon, Icons, LoadingView, StateView } from './ui';
 
 /**
@@ -20,7 +21,6 @@ export function SchoolPicker({
   footer?: React.ReactNode;
 }) {
   const c = useColors();
-  const fs = useFontScale();
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<School[] | null>(null);
   const [error, setError] = useState(false);
@@ -44,35 +44,22 @@ export function SchoolPicker({
 
   return (
     <View style={styles.wrap}>
-      <View style={[styles.searchBox, { backgroundColor: c.surface, borderColor: c.border }]}>
-        <Icon name={Icons.search} size={24} color={c.textSecondary} />
-        <TextInput
-          value={query}
-          onChangeText={setQuery}
-          placeholder="학교 이름으로 찾기 (예: 세연중)"
-          placeholderTextColor={c.textSecondary}
-          accessibilityLabel="학교 이름으로 찾기"
-          autoCorrect={false}
-          returnKeyType="search"
-          style={[styles.searchInput, { color: c.text, fontSize: fs(FontSize.body) }]}
-        />
-        {query ? (
-          <Pressable
-            onPress={() => setQuery('')}
-            accessibilityRole="button"
-            accessibilityLabel="검색어 지우기"
-            hitSlop={10}>
-            <Icon name={Icons.close} size={22} color={c.textSecondary} />
-          </Pressable>
-        ) : null}
-      </View>
+      <SearchField
+        value={query}
+        onChangeText={setQuery}
+        placeholder="학교 이름으로 찾기 (예: 세연중)"
+        label="학교 이름으로 찾기"
+        style={styles.search}
+      />
 
       {error ? (
         <StateView
           icon={Icons.offline}
           title="학교 목록을 불러오지 못했어요"
           message="인터넷 연결을 확인한 뒤 다시 시도해 주세요."
-          action={<Button label="다시 시도" kind="secondary" onPress={() => setAttempt((n) => n + 1)} />}
+          action={
+            <Button label="다시 시도" kind="secondary" onPress={() => setAttempt((n) => n + 1)} />
+          }
         />
       ) : results === null ? (
         <LoadingView />
@@ -90,7 +77,11 @@ export function SchoolPicker({
             />
           }
           renderItem={({ item }) => (
-            <SchoolRow school={item} checked={selected.includes(item.id)} onPress={() => onToggle(item.id)} />
+            <SchoolRow
+              school={item}
+              checked={selected.includes(item.id)}
+              onPress={() => onToggle(item.id)}
+            />
           )}
           ListFooterComponent={footer ? <View style={{ height: 120 }} /> : undefined}
         />
@@ -104,7 +95,15 @@ export function SchoolPicker({
   );
 }
 
-function SchoolRow({ school, checked, onPress }: { school: School; checked: boolean; onPress: () => void }) {
+function SchoolRow({
+  school,
+  checked,
+  onPress,
+}: {
+  school: School;
+  checked: boolean;
+  onPress: () => void;
+}) {
   const c = useColors();
   return (
     <Pressable
@@ -136,19 +135,13 @@ function SchoolRow({ school, checked, onPress }: { school: School; checked: bool
 }
 
 const styles = StyleSheet.create({
-  wrap: { flex: 1, width: '100%', maxWidth: MaxContentWidth, alignSelf: 'center' },
-  searchBox: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Space.sm,
-    marginHorizontal: Space.lg,
-    marginTop: Space.md,
-    paddingHorizontal: Space.lg,
-    minHeight: MinTouch + 4,
-    borderRadius: 14,
-    borderWidth: 1.5,
+  wrap: {
+    flex: 1,
+    width: '100%',
+    maxWidth: MaxContentWidth,
+    alignSelf: 'center',
   },
-  searchInput: { flex: 1, fontSize: FontSize.body, paddingVertical: Space.md },
+  search: { marginHorizontal: Space.lg, marginTop: Space.md },
   list: { padding: Space.lg, gap: Space.sm, flexGrow: 1 },
   row: {
     flexDirection: 'row',

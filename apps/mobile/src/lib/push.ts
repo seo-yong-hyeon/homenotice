@@ -11,7 +11,11 @@ import { Platform } from 'react-native';
 
 export type PushResult =
   | { ok: true; token: string }
-  | { ok: false; reason: 'web' | 'simulator' | 'denied' | 'no-project-id' | 'error'; message: string };
+  | {
+      ok: false;
+      reason: 'web' | 'simulator' | 'denied' | 'no-project-id' | 'error';
+      message: string;
+    };
 
 /** 앱이 켜져 있을 때 온 알림도 배너로 보여 준다. 앱 시작 시 한 번 호출. */
 export function configureForegroundNotifications() {
@@ -38,7 +42,11 @@ export async function registerForPushAsync(): Promise<PushResult> {
     return { ok: false, reason: 'web', message: '웹 미리보기에서는 알림을 받을 수 없습니다.' };
   }
   if (!Device.isDevice) {
-    return { ok: false, reason: 'simulator', message: '실제 휴대폰에서만 알림을 받을 수 있습니다.' };
+    return {
+      ok: false,
+      reason: 'simulator',
+      message: '실제 휴대폰에서만 알림을 받을 수 있습니다.',
+    };
   }
 
   try {

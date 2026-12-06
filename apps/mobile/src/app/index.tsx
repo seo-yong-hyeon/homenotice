@@ -1,8 +1,18 @@
 import { router, Stack } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { FlatList, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+  FlatList,
+  Platform,
+  Pressable,
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
 import { PostCard } from '@/components/post-card';
+import { matchesQuery, SearchField } from '@/components/search-field';
 import { AppText, Button, HeaderButton, Icons, LoadingView, StateView } from '@/components/ui';
 import { repo, type PostWithSchool, type School } from '@/data';
 import { isRecent } from '@/lib/date';
@@ -22,6 +32,7 @@ export default function Home() {
   const [state, setState] = useState<LoadState>('loading');
   const [refreshing, setRefreshing] = useState(false);
   const [filter, setFilter] = useState<string | null>(null); // 학교 하나만 보기
+  const [query, setQuery] = useState(''); // 제목 검색
   const schoolKey = prefs.schoolIds.join(',');
 
   const [version, setVersion] = useState(0); // 올리면 다시 불러온다
@@ -57,8 +68,13 @@ export default function Home() {
   };
 
   const visible = useMemo(
-    () => (activeFilter ? posts.filter((p) => p.school_id === activeFilter) : posts),
-    [posts, activeFilter],
+    () =>
+      posts.filter(
+        (p) =>
+          (!activeFilter || p.school_id === activeFilter) &&
+          (!query.trim() || matchesQuery(`${p.title} ${p.category ?? ''}`, query)),
+      ),
+    [posts, activeFilter, query],
   );
 
   const header = (
@@ -68,8 +84,14 @@ export default function Home() {
         title: schools.length === 1 ? schools[0].name : '가정통신문',
         headerRight: () => (
           <View style={{ flexDirection: 'row' }}>
-            {Platform.OS === 'web' && <HeaderButton label="새로고침" icon={Icons.refresh} onPress={refresh} />}
-            <HeaderButton label="설정" icon={Icons.settings} onPress={() => router.push('/settings')} />
+            {Platform.OS === 'web' && (
+              <HeaderButton label="새로고침" icon={Icons.refresh} onPress={refresh} />
+            )}
+            <HeaderButton
+              label="설정"
+              icon={Icons.settings}
+              onPress={() => router.push('/settings')}
+            />
           </View>
         ),
       }}
@@ -84,7 +106,13 @@ export default function Home() {
           icon={Icons.school}
           title="고른 학교가 없어요"
           message="알림을 받을 학교를 골라 주세요."
-          action={<Button label="학교 고르기" icon={Icons.add} onPress={() => router.push('/settings/schools')} />}
+          action={
+            <Button
+              label="학교 고르기"
+              icon={Icons.add}
+              onPress={() => router.push('/settings/schools')}
+            />
+          }
         />
       </>
     );
@@ -107,13 +135,7 @@ export default function Home() {
           icon={Icons.offline}
           title="통신문을 불러오지 못했어요"
           message="인터넷 연결을 확인한 뒤 다시 시도해 주세요."
-          action={
-            <Button
-              label="다시 시도"
-              icon={Icons.refresh}
-              onPress={retry}
-            />
-          }
+          action={<Button label="다시 시도" icon={Icons.refresh} onPress={retry} />}
         />
       </>
     );
@@ -126,24 +148,52 @@ export default function Home() {
         data={visible}
         keyExtractor={(p) => String(p.id)}
         contentContainerStyle={styles.list}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={c.primary} colors={[c.primary]} />}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={refresh}
+            tintColor={c.primary}
+            colors={[c.primary]}
+          />
+        }
         ListHeaderComponent={
           <View style={{ gap: Space.md }}>
+            <SearchField
+              value={query}
+              onChangeText={setQuery}
+              placeholder="제목으로 찾기 (예: 방과후)"
+              label="통신문 제목으로 찾기"
+            />
             {schools.length > 1 && (
               <SchoolFilter schools={schools} value={activeFilter} onChange={setFilter} />
             )}
-            <UnreadSummary
-              count={visible.filter((p) => !isRead(p.id)).length}
-              onMarkAll={() => markAllRead(visible.map((p) => p.id))}
-            />
+            {query.trim() ? (
+              <AppText variant="caption" muted accessibilityLiveRegion="polite">
+                “{query.trim()}” 찾은 결과 {visible.length}개
+              </AppText>
+            ) : (
+              <UnreadSummary
+                count={visible.filter((p) => !isRead(p.id)).length}
+                onMarkAll={() => markAllRead(visible.map((p) => p.id))}
+              />
+            )}
           </View>
         }
+        keyboardShouldPersistTaps="handled"
         ListEmptyComponent={
-          <StateView
-            icon={Icons.inbox}
-            title="아직 올라온 통신문이 없어요"
-            message="새 통신문이 올라오면 알림으로 알려 드릴게요."
-          />
+          query.trim() ? (
+            <StateView
+              icon={Icons.search}
+              title="찾는 통신문이 없어요"
+              message="다른 낱말로 찾아 보세요. 최근 통신문 안에서만 찾아요."
+            />
+          ) : (
+            <StateView
+              icon={Icons.inbox}
+              title="아직 올라온 통신문이 없어요"
+              message="새 통신문이 올라오면 알림으로 알려 드릴게요."
+            />
+          )
         }
         renderItem={({ item }) => (
           <PostCard
@@ -151,7 +201,12 @@ export default function Home() {
             isNew={isRecent(item.first_seen_at)}
             read={isRead(item.id)}
             showSchool={schools.length > 1}
-            onPress={() => router.push({ pathname: '/post/[id]', params: { id: String(item.id) } })}
+            onPress={() =>
+              router.push({
+                pathname: '/post/[id]',
+                params: { id: String(item.id) },
+              })
+            }
           />
         )}
       />
@@ -179,8 +234,13 @@ function UnreadSummary({ count, onMarkAll }: { count: number; onMarkAll: () => v
         onPress={onMarkAll}
         accessibilityRole="button"
         hitSlop={12}
-        style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1, paddingVertical: Space.xs })}>
-        <Text style={{ color: c.primary, fontSize: fs(15), fontWeight: '700' }}>모두 읽음으로 표시</Text>
+        style={({ pressed }) => ({
+          opacity: pressed ? 0.6 : 1,
+          paddingVertical: Space.xs,
+        })}>
+        <Text style={{ color: c.primary, fontSize: fs(15), fontWeight: '700' }}>
+          모두 읽음으로 표시
+        </Text>
       </Pressable>
     </View>
   );
@@ -203,7 +263,10 @@ function SchoolFilter({
     ...schools.map((s) => ({ id: s.id, label: s.name })),
   ];
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filterRow}>
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      contentContainerStyle={styles.filterRow}>
       {items.map((it) => {
         const on = it.id === value;
         return (
@@ -214,9 +277,15 @@ function SchoolFilter({
             accessibilityState={{ selected: on }}
             style={[
               styles.chip,
-              { backgroundColor: on ? c.text : c.surface, borderColor: on ? c.text : c.border },
+              {
+                backgroundColor: on ? c.text : c.surface,
+                borderColor: on ? c.text : c.border,
+              },
             ]}>
-            <Text style={[styles.chipText, { color: on ? c.background : c.text, fontSize: fs(16) }]}>{it.label}</Text>
+            <Text
+              style={[styles.chipText, { color: on ? c.background : c.text, fontSize: fs(16) }]}>
+              {it.label}
+            </Text>
           </Pressable>
         );
       })}
@@ -233,7 +302,11 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     flexGrow: 1,
   },
-  summary: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  summary: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
   filterRow: { gap: Space.sm, paddingBottom: Space.xs },
   chip: {
     minHeight: MinTouch - 8,

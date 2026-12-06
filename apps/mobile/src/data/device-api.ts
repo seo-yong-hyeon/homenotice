@@ -30,7 +30,8 @@ export interface DeviceApi {
  */
 export const deviceApi: DeviceApi = {
   async register(info) {
-    if (__DEV__) console.log('[기기 등록 예정]', { ...info, pushToken: `${info.pushToken.slice(0, 22)}…` });
+    if (__DEV__)
+      console.log('[기기 등록 예정]', { ...info, pushToken: `${info.pushToken.slice(0, 22)}…` });
   },
   async unregister() {
     if (__DEV__) console.log('[기기 등록 해제 예정]');

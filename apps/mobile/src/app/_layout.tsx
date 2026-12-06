@@ -48,7 +48,14 @@ function Navigator() {
   const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
   const theme = {
     ...base,
-    colors: { ...base.colors, background: c.background, card: c.surface, text: c.text, primary: c.primary, border: c.border },
+    colors: {
+      ...base.colors,
+      background: c.background,
+      card: c.surface,
+      text: c.text,
+      primary: c.primary,
+      border: c.border,
+    },
   };
 
   return (

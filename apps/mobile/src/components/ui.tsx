@@ -42,7 +42,11 @@ export function AppText({
       {...rest}
       style={[
         v,
-        { fontSize: fs(v.fontSize), lineHeight: fs(v.lineHeight), color: muted ? c.textSecondary : c.text },
+        {
+          fontSize: fs(v.fontSize),
+          lineHeight: fs(v.lineHeight),
+          color: muted ? c.textSecondary : c.text,
+        },
         style,
       ]}
     />
@@ -54,7 +58,15 @@ export function AppText({
 type IconName = Exclude<SymbolViewProps['name'], string>;
 
 /** iOS 는 SF Symbols, 안드로이드·웹은 Material Symbols */
-export function Icon({ name, size = 24, color }: { name: IconName; size?: number; color?: string }) {
+export function Icon({
+  name,
+  size = 24,
+  color,
+}: {
+  name: IconName;
+  size?: number;
+  color?: string;
+}) {
   const c = useColors();
   return <SymbolView name={name} size={size} tintColor={color ?? c.text} />;
 }
@@ -72,7 +84,11 @@ export const Icons = {
   chevron: { ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' },
   doc: { ios: 'doc.text', android: 'description', web: 'description' },
   close: { ios: 'xmark', android: 'close', web: 'close' },
-  parent: { ios: 'figure.2.and.child.holdinghands', android: 'family_restroom', web: 'family_restroom' },
+  parent: {
+    ios: 'figure.2.and.child.holdinghands',
+    android: 'family_restroom',
+    web: 'family_restroom',
+  },
   student: { ios: 'backpack', android: 'backpack', web: 'backpack' },
   info: { ios: 'info.circle', android: 'info', web: 'info' },
   lock: { ios: 'lock', android: 'lock', web: 'lock' },
@@ -108,7 +124,11 @@ export function Button({ label, kind = 'primary', icon, style, disabled, ...rest
         style,
       ]}>
       {icon && <Icon name={icon} size={22} color={fg} />}
-      <Text lineBreakStrategyIOS="hangul-word" style={[styles.buttonLabel, { color: fg, fontSize: fs(FontSize.body) }]}>{label}</Text>
+      <Text
+        lineBreakStrategyIOS="hangul-word"
+        style={[styles.buttonLabel, { color: fg, fontSize: fs(FontSize.body) }]}>
+        {label}
+      </Text>
     </Pressable>
   );
 }
@@ -144,7 +164,9 @@ export function Tag({ label }: { label: string }) {
   const fs = useFontScale();
   return (
     <View style={[styles.tag, { backgroundColor: tone.bg }]}>
-      <Text style={[styles.tagText, { color: tone.fg, fontSize: fs(14), lineHeight: fs(20) }]}>{label}</Text>
+      <Text style={[styles.tagText, { color: tone.fg, fontSize: fs(14), lineHeight: fs(20) }]}>
+        {label}
+      </Text>
     </View>
   );
 }
@@ -157,7 +179,10 @@ export function NewBadge() {
       style={[styles.tag, { backgroundColor: c.newBadge }]}
       accessible
       accessibilityLabel="새 글">
-      <Text style={[styles.tagText, { color: c.newBadgeText, fontSize: fs(14), lineHeight: fs(20) }]}>새 글</Text>
+      <Text
+        style={[styles.tagText, { color: c.newBadgeText, fontSize: fs(14), lineHeight: fs(20) }]}>
+        새 글
+      </Text>
     </View>
   );
 }
