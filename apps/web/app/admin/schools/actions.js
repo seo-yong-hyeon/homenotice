@@ -47,14 +47,28 @@ export async function previewAction({ platform, config, excludeKeywords }) {
 /** 학교 + 게시판 저장 (상태: 시작 전). 성공하면 학교 상세로 이동 */
 export async function createSchoolAction(payload) {
   await requireAdmin();
+  const r = await saveSchool(payload);
+  if (r.error) return r;
+  revalidatePath("/admin");
+  redirect(`/admin/schools/${r.id}?created=1`);
+}
+
+/** 일괄 등록용: 저장만 하고 이동하지 않는다 */
+export async function bulkSaveAction(payload) {
+  await requireAdmin();
+  const r = await saveSchool(payload);
+  if (!r.error) revalidatePath("/admin");
+  return r;
+}
+
+async function saveSchool(payload) {
   const store = getStore();
-  let created;
   try {
     const school = cleanSchool(payload.school);
     const board = validateBoardChoice(payload.board?.platform, payload.board?.config);
     const dup = await store.findDuplicate(school);
     if (dup) return { error: { message: `이미 등록된 학교예요: ${dup.name}` }, duplicateId: dup.id };
-    created = await store.createSchool({
+    const created = await store.createSchool({
       school,
       board: {
         ...board,
@@ -62,11 +76,51 @@ export async function createSchoolAction(payload) {
         exclude_keywords: parseKeywords(payload.excludeKeywords),
       },
     });
+    return { id: created.id };
   } catch (e) {
     return fail(e);
   }
-  revalidatePath("/admin");
-  redirect(`/admin/schools/${created.id}?created=1`);
+}
+
+/**
+ * 일괄 등록의 한 줄 확인: 학교 이름(나이스 검색) 또는 홈페이지 주소 → 학교 정보 + 추천 게시판.
+ * @returns {{status:'ready'|'duplicate'|'ambiguous'|'notfound'|'noboard'|'error', ...}}
+ */
+export async function bulkCheckAction(line) {
+  await requireAdmin();
+  const input = String(line || "").trim().slice(0, 200);
+  if (!input) return { status: "error", message: "빈 줄" };
+  const store = getStore();
+  try {
+    let school;
+    if (looksLikeAddress(input)) {
+      school = { name: "", homepage: input };
+    } else {
+      const { schools } = await searchSchools(input);
+      const exact = schools.filter((s) => s.name === input);
+      const pick = exact.length === 1 ? exact[0] : schools.length === 1 ? schools[0] : null;
+      if (!pick) {
+        return schools.length
+          ? { status: "ambiguous", message: `같은 이름이 여러 곳이에요: ${schools.slice(0, 4).map((s) => `${s.name}(${s.region})`).join(", ")}`, options: schools.slice(0, 5) }
+          : { status: "notfound", message: "나이스에서 학교를 찾지 못했어요" };
+      }
+      if (!pick.homepage) return { status: "error", school: pick, message: "나이스에 홈페이지 주소가 없어요" };
+      school = pick;
+    }
+    const dup = await store.findDuplicate(school);
+    if (dup) return { status: "duplicate", school, duplicateId: dup.id, message: `이미 등록됨: ${dup.name}` };
+    const found = await findBoards(school.homepage);
+    if (!found.platform) return { status: "noboard", school, message: "아직 지원하지 않는 홈페이지 형식이에요" };
+    const board = found.candidates[0];
+    if (!board) return { status: "noboard", school, message: "“가정통신” 게시판을 자동으로 찾지 못했어요 (한 곳씩 등록 화면에서 골라 주세요)" };
+    return { status: "ready", school, board, platformLabel: found.platformLabel, message: `${board.label} 게시판` };
+  } catch (e) {
+    return { status: "error", message: explainError(e).message };
+  }
+}
+
+function looksLikeAddress(s) {
+  return /:\/\//.test(s) || /^[\w.-]+\.(kr|com|net|org|ac\.kr|go\.kr)(\/|$)/i.test(s);
 }
 
 function cleanSchool(s = {}) {

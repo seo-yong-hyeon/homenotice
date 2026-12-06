@@ -34,7 +34,10 @@ export default async function AdminHome({ searchParams }) {
           <h1>학교 목록</h1>
           <p>등록한 학교와 게시판 수집 상태를 한눈에 봐요.</p>
         </div>
-        <Link href="/admin/schools/new" className="btn btn-primary">+ 학교 등록</Link>
+        <div className="row">
+          <Link href="/admin/schools/bulk" className="btn">여러 학교 한 번에</Link>
+          <Link href="/admin/schools/new" className="btn btn-primary">+ 학교 등록</Link>
+        </div>
       </div>
 
       {sp?.deleted && <p className="notice ok" role="status">학교를 삭제했어요.</p>}
