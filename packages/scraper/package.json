@@ -1,0 +1,16 @@
+{
+  "name": "@homenotice/scraper",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "학교 홈페이지 게시판(가정통신문)을 읽는 모듈",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "cheerio": "1.0.0"
+  }
+}

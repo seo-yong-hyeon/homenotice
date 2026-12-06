@@ -1,0 +1,1870 @@
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="ko" lang="ko">
+<head>
+		<meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge" name="robots">
+	
+	
+
+
+
+
+
+
+
+
+ 
+
+<script language="JavaScript" src="/script/jquery-latest.js"></script>
+<script language="JavaScript" src="/script/hrBar.js"></script>
+<script type="text/javascript" src="/script/jquery-1.4.2.min.js"></script>
+<script type="text/javascript">
+ 
+ 	$().ready(function(){
+
+		//메인 메뉴 토글 활성화
+		
+		if($('#gnb')){
+			$('#gnb > ul > li > a ').mouseover(activeMainMenu);
+			$('#gnb > ul > li > a ').focus(activeMainMenu);
+		}	
+
+ 	});
+		function activeMainMenu(){
+			$('#gnb > ul > li').removeClass('hover');
+			$('#gnb > ul > li').removeClass('on');
+			$(this).parent().addClass('hover');
+		}		
+</script>
+
+
+<script>
+	var ismain = "N";
+	if(ismain == 'N'){
+		document.oncontextmenu = function anonymous() { alert('마우스 오른쪽 버튼은 사용하실 수 없습니다'); return false } ;
+	}
+</script>
+
+
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function MM_reloadPage(init) {  //reloads the window if Nav4 resized
+  if (init==true) with (navigator) {if ((appName=="Netscape")&&(parseInt(appVersion)==4)) {
+    document.MM_pgW=innerWidth; document.MM_pgH=innerHeight; onresize=MM_reloadPage; }}
+  else if (innerWidth!=document.MM_pgW || innerHeight!=document.MM_pgH) location.reload();
+}
+MM_reloadPage(true);
+
+function MM_swapImgRestore() { //v3.0
+  var i,x,a=document.MM_sr; for(i=0;a&&i<a.length&&(x=a[i])&&x.oSrc;i++) x.src=x.oSrc;
+}
+
+function MM_preloadImages() { //v3.0
+  var d=document; if(d.images){ if(!d.MM_p) d.MM_p=new Array();
+    var i,j=d.MM_p.length,a=MM_preloadImages.arguments; for(i=0; i<a.length; i++)
+    if (a[i].indexOf("#")!=0){ d.MM_p[j]=new Image; d.MM_p[j++].src=a[i];}}
+}
+
+function MM_findObj(n, d) { //v4.01
+  var p,i,x;  if(!d) d=document; if((p=n.indexOf("?"))>0&&parent.frames.length) {
+    d=parent.frames[n.substring(p+1)].document; n=n.substring(0,p);}
+  if(!(x=d[n])&&d.all) x=d.all[n]; for (i=0;!x&&i<d.forms.length;i++) x=d.forms[i][n];
+  for(i=0;!x&&d.layers&&i<d.layers.length;i++) x=MM_findObj(n,d.layers[i].document);
+  if(!x && d.getElementById) x=d.getElementById(n); return x;
+}
+
+function MM_swapImage() { //v3.0
+  var i,j=0,x,a=MM_swapImage.arguments; document.MM_sr=new Array; for(i=0;i<(a.length-2);i+=3)
+   if ((x=MM_findObj(a[i]))!=null){document.MM_sr[j++]=x; if(!x.oSrc) x.oSrc=x.src; x.src=a[i+2];}
+}
+
+function MM_showHideLayers() { //v6.0
+  var i,p,v,obj,args=MM_showHideLayers.arguments;
+  for (i=0; i<(args.length-2); i+=3) if ((obj=MM_findObj(args[i]))!=null) { v=args[i+2];
+    if (obj.style) { obj=obj.style; v=(v=='show')?'visible':(v=='hide')?'hidden':v; }
+    obj.visibility=v; }
+}
+function MM_showHideLayers2() {
+  var i,p,v,obj,args=MM_showHideLayers2.arguments;
+  for (i=0; i<(args.length-2); i+=3) if ((obj=MM_findObj(args[i]))!=null) { v=args[i+2];
+	if (obj.style) { obj=obj.style; v=(v=='show')?'':(v=='none')?'none':v; }
+	obj.display=v;}
+}
+function MM_openBrWindow(theURL,winName,features) { //v2.0
+
+  window.open(theURL,winName,features);
+
+}
+// 엔터 클릭시 실행되는 펑션 각 페이지에서 필요한 매소드 재정의
+function Load()
+{
+    if(event.keyCode==13)
+    {   
+       	enterDown();
+    }
+}
+
+function enterDown()
+{
+	//searchStr에 포커스가 있으면 검색 실행
+	//goSearch();
+}
+
+// KeyUp 이벤트
+function keyUp()
+{
+	return;
+}
+
+// 검색결과 페이지
+function goSearch()
+{
+	var forms = document.searchForm;
+	
+	if( forms.searchStr.value == null || forms.searchStr.value == "" )
+	{
+		alert("검색어를 입력하세요");
+		forms.searchStr.focus();
+		return false;
+	} 
+	
+	window.open("", "search", "width=720 height=600 scrollbars=yes");
+	forms.method = "POST";
+	forms.target = "search";
+	forms.action = "/search.do";
+	forms.submit();
+}
+
+//================= 미니리스트 마우스오버 =====================
+function selMiniList(listID, listNum)
+{
+	for(i=1;i<10;i++)
+	{
+		var id = listID+i;
+		if(document.getElementById(id) != null)
+			document.getElementById(id).style.display = "none";
+	}
+	var id = listID+listNum;
+	document.getElementById(id).style.display = "block";
+}
+
+
+//================= 팝업관련 =====================
+function getCookieKL( name ) 
+{
+	var nameOfCookie = name + "=";
+	var x = 0;
+	while ( x <= document.cookie.length ) 
+	{
+		var y = (x+nameOfCookie.length);
+		if ( document.cookie.substring( x, y ) == nameOfCookie ) 
+		{
+			if ( (endOfCookie=document.cookie.indexOf( ";", y )) == -1 )
+				endOfCookie = document.cookie.length;
+			return unescape( document.cookie.substring( y, endOfCookie ) ); 
+		}
+		x = document.cookie.indexOf( " ", x ) + 1;
+		if ( x == 0 )
+			break; 
+	}
+	return ""; 
+}
+
+// 하나의 팝업창에 리스트로 나오고자 할경우 관리자모드에서 "B"라는 항목 추가
+
+
+
+//리스트팝업존 메인에서만 열리도록 설정
+
+
+//================= 개인정보보호등 =====================
+function privacy()
+{
+	window.open("/privacy.do", "privacy", "width=710 height=600 scrolls=no");
+}
+function imgPrivacy()
+{
+	window.open("/imgPrivacy.do", "imgPrivacy", "width=710 height=600 scrolls=no");
+}
+function email()
+{
+	window.open("/email.do", "email", "width=710 height=600 scrolls=no");
+}
+function copyright()
+{
+	window.open("/copyright.do", "copyright", "width=710 height=600 scrolls=no");
+}
+//================= 개인정보보호등 =====================
+
+
+//================= 메뉴관련 =====================
+function leftMenuView(idx)
+{ 
+	var str = "" + idx;
+
+	for(i=100; i<150; i++)
+	{
+		if(document.getElementById("LMenu" + i))
+		{
+			hide_menu = document.getElementById("LMenu"+i);
+			// 3자리 이상 idx일때 양끝 하나씩 잘라낸것과 일치하는것은 바로 상위 메뉴이므로 감추지 않는다.
+			if(str.length >= 3 && isPrnt(str, i))
+			{
+				hide_menu.style.display = 'block';
+			}
+			else
+			{
+				hide_menu.style.display = 'none';
+			}
+		}
+	}
+	subMenu = document.getElementById("LMenu"+idx);
+	if(subMenu != null)
+		subMenu.style.display = 'block'; 
+}
+
+function isPrnt(str, idx)
+{
+	var subStr = str.substring(1,str.length-1);
+	if(parseInt(subStr) == idx)
+		return true;
+
+	if(subStr.length >= 3 && isPrnt(subStr, idx))
+		return true;
+
+	return false;
+}
+
+function viewSiteMap(url){
+ 	if(document.getElementById("layerSiteMap").style.visibility == "hidden") 
+ 	{
+  		document.getElementById("layerSiteMap").style.visibility = "visible";
+  		document.getElementById("SiteMapFrm").src =url;  
+ 	}
+ 	else
+ 	{
+  		document.getElementById("layerSiteMap").style.visibility = "hidden";
+ 	}
+}
+
+var prevIdx = 0;
+function subMenuView(idx)
+{ 
+	hide_menu = document.getElementById("subMenu"+prevIdx);
+	if(hide_menu != null && hide_menu.style.display  == 'block')
+		hide_menu.style.display = 'none';
+				
+	subMenu = document.getElementById("subMenu"+idx);
+	if(subMenu != null)
+	{
+		subMenu.style.display = 'block'; 
+		prevIdx = idx
+	}
+}
+
+//================= 메뉴관련 =====================
+function isValidSN(jumin1, jumin2)
+{
+	var ssn1 = jumin1;
+	var ssn2 = jumin2;
+	var ssn=ssn1+ssn2;
+	a = new Array(13);
+	for (var i=0; i < 13; i++) 
+	{
+		a[i] = parseInt(ssn.charAt(i));
+	}
+	var k = 11 - (((a[0] * 2) + (a[1] * 3) + (a[2] * 4) + (a[3] * 5) + (a[4] * 6) + (a[5] * 7) + (a[6] * 8) + (a[7] * 9) + (a[8] * 2) + (a[9] * 3) + (a[10] * 4) + (a[11] * 5)) % 11);
+	if (k > 9)
+	{
+		k -= 10;
+	}
+	if (k == a[12])
+		return true;
+	else
+		return false;	
+}
+function goLogin()
+{
+	var neisCD = "N100000429";
+	location.href= "https://cnelogin.kr/login.do?rtUrl=http://nonsan.cnems.kr:80&sessID=HNxJpdwrriqrpVy4eXAv6KUYV2jkcOeoGKI2ivg_Ea8WL0WCln_d!1419701179!1796531936299&neisCD="+neisCD;
+}
+
+function goJoin()
+{
+	var forms = document.tmpForm;
+	forms.target = "tmpFrm";
+	forms.action = "/login/login/joinPop.jsp";
+	forms.submit();
+}
+
+function goMsg()
+{
+	//alert("메신저 업그레이드후 재배포 예정입니다");
+	var forms = document.tmpForm;
+
+	forms.target = "tmpFrm";
+	forms.action = "/msg.do";
+	forms.submit();
+	
+}
+
+function siteMap()
+{
+	window.open("/sitemap.do","login","width=900 height=620 scrollbars=yes");
+}
+
+function chgInfo()
+{
+	var forms = document.tmpForm;
+	
+	forms.target = "tmpFrm";
+	forms.action = "https://cnelogin.kr/chgInfoPop.jsp";
+	forms.submit();
+}
+
+// 자료관리자등에서 사용할 직원찾기
+function empSrch(reqUsrID, reqUsrNM, reqDeptCD, reqDeptNM, reqEMail, reqPhone)
+{
+	var url = "/sub/dje/dataMng/empSrch.jsp?usrID="+reqUsrID+"&usrNM="+reqUsrNM+"&deptCD="+reqDeptCD+"&deptNM="+reqDeptNM+"&email="+reqEMail+"&phone="+reqPhone;
+	window.open(url, "empSrch", "width=550, height=500, scrollbars=yes");
+}
+
+// 권한설정 창 오픈
+function popupAuth(url, ele)
+{
+	var cnts = eval("document."+ele).value;
+	url = url+"?Ele="+ele+"&Cnts="+cnts;
+
+	window.open(url, '','width=400,height=400, scrollbars=yes, resizable=yes');
+}
+
+//템플릿설정 창 오픈
+function popupTemp(url, ele)
+{	
+	var cnts = eval("document.authForm."+ele).value;
+	url = url+"?Ele="+ele+"&Cnts="+cnts;
+	
+	window.open(url, '','width=1000,height=540, scrollbars=yes, resizable=yes');
+}
+
+function allSrch(reqUsrID, reqUsrNM, reqDeptCD, reqDeptNM, reqEMail, reqPhone)
+{
+	var url = "/sub/dje/dataMng/allSrch.jsp?usrID="+reqUsrID+"&usrNM="+reqUsrNM+"&deptCD="+reqDeptCD+"&deptNM="+reqDeptNM+"&email="+reqEMail+"&phone="+reqPhone;
+	window.open(url, "empSrch", "width=550, height=500, scrollbars=yes");
+}
+
+// 스트링의 str1에 해당하는 문자열을 str2로 바꾼다.
+// 사용법.
+// var str = 문자열.replaceAll("a", "1");  <-- 문자열 내에서 'a'를 찾아 전부 '1'로 바꾸라는 의미
+String.prototype.replaceAll = function(str1, str2)
+{
+  	var temp_str = "";
+
+  	if (str1 != str2)
+  	{
+    	temp_str = this.trim();
+
+   	 	while (temp_str.indexOf(str1) > -1)
+    	{
+      		temp_str = temp_str.replace(str1, str2);
+    	}
+  	}
+  return temp_str;
+}
+
+// 문자열을 한번 바꾼다.
+function replace(msrc,sstr,rstr) {
+       var idx,sleft,sright;
+
+       msrc+="";
+       sstr+="";
+       rstr+="";
+       idx=msrc.indexOf(sstr);
+       if (idx > -1) {
+              sleft = msrc.substring(0,idx) + rstr;
+              sright = msrc.substring(idx+sstr.length);
+              return sleft + replace(sright,sstr,rstr);
+       } else {
+              return msrc;
+       }
+}
+
+//================= 날짜 선택 =====================
+  function Popup_Date(reqRY, reqCallBack)
+  {
+    var wWidth = 300;
+    var wHeight = 300;
+    var wTop = ((screen.height - 100) - wHeight) / 2 ;
+    var wLeft = (screen.width - wWidth) / 2;
+
+    var wTarget = 'KLFRAME_CALENDAR';
+    var wAddr =  '/script/calendar/main.jsp';
+
+    wAddr = wAddr + '?R=' + reqRY
+    wAddr = wAddr + '&T=S'
+	if(reqCallBack != null)
+		wAddr += '&CallBack=' + reqCallBack;
+
+    wNewWin = window.open(wAddr, wTarget,'toolbar=no,menubar=no,location=no,directories=no,status=no,scrollbars=no,resizable=yes,width='+wWidth+',height='+wHeight+',top='+wTop+',left='+wLeft+'');
+    wNewWin.focus();
+  }
+  
+  function Popup_Period(reqR, reqIdx)
+  {
+    var wWidth = 300;
+    var wHeight = 300;
+    var wTop = ((screen.height - 100) - wHeight) / 2 ;
+    var wLeft = (screen.width - wWidth) / 2;
+
+    var wTarget = 'KLFRAME_CALENDAR';
+    var wAddr =  '/script/calendar/main.jsp';
+
+    wAddr = wAddr + '?R=' + reqR
+    wAddr = wAddr + '&Idx=' + reqIdx
+    wAddr = wAddr + '&T=P'
+
+    wNewWin = window.open(wAddr, wTarget,'toolbar=no,menubar=no,location=no,directories=no,status=no,scrollbars=no,resizable=yes,width='+wWidth+',height='+wHeight+',top='+wTop+',left='+wLeft+'');
+    wNewWin.focus();
+  }
+  //================= 날짜 선택 =====================
+
+//================= 팝업창 컨트롤 관련 =====================
+function setCookieKL( name, value, expiredays ) 
+{
+	var todayDate = new Date();
+	todayDate.setDate( todayDate.getDate() + expiredays );
+	document.cookie = name + "=" + escape( value ) + "; path=/; expires=" + todayDate.toGMTString() + ";" 
+}
+
+function getCookieKL( name ) 
+{
+	var nameOfCookie = name + "=";
+	var x = 0;
+	while ( x <= document.cookie.length ) 
+	{
+		var y = (x+nameOfCookie.length);
+		if ( document.cookie.substring( x, y ) == nameOfCookie ) 
+		{
+			if ( (endOfCookie=document.cookie.indexOf( ";", y )) == -1 )
+				endOfCookie = document.cookie.length;
+			return unescape( document.cookie.substring( y, endOfCookie ) ); 
+		}
+		x = document.cookie.indexOf( " ", x ) + 1;
+		if ( x == 0 )
+			break; 
+	}
+	return ""; 
+}
+
+function open_layer(frameName, name, seq)
+{
+	document.all[name].style.visibility = "visible";
+	eval("document."+frameName).location.replace('/popupL.do?popType=L&seq='+seq);
+} 
+
+function closeLayer(name)
+{
+	document.all[name].style.visibility = "hidden";
+}
+
+function closeLayerDay(name)
+{
+	document.all[name].style.visibility = "hidden";
+	setCookieKL( name, "done" , 1);
+}
+
+function closeWin(name)
+{
+	self.close();
+}
+
+function closeWinDay(name)
+{
+	self.close();
+	setCookieKL( name, "done" , 1);
+}
+//================= 팝업창 컨트롤 관련 =====================
+
+// 프레임 사이즈 조절
+function selfResize(reqDiv, reqFrm)
+{ 
+	dataobj = document.getElementById(reqDiv) //
+
+    dataobj.style.top=0 
+    dataobj.style.left=0 
+
+    pagelength=dataobj.offsetHeight
+    pagewidth=dataobj.offsetWidth
+
+    parent.document.getElementById(reqFrm).height=pagelength  
+    parent.document.getElementById(reqFrm).width=pagewidth 
+} 
+
+// 우편번호 검색
+function openZipcode(reqZip, reqAddr1)
+{
+	var url = "/sub/common/zipcode.jsp?zipNM="+reqZip+"&addrNM="+reqAddr1;
+	window.open(url,'','width=450,height=350,scrollbars=yes');
+}
+
+
+// 필수입력오류체크
+function cmnErrCertChk(reqForm, reqName, reqFoucs)
+{
+	if(reqForm.value == "")
+	{
+		alert(reqName +" 입력해주세요");
+		reqForm.value = "";
+		if(reqForm != null && reqFoucs != "N")
+			reqForm.focus();
+		return false;
+	}
+	return true;
+}
+
+// 숫자입력오류체크
+function numErrChk(reqForm)
+{
+	if(isNaN(reqForm.value) || reqForm.value=="")
+	{
+		alert("숫자만 입력할수 있습니다");
+		reqForm.value = "0";
+		reqForm.focus();
+		return false;
+	}
+	return true;
+}
+	
+function CheckEMail (emailStr) 
+{  
+	// 전자메일 패턴. 사용자이름@도메인 의 형식을 검사함  
+	var emailPat=/^(.+)@(.+)$/;
+	// 포함되지 말아야할 특수문자들 ( ) < > @ , ; : \ " . [ ]  
+	var specialChars="\\(\\)<>@,;:\\\\\\\"\\.\\[\\]";  
+	// 포함될 수 있는 특수문자들 (나머지)  
+	var validChars="\[^\\s" + specialChars + "\]";  
+	// 아래의 경우는 사용자 이름에 따옴표가 있는 경우. RFC표준사항임  
+	var quotedUser="(\"[^\"]*\")"; 
+	// 도메인 대신 IP를 사용할 수있음  
+	// 예를 들어 laday@[210.120.253.10]은 올바른 메일 주소 "[", "]"이 반드시 필요 
+	var ipDomainPat=/^\[(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\]$/;  
+	// 기본적인 아토믹에 해당됨  
+	var atom=validChars + '+';  
+	// 사용자로 사용될 수 있는 문자를 나타냄  
+	var word="(" + atom + "|" + quotedUser + ")";  
+	// 사용자의 패턴을 나타냄. 위의 워드가 .단위로 여러개 올 수있음  
+	var userPat=new RegExp("^" + word + "(\\." + word + ")*$");  
+	// 아래의 것은 일반적인 도메인 패턴에 해당됨  
+	var domainPat=new RegExp("^" + atom + "(\\." + atom +")*$");  
+	// @을 기준으로 사용자와 도메인으로 나눔. 편의를 위함  
+	var matchArray=emailStr.match(emailPat);  
+	if (matchArray==null) 
+	{    
+	// 두개 이상 또는 @이 아예 없는 경우   
+		alert("메일주소 형식이 잘못되어 있습니다 (공백 및 @과 .을 확인해 보세요)");    
+		return false; 
+	}  
+	var user=matchArray[1];  
+	var domain=matchArray[2];  
+	// 사용자 부분이 제대로 되었는지 검사  
+	if (user.match(userPat)==null) 
+	{    
+		alert("메일 아이디가 올바르지 않습니다");    
+		return false;  
+	} 
+	// 도메인 부분이 IP로 되어 있는 경우 
+	var IPArray=domain.match(ipDomainPat);  
+	if (IPArray!=null) 
+	{    
+		for (var i=1;i<=4;i++) 
+		{      
+			if (IPArray[i]>255) 
+			{        
+				alert("IP 주소 형식이 올바르지 않습니다");        
+				return false;      
+			}    
+		}    
+		return true;  
+	}  
+	// 도메인 이름이 심볼릭 네임인 경우 올바르지 않음  
+	var domainArray=domain.match(domainPat);  
+	if (domainArray==null) 
+	{    
+		alert("도메인 형식이 올바르지 않습니다");   
+		return false; 
+	}  
+	// 도메인 형식 검사에 통과했더라도, 마지막 세개 또는 두개의 문자(com, net, kr등등)  
+	// 까지 올바른지 검사. 최상위 도메인은 반드시 세글자 아니면 두 글자임  
+	var atomPat=new RegExp(atom,"g");  
+	var domArr=domain.match(atomPat);  
+	var len=domArr.length;  
+	if (domArr[domArr.length-1].length<2 ||    domArr[domArr.length-1].length>3) 
+	{    
+		alert("도메인 주소의 마지막 필드는 반드시 세글자 도메인 또는 두글자 나라이어야 합니다.");    
+		return false; 
+	}  
+	// 호스트이름이 있는지 검사  
+	if (len<2) 
+	{    
+		alert("호스트 이름이 존재하지 않습니다. 호스트 이름은 반드시 2글자 이상이어야 합니다");    
+		return false;  
+	}  
+	
+	return true;
+}	
+//-->
+
+ var nowZoom = 100; // 현재비율
+ var maxZoom = 500; // 최대비율(500으로하면 5배 커진다)
+ var minZoom = 100; // 최소비율
+
+ // +, - 키를 입력하면 화면 확대, 축소를 한다.
+ document.onkeypress = getKey;
+
+ function getKey(keyStroke) {
+	  isNetscape = (document.layers);
+	  eventChooser = (isNetscape) ? keyStroke.which : event.keyCode;
+	  which = String.fromCharCode(eventChooser).toLowerCase();
+	  which2 = eventChooser;
+
+	  var el = event.srcElement;
+
+	  if ((el.tagName != "INPUT") && (el.tagName != "TEXTAREA")) {
+	   if (which == "+") {
+	    zoomIn();
+	   } else if (which == "-") {
+	    zoomOut();
+	   }
+	  }
+	 }
+ 
+ //화면 기본.
+ function zoomInit() {
+  if (nowZoom < maxZoom) {
+   nowZoom = 100;
+  } else {
+   return;
+  }
+
+  document.body.style.zoom = nowZoom + "%";
+ }	 
+
+ //화면 키운다.
+ function zoomIn() {
+  if (nowZoom < maxZoom) {
+   nowZoom += 5; //25%씩 커진다.
+  } else {
+   return;
+  }
+
+  document.body.style.zoom = nowZoom + "%";
+ }
+
+
+ //화면 줄인다.
+ function zoomOut() {
+  if (nowZoom > minZoom) {
+   nowZoom -= 5; //25%씩 작아진다.
+  } else {
+   return;
+  }
+
+  document.body.style.zoom = nowZoom + "%";
+ }
+   function goPrint() {
+	 window.print(); 
+  }
+
+ // 메뉴바로가기
+ function quickMenu(obj)
+ {
+	var strUrl = obj.options[obj.selectedIndex].value;
+	if(strUrl != "")
+		location.href = strUrl;
+ }
+ //사이트바로가기
+ function quickSite(obj)
+ {
+	var strUrl = obj.options[obj.selectedIndex].value;
+	if(strUrl != "")
+		window.open(strUrl);
+ }
+ 
+ //iframe 백그라운 설정
+ onload = function() {
+  var theframes = document.getElementsByTagName('iframe');
+  for(var i = 0; i < theframes.length; i++)
+  {
+   theframes[i].setAttribute("allowTransparency", "true");
+  }
+ }
+ 
+function chkMenuAuth(auth){
+	if( auth == "2" )
+		alert("회원만 열람할 수 있는 메뉴입니다. 회원가입후 이용하세요.");
+	else if (auth == "3" )
+		alert("교직원만 열람할 수 있는 메뉴입니다. 교직원 로그인 후 이용하세요.");
+	else if (auth == "1" )
+		alert("실명인증후 열람할 수 있는 메뉴입니다. 휴대폰 로그인 후 이용하세요.");
+	else if (auth == "4" )
+		alert("메뉴열람 권한이 없습니다.");
+}
+
+</script>
+
+<script>
+function showAllBanner()
+{
+	document.getElementById("all_banner_wrap").style.display='block';
+	document.getElementById("all_banner_wrap").focus();
+}
+
+function hideAllBanner()
+{
+	document.getElementById("all_banner_wrap").style.display='none';
+}
+</script>
+
+<iframe name="tmpFrm" src="" width="0" height="0" title='로그인프레임'></iframe>
+<form name="tmpForm" method="POST">
+	
+	<input type="hidden" name="rtUrl" value="http://nonsan.cnems.kr:80" />
+	<input type="hidden" name="sessID" value="HNxJpdwrriqrpVy4eXAv6KUYV2jkcOeoGKI2ivg_Ea8WL0WCln_d!1419701179!1796531936299" />
+</form>
+
+
+
+	
+
+<script language="JavaScript" type="text/JavaScript">
+<!--
+// 게시판 등록
+function submitMgt(reqURL, reqMode)
+{
+	var form = document.authForm;
+	if(form.title.value == "")
+	{
+		alert("제목을 입력해주세요");
+		form.title.focus();
+		return;
+	}
+	if(form.col1Width.value=="") form.col1Width.value = 0;
+	if(form.col2Width.value=="") form.col2Width.value = 0;
+	if(form.col3Width.value=="") form.col3Width.value = 0;
+	if(form.col4Width.value=="") form.col4Width.value = 0;
+	if(form.col5Width.value=="") form.col5Width.value = 0;
+	if(form.col6Width.value=="") form.col6Width.value = 0;
+	if(form.col7Width.value=="") form.col7Width.value = 0;
+	if(form.col8Width.value=="") form.col8Width.value = 0;
+	if(form.col9Width.value=="") form.col9Width.value = 0;
+	if(form.col10Width.value=="") form.col10Width.value = 0;
+	if(form.col11Width.value=="") form.col11Width.value = 0;
+	if(form.col12Width.value=="") form.col12Width.value = 0;
+	if(form.col13Width.value=="") form.col13Width.value = 0;
+	if(form.col14Width.value=="") form.col14Width.value = 0;
+	if(form.col15Width.value=="") form.col15Width.value = 0;
+	/*
+	if(form.titleImgPath.value != "" || form.hasTitleImg.value != "")
+	{
+		if(form.titleImgWidth.value == "")
+		{
+			alert("타이틀 이미지 Width를 입력해주세요");
+			form.titleImgWidth.focus();
+			return;
+		}
+		if(form.titleImgHeight.value == "")
+		{
+			alert("타이틀 이미지 Height를 입력해주세요");
+			form.titleImgHeight.focus();
+			return;
+		}
+		if(isNaN(form.titleImgWidth.value))
+		{
+			alert("타이틀 이미지 Width는 숫자만 입력하실수 있습니다");
+			form.titleImgWidth.value = "";
+			form.titleImgWidth.focus();
+			return;
+		}
+		if(isNaN(form.titleImgHeight.value))
+		{
+			alert("타이틀 이미지 Height는 숫자만 입력하실수 있습니다");
+			form.titleImgHeight.value = "";
+			form.titleImgHeight.focus();
+			return;
+		}
+	}
+	else
+	{
+		form.titleImgWidth.value = 0;
+		form.titleImgHeight.value = 0;
+	}
+	*/
+	if(form.listWidth.value == "")
+	{
+		alert("리스트 Width를 입력해주세요");
+		form.listWidth.focus();
+		return;
+	}
+	if(form.viewWidth.value == "")
+	{
+		alert("뷰 Width를 입력해주세요");
+		form.viewWidth.focus();
+		return;
+	}
+	if(isNaN(form.listWidth.value))
+	{
+		alert("리스트 Width는 숫자만 입력하실수 있습니다");
+		form.listWidth.value = "";
+		form.listWidth.focus();
+		return;
+	}
+	if(isNaN(form.viewWidth.value))
+	{
+		alert("뷰 Height는 숫자만 입력하실수 있습니다");
+		form.viewWidth.value = "";
+		form.viewWidth.focus();
+		return;
+	}
+	if(form.pageSize.value == "")
+	{
+		alert("페이지 사이즈를 입력해주세요");
+		form.pageSize.focus();
+		return;
+	}
+	if(isNaN(form.pageSize.value))
+	{
+		alert("페이지사이즈는 숫자만 입력하실수 있습니다");
+		form.pageSize.value = "";
+		form.pageSize.focus();
+		return;
+	}
+	if(form.replyType.value == "L" && (form.replyBoardID.value == "" || form.replyBoardID.value == "0"))
+	{
+		alert("댓글게시판 아이디를 입력해주세요");
+		form.replyBoardID.focus();
+		return;
+	}
+	if(form.replyType.value == "L" && isNaN(form.replyBoardID.value))
+	{
+		alert("댓글게시판 아이디는 숫자만 입력하실수 있습니다");
+		form.replyBoardID.value = "";
+		form.replyBoardID.focus();
+		return;
+	}
+	if(form.replyType.value != "L" && form.replyBoardID.value != "" && form.replyBoardID.value != "0")
+	{
+		alert("리스트형 댓글이 아닌데 게시판  아이디를 입력하셨습니다\n확인해주세요");
+		form.replyBoardID.focus();
+		return;
+	}
+
+	
+	for(i=1;i<16;i++)
+	{
+		var colNM 		= "form.col"+i+"NM.value";
+		var colWidth 	= "form.col"+i+"Width.value";
+		var colListView = "form.col"+i+"ListView.checked";
+		
+		if(eval(colNM) != "" && eval(colWidth) == "" && eval(colListView) == true)
+		{
+			alert(i+"번째 컬럼의 사이즈를 지정해주세요");
+			eval("form.col"+i+"Width").focus();
+			return;
+		}
+	}
+	
+	var result 	= "";
+	for(j=0;j<24;j++)
+	{
+		var listOrd = "form.ListOrd" + j + ".value";
+		var listView = "form.col" + (j+1) + "ListView.checked";
+		// 확장 컬럼중 ListOrd값이 없거나 리스트 표시가 체크되있지 않을경우
+		if(j < 15 && (eval(listOrd) == "" || eval(listView) != true))
+			result += "0;";
+		// 번호의 ListOrd값이 없거나 컬럼명이 없을 경우
+		else if(j == 15 && (eval(listOrd) == "" || form.viewNum.value == ""))
+			result += "0;";
+		// 작성자의 ListOrd값이 없거나 컬럼명이 없을 경우
+		else if(j == 16 && (eval(listOrd) == "" || form.viewRegUsr.value == ""))
+			result += "0;";
+		// 작성일의 ListOrd값이 없거나 컬럼명이 없을 경우
+		else if(j == 17 && (eval(listOrd) == "" || form.viewRegDate.value == ""))
+			result += "0;";
+		// 조회수의 ListOrd값이 없거나 컬럼명이 없을 경우
+		else if(j == 18 && (eval(listOrd) == "" || form.viewCnt.value == ""))
+			result += "0;";
+		// 제목의 ListOrd값이 없거나 컬럼명이 없을 경우
+		else if(j == 19 && (eval(listOrd) == "" || form.subjectNM.value == ""))
+			result += "0;";
+		// 내용1의 ListOrd값이 없거나 컬럼명이 없을 경우
+		else if(j == 20 && (eval(listOrd) == "" || form.cnts1NM.value == ""))
+			result += "0;";
+		// 내용2의 ListOrd값이 없거나 컬럼명이 없을 경우
+		else if(j == 21 && (eval(listOrd) == "" || form.cnts2NM.value == ""))
+			result += "0;";
+		// 내용3의 ListOrd값이 없거나 컬럼명이 없을 경우
+		else if(j == 22 && (eval(listOrd) == "" || form.cnts3NM.value == ""))
+			result += "0;";
+		else if(j == 23 && (eval(listOrd) == "" || form.fileListNM.value == ""))
+			result += "0;";
+		else
+			result += eval(listOrd) + ";";		
+	}
+	form.listOrd.value = result;
+	
+	// 동일한 ListOrd값이 있는지 확인
+	for(l=0;l<23;l++)
+	{
+		var listOrd = "form.ListOrd" + l + ".value";
+		// 값이 0이면 패스
+		if(eval(listOrd) == 0) continue; 
+		// 공백이어도 패스
+		if(eval(listOrd) == "") continue; 
+		
+		for(k=0;k<13;k++)
+		{
+			// 자기자신은 패스
+			if(l == k) continue;
+						
+			var listOrd2 = "form.ListOrd" + k + ".value";
+
+			if(eval(listOrd) == eval(listOrd2))
+			{
+				alert("동일한 리스트 순서값이 존재합니다");
+				eval("form.ListOrd" + k).focus();
+
+				return;
+			}
+		}
+	}
+	
+	if(form.secYN.value == "Y" && form.secAuth.value == "A")
+	{
+		alert("비밀글 권한 설정을 해야합니다");
+		return;
+	}
+	
+	if(form.mgtAuth.value == "A")
+	{
+		alert("게시판관리 권한 설정을 해야합니다");
+		return;
+	}
+
+	var msg = "생성하시겠습니까?";
+	if(reqMode == "M")
+		msg = "수정하시겠습니까?";
+	if(confirm(msg))
+	{
+		form.descs.value = xfe.getBodyValue();
+		form.action = reqURL;
+		form.submit();
+	}
+}
+
+// 댓글타입 변경시 게시판 아이디 변경
+function onChgReply()
+{
+	var form = document.authForm;
+	if(form.replyType.value != "L")
+	{
+		form.replyBoardID.value = "0";
+	}
+}
+
+// 게시판 관리에서 listWidth설정시 하단의 baseListWidth 설정
+function setBaseListWidth()
+{
+	var form = document.authForm;
+	form.baseListWidth.value = form.listWidth.value;
+}
+
+// 게시판 관리에서 현재 설정된 각컬럼의 listWidth의 합을 보여준다.
+function sumListWidth()
+{
+	var form = document.authForm;
+	var total = 240;
+	for(i=1;i<16;i++)
+	{
+		var colNM 		= "form.col"+i+"NM.value";
+		var colWidth 	= "form.col"+i+"Width.value";
+		var colListView = "form.col"+i+"ListView.checked";
+		
+		if(eval(colNM) != "" && eval(colWidth) != "" && eval(colListView) == true && !isNaN(eval(colWidth)))
+		{
+			total += parseInt(eval(colWidth));
+		}
+	}
+	form.setListWidth.value = total;
+}
+
+// 게시판 삭제
+function deleteMgt(reqURL)
+{
+	var form = document.authForm;
+	if(confirm("삭제하시겠습니까?"))
+	{
+		form.action = reqURL;
+		form.submit();
+	}
+}
+
+// 댓글 등록
+function regReply(upURL)
+{
+	if(document.boardForm.regID.value == "")
+	{
+		if(confirm("댓글을 등록하시려면 로그인하셔야합니다. 로그인 하시겠습니까?"))
+			goLogin();
+		return false;
+	}
+	if(document.boardForm.cnts.value == "")
+	{
+		alert("내용을 입력해주세요");
+		document.boardForm.cnts.focus();
+		return false;
+	}
+
+	document.boardForm.action = upURL;
+	document.boardForm.submit();
+}
+
+//댓글 등록 ( 전체권한인 경우 )
+function regReplyAll(upURL)
+{
+	if(document.boardForm.cnts.value == "")
+	{
+		alert("내용을 입력해주세요");
+		document.boardForm.cnts.focus();
+		return false;
+	}
+	
+	if(document.boardForm.regCommNM.value == "")
+	{
+		alert("작성자명을 입력해주세요");
+		document.boardForm.regCommNM.focus();
+		return false;
+	}	
+
+	document.boardForm.action = upURL;
+	document.boardForm.submit();
+}
+
+// 댓글 삭제
+function delReply(reqURL, reqSeq)
+{
+	var form = document.boardForm;
+
+	if(confirm("삭제하시겠습니까?"))
+	{
+		form.replySeq.value = reqSeq;
+		form.action = reqURL;
+		form.submit();
+	}
+}
+
+// 게시판 관리에서 컬럼 타입 변경시
+function chgColType(colID, divID)
+{
+	if(document.getElementById(colID).value == 2 || document.getElementById(colID).value == 8 || document.getElementById(colID).value == 9 || document.getElementById(colID).value == 12)
+		document.getElementById(divID).style.display = 'block';
+	else
+		document.getElementById(divID).style.display = 'none';
+}
+
+function CheckEMail (emailStr) 
+{  
+	// 전자메일 패턴. 사용자이름@도메인 의 형식을 검사함  
+	var emailPat=/^(.+)@(.+)$/;
+	// 포함되지 말아야할 특수문자들 ( ) < > @ , ; : \ " . [ ]  
+	var specialChars="\\(\\)<>@,;:\\\\\\\"\\.\\[\\]";  
+	// 포함될 수 있는 특수문자들 (나머지)  
+	var validChars="\[^\\s" + specialChars + "\]";  
+	// 아래의 경우는 사용자 이름에 따옴표가 있는 경우. RFC표준사항임  
+	var quotedUser="(\"[^\"]*\")"; 
+	// 도메인 대신 IP를 사용할 수있음  
+	// 예를 들어 laday@[210.120.253.10]은 올바른 메일 주소 "[", "]"이 반드시 필요 
+	var ipDomainPat=/^\[(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\]$/;  
+	// 기본적인 아토믹에 해당됨  
+	var atom=validChars + '+';  
+	// 사용자로 사용될 수 있는 문자를 나타냄  
+	var word="(" + atom + "|" + quotedUser + ")";  
+	// 사용자의 패턴을 나타냄. 위의 워드가 .단위로 여러개 올 수있음  
+	var userPat=new RegExp("^" + word + "(\\." + word + ")*$");  
+	// 아래의 것은 일반적인 도메인 패턴에 해당됨  
+	var domainPat=new RegExp("^" + atom + "(\\." + atom +")*$");  
+	// @을 기준으로 사용자와 도메인으로 나눔. 편의를 위함  
+	var matchArray=emailStr.match(emailPat);  
+	if (matchArray==null) 
+	{    
+	// 두개 이상 또는 @이 아예 없는 경우   
+		alert("메일주소 형식이 잘못되어 있습니다 (@과 .을 확인해 보세요)");    
+		return false; 
+	}  
+	var user=matchArray[1];  
+	var domain=matchArray[2];  
+	// 사용자 부분이 제대로 되었는지 검사  
+	if (user.match(userPat)==null) 
+	{    
+		alert("메일 아이디가 올바르지 않습니다");    
+		return false;  
+	} 
+	// 도메인 부분이 IP로 되어 있는 경우 
+	var IPArray=domain.match(ipDomainPat);  
+	if (IPArray!=null) 
+	{    
+		for (var i=1;i<=4;i++) 
+		{      
+			if (IPArray[i]>255) 
+			{        
+				alert("IP 주소 형식이 올바르지 않습니다");        
+				return false;      
+			}    
+		}    
+		return true;  
+	}  
+	// 도메인 이름이 심볼릭 네임인 경우 올바르지 않음  
+	var domainArray=domain.match(domainPat);  
+	if (domainArray==null) 
+	{    
+		alert("도메인 형식이 올바르지 않습니다");   
+		return false; 
+	}  
+	// 도메인 형식 검사에 통과했더라도, 마지막 세개 또는 두개의 문자(com, net, kr등등)  
+	// 까지 올바른지 검사. 최상위 도메인은 반드시 세글자 아니면 두 글자임  
+	var atomPat=new RegExp(atom,"g");  
+	var domArr=domain.match(atomPat);  
+	var len=domArr.length;  
+	if (domArr[domArr.length-1].length<2 ||    domArr[domArr.length-1].length>3) 
+	{    
+		alert("도메인 주소의 마지막 필드는 반드시 세글자 도메인 또는 두글자 나라이어야 합니다.");    
+		return false; 
+	}  
+	// 호스트이름이 있는지 검사  
+	if (len<2) 
+	{    
+		alert("호스트 이름이 존재하지 않습니다. 호스트 이름은 반드시 2글자 이상이어야 합니다");    
+		return false;  
+	}  
+	
+	return true;
+}
+
+// 인쇄
+function printView(url)
+{
+	window.open(url, "print", "width=750, height=700, scrollbars=yes");
+}
+
+function openNotice() 
+{
+	var forms = document.boardForm;
+	
+	window.open('','noticePop','width=1024, height=768');
+	forms.target='noticePop';
+	forms.action='/boardCnts/notice.do';
+	forms.submit();
+}
+//-->
+
+// 상태있는 게시물 접수로 변경
+function updateStatus()
+{
+	var forms = document.boardForm;
+	
+	
+	
+	if(!confirm("접수중으로 변경하시겠습니까?")) return;
+	
+	forms.action = "/boardCnts/receipt.do";
+	forms.submit();
+	
+}
+
+function deleteContent(url)
+{
+	var forms = document.boardForm;
+	
+	if(confirm("삭제하시겠습니까?"))
+	{
+		forms.action = url;
+		forms.submit();
+	}
+}
+
+//파일첨부 댓글 등록
+function regReplyFile(upURL)
+{
+	if(document.boardForm.regID.value == "")
+	{
+		alert("댓글을 등록하시려면 로그인하셔야합니다")
+		return false;
+	}
+
+	if(document.boardForm.cnts.value == "")
+	{
+		alert("내용을 입력해주세요");
+		document.boardForm.cnts.focus();
+		return false;
+	}
+
+	document.boardForm.action = upURL;
+	upload();
+}
+
+
+
+
+</script>
+
+
+
+	<script language="JavaScript" src="/script/call.js"></SCRIPT>
+	<LINK href="/css/print.css" rel="stylesheet" type="text/css" media="print">
+	<LINK href="/css/common.css" rel="stylesheet" type="text/css"  media="screen">
+	<LINK href="/css/template/01051/common.css" rel="stylesheet" type="text/css">
+	<link rel="stylesheet" href="/css/board/board01.css" type="text/css">
+	<link rel="stylesheet" href="/mobile/css/mobile.css" type="text/css">
+	<title></title>
+</head>
+	<body onKeyDown="javascript:Load()">
+		<div class="menu_blind">
+			<dl>
+			<dt>콘텐츠 바로가기</dt>
+	 		<dd><a href="#blind_top" title="메뉴 바로가기">메뉴 바로가기</a></dd>
+			<dd><a href="#blind_content" title="본몬내용 바로가기" >본몬내용 바로가기</a></dd>
+			<dd><a href="#blind_footer" title="하단링크 바로가기">하단링크 바로가기</a></dd>
+			</dl>
+		</div>
+		<div id="sub_wrap">
+	    	
+
+
+
+
+
+<!-- 메인메뉴 -->
+<div id="header">
+	<div style="position:absolute; left:5px; top:10px;">
+		<a href="http://www.cnnse.go.kr/" target="_blank" ><img src="/images/comm/schl/btn_ng1.png" alt="논산계룡교육지원청" /></a>
+		<a href="http://www.nonsan.ms.kr/" target="_blank"></a>
+		<a href="#zoomIn" onClick="javascript:zoomIn();"><img src="/images/comm/schl/btn_plus.png" alt="확대"/></a>
+		<a href="#zoomInit" onClick="javascript:zoomInit();"><img src="/images/comm/schl/btn_basic.png" alt="기본" /></a>
+		<a href="#zoomOut" onClick="javascript:zoomOut();" ><img src="/images/comm/schl/btn_minus.png" alt="축소"/></a>
+	</div>
+	
+	<h1><a href="/main.do"><img src="/images/template/01051/common/logo.gif"  alt="논산중학교" /></a></h1>
+   <hr />
+	<ul id="top_menu">
+			
+			
+			<li><a href="/main.do">처음으로</a></li>
+			
+			
+			<li><a href="#login" onClick="javascript:goLogin()" title="새창이동">접속하기</a></li>
+			
+			 
+			<li><a href="#join" onClick="javascript:goJoin()" title="새창이동">회원가입</a></li> 
+			
+			<li><a href="#siteMap" onClick="javascript:siteMap()" title="새창이동">누리집안내지도</a></li>
+			<li><a href="/equip/sub.do" title="새창이동" target="_blank"><span class="font_blue">시설안내/예약</span></a></li>
+        </ul>
+        <hr />
+		<div class='menu'>
+	<div id='gnb'>
+		<ul class='depth2'>
+				<li class='m_h1'><a href='/sub/info.do?m=0101&s=nonsan'><span>학교소개</span></a>
+					<div class='sub'>
+						<ul class='sub_01'>
+							<li><img src='/images/template/01051/common/sub_menu_l_bg.gif' alt='' onerror="this.style.display='none'" /></li>
+							<li><a href='/sub/info.do?m=0101&s=nonsan'><span>학교장인사말</span></a></li>
+							<li><a href='/sub/info.do?m=0102&s=nonsan'><span>학교연혁</span></a></li>
+							<li><a href='/sub/info.do?m=0103&s=nonsan'><span>학교상징</span></a></li>
+							<li><a href='/sub/info.do?m=0106&s=nonsan'><span>교직원소개</span></a></li>
+							<li><a href='/sub/info.do?m=0104&s=nonsan'><span>학교현황</span></a></li>
+							<li><a href='/sub/info.do?m=0105&s=nonsan'><span>교육목표</span></a></li>
+							<li><a href='/sub/info.do?m=0107&s=nonsan'><span>오시는길</span></a></li>
+							<li><a href='/boardCnts/list.do?boardID=212766&m=0108&s=nonsan'><span>갤러리</span></a></li>
+							<li><a href='/equip/sub.do?m=0109&s=nonsan' target='_blank'><span>시설안내/예약</span></a></li>
+							<li><img src='/images/template/01051/common/sub_menu_r_bg.gif'  alt='' onerror="this.style.display='none'" /></li>
+						</ul>
+					</div>
+				</li>
+				<li class='m_h2'><a href='/boardCnts/list.do?boardID=212771&amp;m=0201&s=nonsan'><span>학생마당</span></a>
+					<div class='sub'>
+						<ul class='sub_02'>
+							<li><img src='/images/template/01051/common/sub_menu_l_bg.gif' alt='' onerror="this.style.display='none'" /></li>
+							<li><a href='/boardCnts/list.do?boardID=212774&amp;m=020201&s=nonsan'><span>봉사활동</span></a></li>
+							<li><a href='/boardCnts/list.do?boardID=212772&m=0203&s=nonsan'><span>학생회 활동</span></a></li>
+							<li><a href='/sub/info.do?m=0204&s=nonsan'><span>학생동아리</span></a></li>
+							<li><a href='/sub/info.do?m=0205&s=nonsan'><span>우리반교실</span></a></li>
+							<li><a href='/boardCnts/list.do?boardID=212773&m=0206&s=nonsan'><span>자유게시판</span></a></li>
+							<li><img src='/images/template/01051/common/sub_menu_r_bg.gif'  alt='' onerror="this.style.display='none'" /></li>
+						</ul>
+					</div>
+				</li>
+				<li class='m_h3'><a href='/boardCnts/list.do?boardID=212778&amp;m=0301&s=nonsan'><span>학부모·동문마당</span></a>
+					<div class='sub'>
+						<ul class='sub_03'>
+							<li><img src='/images/template/01051/common/sub_menu_l_bg.gif' alt='' onerror="this.style.display='none'" /></li>
+							<li><a href='/boardCnts/list.do?boardID=212778&m=0301&s=nonsan'><span>학교소식</span></a></li>
+							<li><a href='/boardCnts/list.do?boardID=212779&m=0302&s=nonsan'><span>학교운영위원회</span></a></li>
+							<li><a href='/boardCnts/list.do?boardID=212780&m=0303&s=nonsan'><span>가정통신문</span></a></li>
+							<li><a href='/boardCnts/HcNotielist.do?boardID=255253&m=0308&s=nonsan'><span>공통가정통신문(교육청)</span></a></li>
+							<li><a href='/boardCnts/list.do?boardID=212781&m=0304&s=nonsan'><span>방과후학교</span></a></li>
+							<li><a href='/boardCnts/list.do?boardID=212782&m=0305&s=nonsan'><span>학부모게시판</span></a></li>
+							<li><a href='/boardCnts/list.do?boardID=212783&m=0306&s=nonsan'><span>동문게시판</span></a></li>
+							<li><a href='/boardCnts/list.do?boardID=230298&m=0307&s=nonsan'><span>운동부</span></a></li>
+							<li><img src='/images/template/01051/common/sub_menu_r_bg.gif'  alt='' onerror="this.style.display='none'" /></li>
+						</ul>
+					</div>
+				</li>
+				<li class='m_h4'><a href='javascript:chkMenuAuth(3)'><span>교직원마당</span></a>
+					<div class='sub'>
+						<ul class='sub_04'>
+							<li><img src='/images/template/01051/common/sub_menu_l_bg.gif' alt='' onerror="this.style.display='none'" /></li>
+							<li><a href='/boardCnts/list.do?boardID=212784&m=0401&s=nonsan'><span>공지사항</span></a></li>
+							<li><a href='/boardCnts/list.do?boardID=212785&m=0402&s=nonsan'><span>교수/학습자료</span></a></li>
+							<li><a href='/boardCnts/list.do?boardID=217144&m=0403&s=nonsan'><span>부서별자료실</span></a></li>
+							<li><a href='/boardCnts/list.do?boardID=212786&m=0404&s=nonsan'><span>연수자료실</span></a></li>
+							<li><img src='/images/template/01051/common/sub_menu_r_bg.gif'  alt='' onerror="this.style.display='none'" /></li>
+						</ul>
+					</div>
+				</li>
+				<li class='m_h5'><a href='/sub/info.do?m=0501&s=nonsan'><span>사이버마당</span></a>
+					<div class='sub'>
+						<ul class='sub_05'>
+							<li><img src='/images/template/01051/common/sub_menu_l_bg.gif' alt='' onerror="this.style.display='none'" /></li>
+							<li><a href='/sub/info.do?m=0501&s=nonsan'><span>교과별자료실</span></a></li>
+							<li><a href='/boardCnts/list.do?boardID=212787&m=0502&s=nonsan'><span>학습방법안내</span></a></li>
+							<li><a href='/boardCnts/list.do?boardID=212788&m=0503&s=nonsan'><span>진로진학상담실</span></a></li>
+							<li><a href='/boardCnts/list.do?boardID=229876&m=0505&s=nonsan'><span>드림레터</span></a></li>
+							<li><a href='/boardCnts/list.do?boardID=212789&amp;m=050401&s=nonsan'><span>상담실</span></a></li>
+							<li><a href='/boardCnts/list.do?boardID=242262&m=0506&s=nonsan'><span>성폭력상담&amp;신고센터</span></a></li>
+							<li><img src='/images/template/01051/common/sub_menu_r_bg.gif'  alt='' onerror="this.style.display='none'" /></li>
+						</ul>
+					</div>
+				</li>
+				<li class='m_h6'><a href='/boardCnts/list.do?boardID=212792&amp;m=0601&s=nonsan'><span>정보/소통마당</span></a>
+					<div class='sub'>
+						<ul class='sub_06'>
+							<li><img src='/images/template/01051/common/sub_menu_l_bg.gif' alt='' onerror="this.style.display='none'" /></li>
+							<li><a href='/boardCnts/list.do?boardID=212792&m=0601&s=nonsan'><span>교육과정운영</span></a></li>
+							<li><a href='/boardCnts/list.do?boardID=212793&m=0602&s=nonsan'><span>행정업무공개</span></a></li>
+							<li><a href='/boardCnts/list.do?boardID=212794&m=0603&s=nonsan'><span>정기고사</span></a></li>
+							<li><a href='/boardCnts/list.do?boardID=212803&amp;m=060402&s=nonsan'><span>급식실</span></a></li>
+							<li><a href='/boardCnts/list.do?boardID=227909&m=0611&s=nonsan'><span>보건실</span></a></li>
+							<li><a href='/boardCnts/list.do?boardID=212795&m=0605&s=nonsan'><span>교육복지</span></a></li>
+							<li><a href='/boardCnts/list.do?boardID=212796&m=0606&s=nonsan'><span>제규정</span></a></li>
+							<li><a href='/boardCnts/list.do?boardID=249142&m=0614&s=nonsan'><span>사전정보공표</span></a></li>
+							<li><a href='/boardCnts/list.do?boardID=222071&m=0607&s=nonsan'><span>소통게시판</span></a></li>
+							<li><a href='/boardCnts/list.do?boardID=223321&m=0609&s=nonsan'><span>공직자클린신고센터</span></a></li>
+							<li><a href='/common/data/open.do?m=0610&s=nonsan'><span>공공데이터 개방</span></a></li>
+							<li><a href='http://www.cne.go.kr/boardCnts/list.do?boardID=3301&m=050501&s=cne' target='_blank'><span>시설공사정보공개</span></a></li>
+							<li><a href='/boardCnts/list.do?boardID=228494&m=0613&s=nonsan'><span>학교평가</span></a></li>
+							<li><img src='/images/template/01051/common/sub_menu_r_bg.gif'  alt='' onerror="this.style.display='none'" /></li>
+						</ul>
+					</div>
+				</li>
+		</ul>
+	</div>
+	</div>
+
+</div>
+<hr />
+	<!-- 메인이미지 시작 -->
+<div id="S_visual">
+	<img src="/images/template/01051/sub/S_visual.jpg" alt="성실한 학생, 실력있는 학교  논산중학교" title="성실한 학생, 실력있는 학교  논산중학교" />
+</div>
+    <!-- 메인이미지 끝 -->
+<hr />
+<!-- /메인메뉴끝 -->
+
+
+			<div id="S_contants">
+				
+
+
+
+
+
+<!-- 왼쪽메뉴시작 -->
+	<div class="vNav">
+		<img src="/images/template/01051/sub/left_menu_top.gif"  alt="논산중학교" />
+			<h2>학부모·동문마당</h2>
+<ul id='left_menu' >
+<li>
+	<a href='/boardCnts/list.do?boardID=212778&m=0301&s=nonsan' title='학교소식' >
+<span class="depth0">학교소식</span></a>
+</li>
+<li>
+	<a href='/boardCnts/list.do?boardID=212779&m=0302&s=nonsan' title='학교운영위원회' >
+<span class="depth0">학교운영위원회</span></a>
+</li>
+<li>
+	<a href='/boardCnts/list.do?boardID=212780&m=0303&s=nonsan' title='가정통신문' >
+<span class="depth0_on">가정통신문</span></a>
+</li>
+<li>
+	<a href='/boardCnts/HcNotielist.do?boardID=255253&m=0308&s=nonsan' title='공통가정통신문(교육청)' >
+<span class="depth0">공통가정통신문(교육청)</span></a>
+</li>
+<li>
+	<a href='/boardCnts/list.do?boardID=212781&m=0304&s=nonsan' title='방과후학교' >
+<span class="depth0">방과후학교</span></a>
+</li>
+<li>
+	<a href='/boardCnts/list.do?boardID=212782&m=0305&s=nonsan' title='학부모게시판' >
+<span class="depth0">학부모게시판</span></a>
+</li>
+<li>
+	<a href='/boardCnts/list.do?boardID=212783&m=0306&s=nonsan' title='동문게시판' >
+<span class="depth0">동문게시판</span></a>
+</li>
+<li>
+	<a href='/boardCnts/list.do?boardID=230298&m=0307&s=nonsan' title='운동부' >
+<span class="depth0">운동부</span></a>
+</li>
+</ul>
+<script>leftMenuView(1);</script>
+		<img src="/images/template/01051/sub/left_menu_bot.gif"  alt="논산중학교" />
+	</div>
+<!--/왼쪽메뉴끝-->
+
+
+				<div id="right">
+					
+
+
+
+
+
+<div id="title_bar">
+    <h3></h3>
+    <span id="navi"><a href="/main.do">HOME</a> > </span>
+    <div id="common_btn">
+       <a href="#zoomIn" onClick="zoomIn();return false;" onkeypress="" title="확대"><img src="/images/comm/print/btn_zoomin.gif" alt="확대" style="cursor:hand" border="0" width="24" height="19" /></a><a href="#zoomOut" onClick="zoomOut();return false;" onkeypress="" title="축소"><img src="/images/comm/print/btn_zoomout.gif" alt="축소" style="cursor:hand"  border="0" width="22" height="19" /></a><a href="#print" onClick="goPrint();return false;" onkeypress="" title="프린트"><img src="/images/comm/print/btn_print.gif" alt="프린트" style="cursor:hand"  border="0" width="23" height="19" /></a>
+    </div>
+</div>
+
+
+					
+
+
+
+
+
+
+
+<script type="text/javascript" src="/board/cheditor_view/cheditor.js"></script>
+<script type="text/javascript" src="/board/cheditor.5.2/cheditor.js"></script>
+
+
+<!-- <script language="javascript" src='/script/board.jsp'></script> -->
+<script language="javascript">
+
+function moveBoard()
+{
+	var forms = document.boardForm;
+	
+	forms.action = "/boardCnts/moveBoard.do";
+	forms.target = "_top";
+	forms.submit();
+}
+function deleteContent(url)
+{
+	var forms = document.boardForm;
+	
+	if(confirm("삭제하시겠습니까?"))
+	{
+		forms.action = url;
+		forms.submit();
+	}
+}
+
+function cntsVote()
+{
+	var forms = document.boardForm;
+	
+	if(forms.regID.value == "") 
+	{
+		alert("만족도 조사에 참여하기 위해서는 로그인이 필요합니다")
+		return;
+	}
+
+	forms.gradePoint.value = "0";
+	if(forms.gradePoint1[0].checked) forms.gradePoint.value = 5;
+	else if(forms.gradePoint1[1].checked) forms.gradePoint.value = 4;
+	else if(forms.gradePoint1[2].checked) forms.gradePoint.value = 3;
+	else if(forms.gradePoint1[3].checked) forms.gradePoint.value = 2;
+	else if(forms.gradePoint1[4].checked) forms.gradePoint.value = 1;
+	if(confirm("현재 게시물에 " + forms.gradePoint.value+"점을 주시겠습니까?"))
+	{
+		forms.action = "/boardCnts/vote.do";
+		//forms.target = "voteFrm";
+		forms.submit();
+	}
+}
+
+function goVote()
+{
+	var forms = document.boardForm;
+	
+	if(forms.rdVote[0] != null && forms.rdVote[0].checked == true) forms.selItm.value = "1";
+	if(forms.rdVote[1] != null && forms.rdVote[1].checked == true) forms.selItm.value = "2";
+	if(forms.rdVote[2] != null && forms.rdVote[2].checked == true) forms.selItm.value = "3";
+	if(forms.rdVote[3] != null && forms.rdVote[3].checked == true) forms.selItm.value = "4";
+	if(forms.rdVote[4] != null && forms.rdVote[4].checked == true) forms.selItm.value = "5";
+	if(forms.stdNum != null && ( forms.stdNum.value == "" || forms.stdNum.value == null ))
+	{
+		alert('학번을 입력해주세요.');
+		return;
+	}
+
+	if(confirm("투표하시겠습니까?"))
+	{
+		forms.action = "/boardCnts/bvote.do";
+		forms.target = "voteFrm";
+		forms.submit();
+	}
+}
+function goResultVote()
+{
+	var forms = document.boardForm;
+	
+
+	if(confirm("결과를 보시겠습니까?"))
+	{
+		forms.action = "/boardCnts/view.do?VOTERESULT=Y";
+		forms.submit();
+	}
+}
+// 상태있는 게시물 접수로 변경
+
+function updateStatus()
+{
+	var forms = document.boardForm;
+	
+	
+	
+	if(!confirm("접수중으로 변경하시겠습니까?")) return;
+	
+	forms.action = "/boardCnts/receipt.do";
+	forms.submit();
+	
+}
+
+
+
+function setVote(reqResult)
+{
+	var forms = document.boardForm;
+	forms.runVote.value = reqResult;
+}
+
+//파일첨부 댓글 등록
+function regReplyFile(upURL)
+{
+	if(document.boardForm.regID.value == "")
+	{
+		alert("댓글을 등록하시려면 로그인하셔야합니다")
+		return false;
+	}
+
+	if(document.boardForm.cnts.value == "")
+	{
+		alert("내용을 입력해주세요");
+		document.boardForm.cnts.focus();
+		return false;
+	}
+
+	document.boardForm.action = upURL;
+	document.boardForm.submit();
+}
+
+</script>
+
+<script language='javascript'>
+function preview(seq,url)
+{
+	 var fid = 'boardFile_'+seq;
+	 var convertType = '0';
+	 var fileType = 'URL';
+	 var filePath = url+'/boardCnts/fileDown.do?fileSeq='+seq;
+	 $('#fid').val(fid);
+	 $('#convertType').val(convertType);
+	 $('#fileType').val(fileType);
+	 $('#filePath').val(filePath);
+	 var gsWin = window.open('','payviewer');
+	 document.previewForm.target='payviewer';
+	 document.previewForm.action='/preview.do';
+	 document.previewForm.submit();
+}
+</script>
+<script language='javascript'>
+function goView(reqBoardID, reqViewBoardID, reqBoardSeq, reqLev, reqSecYN, reqStatusYN, reqCurrPage, reqWriterYN, reqDept)
+{
+	var url = '/boardCnts/updateCnt.do?boardID='+reqBoardID+'&viewBoardID='+reqViewBoardID+'&boardSeq='+reqBoardSeq+'&lev='+reqLev+'&action=view&searchType=S&srch2=null&s=nonsan&statusYN='+reqStatusYN+'&page='+reqCurrPage;
+	var	auth = '';
+	if(reqSecYN == 'Y')
+	{
+		auth = '비공개 설정된 글입니다';
+		if(auth != 'SUCCESS')
+		{
+	    	alert(auth);
+	    	return;
+		}
+	}
+	auth = 'SUCCESS';
+	if( auth == 'SUCCESS' || reqWriterYN == 'Y')
+		location.href = url;
+	else { 
+		if(confirm(auth+' 로그인 하시겠습니까?'))
+			goLogin(); 	} 
+}
+</script>
+<script language='javascript'>
+function goReply()
+{
+var url = '/boardCnts/commentInsert.do?action=reply&boardID=212780&boardSeq=45300903&depth=0';
+var auth = '있습니다';
+if( auth == 'SUCCESS')
+	location.href = url;
+else
+alert(auth);
+}
+</script>
+<script language='javascript'>
+function goNorReplyWrite()
+{
+	var url = '/boardCnts/Finsert.do?action=write&page=1';
+	var auth = '';
+	if( auth == 'SUCCESS')
+		return;
+	else { 
+		if(confirm(auth+' 로그인 하시겠습니까?'))
+			goLogin(); 	} 
+}
+</script>
+<script language='javascript'>
+function goFileDown(fileSeq)
+{
+	var url = '/boardCnts/fileDown.do?fileSeq='+fileSeq
+		location.href = url;
+}
+</script>
+
+
+<script type="text/javascript">
+
+/*첨부파일 게시판 관리자 제외하고는 수정,삭제 못하게 임의로 수정*/
+$(document).ready(function() {
+	var boardID = "212780";
+	var usrID = "";
+	if(boardID == '250351'){
+		if(usrID != 'master'){
+			$(".BD_btn").children().eq(0).remove();
+			$(".BD_btn").children().eq(0).remove();
+		}
+	}
+});
+	function upload()
+	{
+		// 첨부 파일이 있으면 컴포넌트로 파일전송
+		if (InnoDS.GetFileCount() > 0)
+		{
+			InnoDS.ReconnectCount = "0";
+			InnoDS.ReconnectSec = "0";
+			// 서버에 저장될 서브 디렉토리 지정
+			InnoDS.AddPostData("_SUB_DIR", SubDir);
+			InnoDS.AddPostData("filePath", "/sources/cneSchl/upload/comment/212780/2026/12");
+			
+			// 업로드 시작
+			InnoDS.StartUpload();
+		}
+		else // 첨부 파일이 없으면 폼만 전송
+		{
+			InnoDSSubmit(document.boardForm);
+		}
+	}
+	
+	// OnUploadComplete는 파일 업로드 완료 후 발생하는 이벤트
+	function OnUploadComplete(objName)
+	{
+		InnoDSSubmit(document.boardForm);
+	}
+
+	function OnUploadError(objName)
+	{
+		alert("개인정보가 포함된 파일이 존재합니다 전송을 중단합니다");
+	}	
+	
+	function OnUploadCancel(objName)
+	{
+		alert("개인정보가 포함된 파일이 존재합니다 전송을 중단합니다");
+	}
+</script>
+
+<script type="text/javascript" src="/board/boardCnts/fileCtrl/InnoDS/InnoDS.js"></script>
+<script type="text/javascript">
+	var Prod = "KLIC_nForU_InnoDS_MP";
+	var Dir = "NzVKhE0yYzybUdeCadw7Mw4yMjc=";
+
+	var InputType = "fixed";
+	var UploadURL = "/board/boardCnts/fileCtrl/InnoDS/action_ds.jsp";
+	var SubDir = "";
+</script>
+<form name="previewForm" method="POST" >
+<input type="hidden" name="fid" id="fid" value=""/>
+<input type="hidden" name="fileType" id="fileType" value=""/>
+<input type="hidden" name="filePath" id="filePath" value=""/>
+<input type="hidden" name="convertType" id="convertType" value=""/>
+</form>
+
+<form commandName="boardCntsVO" method="POST" name="boardForm" enctype="multipart/form-data" >
+<input type="hidden" name="boardID" value="212780"/>
+<input type="hidden" name="viewBoardID" value="212780"/>
+<input type="hidden" name="boardSeq" value="45300903"/>
+<input type="hidden" name="usrID" 	value="MC0GCCqGSIb3DQIJAyEAEJA99OQDpTZhONgX6/UrsW9zkHYtqRlpNWZkMGa+Qjw="/>
+<input type="hidden" name="lev" value="0"/>
+<input type="hidden" name="replySeq" value="0"/>
+<input type="hidden" name="regID" value=""/>
+<input type="hidden" name="regNM" value=""/>
+<input type="hidden" name="phone" value=""/>
+<input type="hidden" name="email" value=""/>
+<input type="hidden" name="prntSubject" value=""/>
+<input type="hidden" name="prntDescs" value=""/>
+<input type="hidden" name="regIP" value="103.30.161.196"/>
+<input type="hidden" name="gradePoint" value="0"/>
+<input type="hidden" name="runVote" value="NA"/>
+<input type="hidden" name="selItm" value="0"/>
+
+<!-- 동영상솔루션 -->
+	
+
+<!-- 댓글 또는 만족도 조사 입력시 로그인정보 form에 등록 -->
+
+
+
+
+            <!--내용-->
+            <div id="container"> 
+				<dl class='BD_view_top'>
+<dt>작성자</dt><dd>유**</dd><dt>작성일</dt><dd>2026-12-03</dd><dt>조회수</dt><dd>47</dd></dl>
+<div class='BD_view_table'>
+<table width='720' style='line-height:25px' border='0' cellspacing='0'  summary=' 게시판으로  제목 내용 정보를 제공합니다.'><caption style="position:absolute; left:-10000px; top:auto; width:1px; height:1px; overflow:hidden; ">가정통신문게시판 글 상세페이지</caption>
+<colgroup>
+	<col width="20%" />
+	<col width="80%" />
+</colgroup>
+<tr height='32' valign='middle'>
+	<th width='100' class='writetit'>제목</th>
+	<td class='text' width='620' >
+논산중학교 석면 모니터단 학부모 단원 공개 모집	</td>
+</tr>
+<tr style='margin-top=3px' valign='middle'> 
+	<th class='writetit' width='100'>내용</th>
+	<td class='text' valign='top' colspan='1' width='620'>
+<p style="margin: 0pt; text-indent: 0pt; text-align: justify; word-break: keep-all; vertical-align: baseline; font-family: 함초롬바탕; letter-spacing: 0pt; color: rgb(0, 0, 0); line-height: 1.5; font-size: 11pt;"><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">논산중학교 석면 모니터단을 아래와 같이 공개 모집합니다</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">.</span></p><p style="margin: 0pt; text-indent: 0pt; text-align: justify; word-break: keep-all; vertical-align: baseline; font-family: 함초롬바탕; letter-spacing: 0pt; color: rgb(0, 0, 0); line-height: 1.5; font-size: 11pt;"><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">1. </span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">모집인원</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">: </span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">학부모</span><span style="font-family:맑은;font-weight:bold;font-size:12.0pt;">&nbsp;</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-weight:bold;font-size:12.0pt;">3</span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">명</span></p><p style="margin: 0pt; text-indent: 0pt; text-align: justify; word-break: keep-all; vertical-align: baseline; font-family: 함초롬바탕; letter-spacing: 0pt; color: rgb(0, 0, 0); line-height: 1.5; font-size: 11pt;"><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">2. </span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">모집기간</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">: </span><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 12pt;">2026. 12. 3.(</span><span style="font-family: 맑은; font-size: 12pt;">목</span><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 12pt;">) ~ 12. 7.(</span><span style="font-family: 맑은; font-size: 12pt;">월</span><span style="font-family: 맑은; letter-spacing: 0pt; font-size: 12pt;">)</span></p><p style="margin: 0pt; text-indent: 0pt; text-align: justify; word-break: keep-all; vertical-align: baseline; font-family: 함초롬바탕; letter-spacing: 0pt; color: rgb(0, 0, 0); line-height: 1.5; font-size: 11pt;"><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">3. </span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">활동기간</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">: <u>2026. 12</u></span><u><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">월 부터 </span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">2027</span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">년 </span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">2</span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">월 말까지</span></u><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">(</span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">교육포함</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">, </span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">공사완료 시</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">)</span></p><p style="margin: 0pt; text-indent: 0pt; text-align: justify; word-break: keep-all; vertical-align: baseline; font-family: 함초롬바탕; letter-spacing: 0pt; color: rgb(0, 0, 0); line-height: 1.5; font-size: 11pt;"><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">4. </span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">모집요령</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">: </span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;"><b>선착순</b></span></p><p style="margin: 0pt; text-indent: 0pt; text-align: justify; word-break: keep-all; vertical-align: baseline; font-family: 함초롬바탕; letter-spacing: 0pt; color: rgb(0, 0, 0); line-height: 1.5; font-size: 11pt;"><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">5. </span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">단원신청</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">:&nbsp;</span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">등록서 제출</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">(</span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">행정실</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">), </span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">인원 충족 시 </span><span style="font-family:맑은;font-family:맑은;font-weight:bold;font-size:12.0pt;">조기마감</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-weight:bold;font-size:12.0pt;">(제출</span><span style="font-family:맑은;font-family:맑은;font-weight:bold;font-size:12.0pt;">전 행정실 문의</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-weight:bold;font-size:12.0pt;">)</span></p><p style="margin: 0pt; text-indent: 0pt; text-align: justify; word-break: keep-all; vertical-align: baseline; font-family: 함초롬바탕; letter-spacing: 0pt; color: rgb(0, 0, 0); line-height: 1.5; font-size: 11pt;"><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">6. </span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">주요역할</span></p><p style="margin: 0pt; text-indent: 0pt; text-align: justify; word-break: keep-all; vertical-align: baseline; font-family: 함초롬바탕; letter-spacing: 0pt; color: rgb(0, 0, 0); line-height: 1.5; font-size: 11pt;"><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">&nbsp; </span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">가</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">. </span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">작업 준비 시</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">: </span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">사전설명회 지원</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">(</span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">교육 참석 포함</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">),&nbsp;</span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">점검 방법 및 운영방안 협의</span></p><p style="margin: 0pt; text-indent: 0pt; text-align: justify; word-break: keep-all; vertical-align: baseline; font-family: 함초롬바탕; letter-spacing: 0pt; color: rgb(0, 0, 0); line-height: 1.5; font-size: 11pt;"><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">&nbsp; </span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">나</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">. </span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">작업 착수 전</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">: </span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">청소 상태 및 집기류 이동 적정성 확인</span></p><p style="margin: 0pt; text-indent: 0pt; text-align: justify; word-break: keep-all; vertical-align: baseline; font-family: 함초롬바탕; letter-spacing: 0pt; color: rgb(0, 0, 0); line-height: 1.5; font-size: 11pt;"><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">&nbsp; </span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">다</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">. </span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">비닐보양 시</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">(</span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">해체 제거 전</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">): </span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">밀폐의 적정성</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-size:12.0pt;">, </span><span style="font-family:맑은;font-family:맑은;font-size:12.0pt;">보양되지 않은 곳 확인</span></p><p style="margin: 0pt; text-indent: 0pt; text-align: justify; word-break: keep-all; vertical-align: baseline; font-family: 함초롬바탕; letter-spacing: 0pt; color: rgb(0, 0, 0); line-height: 1.5; font-size: 11pt;"><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;">&nbsp; </span><span style="font-family:맑은;font-family:맑은;">라</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;">. </span><span style="font-family:맑은;font-family:맑은;">해체 제거 완료 후</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;">: </span><span style="font-family:맑은;font-family:맑은;">잔재물 조사</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;">(</span><span style="font-family:맑은;font-family:맑은;">모니터단 합격 시 후속공정 추진</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;">)</span></p><p style="margin: 0pt; text-indent: 0pt; text-align: justify; word-break: keep-all; vertical-align: baseline; font-family: 함초롬바탕; letter-spacing: 0pt; color: rgb(0, 0, 0); line-height: 1.5; font-size: 11pt;"><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-weight:bold;">※ </span><span style="font-family:맑은;font-family:맑은;font-weight:bold;">제출</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-weight:bold;">&nbsp;</span><span style="font-family:맑은;font-family:맑은;font-weight:bold;">및 문의 </span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-weight:bold;">: </span><span style="font-family:맑은;font-family:맑은;font-weight:bold;">행정실</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;font-weight:bold;">(730-2835)</span></p><p style="margin: 0pt; text-indent: 0pt; text-align: justify; word-break: keep-all; vertical-align: baseline; font-family: 함초롬바탕; letter-spacing: 0pt; color: rgb(0, 0, 0); line-height: 1.5; font-size: 11pt;"><span style="font-family:맑은;font-family:맑은;">붙임</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;">&nbsp; 1. </span><span style="font-family:맑은;font-family:맑은;">석면모니터단등록서</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;">&nbsp; 1</span><span style="font-family:맑은;font-family:맑은;">부</span></p><p style="margin: 0pt; text-indent: 0pt; text-align: justify; word-break: keep-all; vertical-align: baseline; font-family: 함초롬바탕; letter-spacing: 0pt; color: rgb(0, 0, 0); line-height: 1.5; font-size: 11pt;"><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;">&nbsp; &nbsp; &nbsp; &nbsp; 2. </span><span style="font-family:맑은;font-family:맑은;">석면모니터단 모집 및 업무</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;">&nbsp; 1</span><span style="font-family:맑은;font-family:맑은;">부</span><span style="font-family:맑은;font-family:맑은;font-family:맑은;font-width:100%;letter-spacing:0pt;">.</span></p>	</td>
+</tr>
+<tr>
+	<th class='writetit'>첨부1 <img src='/images/comm/board/icon/file2.gif' alt='' width='10' height='10' align='absmiddle' /></th>
+</th>
+	<td class='text' colspan=1 valign='middle'>
+	<a href=javascript:goFileDown('d16438a7ccd3b3ac611c4f95298fb64c')>석면모니터단 모집및업무.hwp</a>
+<a class="previewConvert" href="#file"  onClick="javascript:preview('d16438a7ccd3b3ac611c4f95298fb64c','http://nonsan.cnems.kr');" title="미리보기" style="background:initial; padding-left:10px"><img src="/images/comm/apple/button/btn_preview_new.gif" alt="미리보기"></a>	</td>
+</tr>
+<tr>
+	<th class='writetit'>첨부2 <img src='/images/comm/board/icon/file2.gif' alt='' width='10' height='10' align='absmiddle' /></th>
+</th>
+	<td class='text' colspan=1 valign='middle'>
+	<a href=javascript:goFileDown('f9c3236ba4963d68bc944a6180bef81a')>석면 모니터단 등록서.hwp</a>
+<a class="previewConvert" href="#file"  onClick="javascript:preview('f9c3236ba4963d68bc944a6180bef81a','http://nonsan.cnems.kr');" title="미리보기" style="background:initial; padding-left:10px"><img src="/images/comm/apple/button/btn_preview_new.gif" alt="미리보기"></a>	</td>
+</tr>
+</table>
+</div>
+<dl class='list_pr_ne'>
+	<dt>이전글</dt>
+	<dd><a href="#contents" title="2026학년도 학교생활기록부 기재요령 안내" onclick="javascript:goView('212780','212780','45299680', '0', 'null', 'W', '1', 'N');" onkeypress="">2026학년도 학교생활기록부 기재요령 안내</a></dd>
+</dl>
+<div class='BD_btn'>
+	<a href='/boardCnts/list.do?searchType=S&page=1&boardID=212780&srch2=null&prntBoardID=0&prntBoardSeq=0&prntLev=0&m=0303' ><img src='/images/comm/board/icon/bt_list.gif' alt='목록' /></a>
+</div>
+<ul class='BDV_reply_list'>
+</ul>
+<div class='BDV_reply'>
+<p class='bg_top'></p>
+<label class='reply_cnts' for='reply_Write'>답글쓰기</label>
+<textarea name='cnts' id='reply_Write' rows='10' cols='5' onClick='javascript:goNorReplyWrite()' title='답글 입력'></textarea>
+<p class='BDV_reply_btn'>
+<a href="#regReply" onclick="javascript:regReply('/boardCnts/commentInsert.do');" return false;><img alt='글쓰기(답글)' src='/images/comm/board/icon/bt_regist.gif' style='cursor:hand' /></a>
+</p>
+<p class='bg_bottom'></p>
+</div>
+
+            </div>
+            <!--//내용--> 
+            
+
+</form>
+
+<script>
+		 jQuery(document).ready(function() {
+			 $(".previewConvert").attr('title','첨부파일 미리보기(새창열림)');
+			 
+			 // 만족도조사 문구 변경: 아주미흡 -> 매우미흡
+			 var gradeRadio = $('input[name="gradePoint1"][value="1"]')[0];
+			 if(gradeRadio && gradeRadio.nextSibling && gradeRadio.nextSibling.nodeType === 3){
+				gradeRadio.nextSibling.nodeValue = gradeRadio.nextSibling.nodeValue.replace('아주미흡', '매우미흡');
+			 }
+			 
+			 var test = jQuery('.BD_view_table a');
+			 test.each(function(i, item){
+				 var test2 = test.eq(i).attr('href');
+				 if(test2.indexOf('goFileDown') > -1){
+					$(this).attr('title','첨부파일 다운로드');		
+				 }
+			});
+		 })
+</script>
+				</div>
+			</div>
+			<div id="footer_wrap">
+				
+
+
+
+
+
+<div id="footer">
+    <h2 class="blind">하단주소</h2>
+    <ul class="f_link">
+    	<li><a href="#privacy" onClick="javascript:privacy()" title="개인정보처리방침"><span class="font_orange" >개인정보처리방침</span></a></li>
+       <li><a href="#imgPrivacy" onClick="javascript:imgPrivacy()" title="영상정보처리방침"><span>영상정보처리방침</span></a></li>
+<li><a href="#email" onClick="javascript:email()" title="전자주소수집거부">전자주소수집거부</a></li>
+       <!--<li><a href="#copyright" onClick="javascript:copyright()" title="저작권지침 및 신고">저작권지침 및 신고</a></li>-->
+<li style="background:none !important;"><a href="http://support.cneportal.kr/main.do" title="지원센터 바로가기" target="_blank">
+<span class="font_blue">누리집지원센터</span></a></li>
+    </ul>
+    <hr />
+    <!-- 방문자수-->
+    <h2 class="blind">방문자수</h2>
+    <dl class="visited">
+        <dt>오늘</dt><dd>243명</dd>
+        <dt>전체</dt><dd>1415761명</dd>
+    </dl>
+    <!-- 방문자수-->
+    <hr />
+    <hr />
+    <address>
+            (32954) 충청남도 논산시 시민로397번길 28(부창동) 논산중학교&nbsp;&nbsp;Tel&nbsp;041-735-2834&nbsp;&nbsp;Fax&nbsp;041-735-0986
+            </address>
+            <p class="copy">COPYRIGHT(c) 2012 논산중학교. All Rights Reserved.</p>
+</div>
+
+
+			</div>
+		</div>
+	</body>
+</html>
+
