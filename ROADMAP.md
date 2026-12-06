@@ -7,13 +7,13 @@
 - [x] 데이터베이스 1차 설계 (`supabase/migrations/001_init.sql`)
 
 ## 트랙 A — 게시판 읽기 모듈 늘리기 (`packages/scraper` 만) · 브랜치 `feat/scraper-egov`
-- [ ] 전자정부형 게시판 모듈 `platforms/egov.js`
+- [x] 전자정부형 게시판 모듈 `platforms/egov.js` (부산·대구·세종·경기·경북·경남·제주·전남·광주 일부 실제 확인, 시도마다 2곳 이상)
   - 주소 모양: `/{사이트}/na/ntt/selectNttList.do?mi=..&bbsId=..`, 상세 `selectNttInfo.do?nttSn=..&mi=..`
   - 확인된 학교: 부산 남산중(`school.busanedu.net/p-namsan-m`), 경기 천현초(`chunhyun-e.goepj.kr`), 경북 청도중(`school.gyo6.net/cheongdoms`), 대구 구지중(`guji.dge.ms.kr` → `/gujim/main.do`), 제주(`school.jje.go.kr/...`)
   - 서울은 메뉴가 `/{번호}/subMenu.do` 로 한 번 감싸져 있음 → 실제 게시판 주소를 따라가는 처리 필요
   - 시도마다 최소 1곳씩 화면을 fixtures 로 저장하고 테스트
-- [ ] 여유가 있으면: 울산(`school.use.go.kr/{학교}/M01`), 전북(`school.jbedu.kr/{학교}`), 인천(`*.icees.kr` 등) 구조 조사 후 모듈 추가
-- [ ] README 의 지원 현황 표 갱신
+- [x] 여유가 있으면: 울산(`school.use.go.kr/{학교}/M01`), 전북(`school.jbedu.kr/{학교}`), 인천(`*.icees.kr` 등) 구조 조사 후 모듈 추가 → 울산·전북·충북 `usm.js`, 인천은 누리집(nuri), 서울 `seoul.js`, 광주 PHP `xboard.js`
+- [x] README 의 지원 현황 표 갱신
 
 ## 트랙 B — 수집·알림 핵심 로직 (`packages/core` 새로 만들기) · 브랜치 `feat/core-crawler`
 - [ ] 게시판 하나 수집: `fetchBoard` → 처음 보는 글 찾기 → 상세 읽기 → 저장할 글 목록
