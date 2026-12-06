@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, View } from 'react-native';
+import { FlatList, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { repo, type School } from '@/data';
-import { MaxContentWidth, Space, useColors } from '@/theme';
+import { MaxContentWidth, MinTouch, Space, useColors, useFontScale } from '@/theme';
 
 import { SearchField } from './search-field';
 import { AppText, Button, Icon, Icons, LoadingView, StateView } from './ui';
@@ -25,6 +25,24 @@ export function SchoolPicker({
   const [results, setResults] = useState<School[] | null>(null);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [picked, setPicked] = useState<School[]>([]);
+  const selectedKey = selected.join(',');
+
+  // 고른 학교 이름 (검색어로 목록이 좁혀져도 위쪽에 계속 보이게)
+  useEffect(() => {
+    let alive = true;
+    const ids = selectedKey ? selectedKey.split(',') : [];
+    repo
+      .getSchools(ids)
+      .then(
+        (list) =>
+          alive && setPicked(ids.map((id) => list.find((s) => s.id === id)!).filter(Boolean)),
+      )
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [selectedKey]);
 
   // 글자를 칠 때마다 바로 찾지 않고 잠깐(0.25초) 멈추면 찾는다.
   useEffect(() => {
@@ -51,6 +69,7 @@ export function SchoolPicker({
         label="학교 이름으로 찾기"
         style={styles.search}
       />
+      {picked.length ? <PickedRow schools={picked} onRemove={onToggle} /> : null}
 
       {error ? (
         <StateView
@@ -92,6 +111,38 @@ export function SchoolPicker({
         </View>
       ) : null}
     </View>
+  );
+}
+
+/** 고른 학교 꼬리표 줄. 누르면 뺀다. */
+function PickedRow({ schools, onRemove }: { schools: School[]; onRemove: (id: string) => void }) {
+  const c = useColors();
+  const fs = useFontScale();
+  return (
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
+      style={{ flexGrow: 0 }}
+      contentContainerStyle={styles.pickedRow}
+      accessibilityLabel={`고른 학교 ${schools.length}개`}>
+      {schools.map((s) => (
+        <Pressable
+          key={s.id}
+          onPress={() => onRemove(s.id)}
+          accessibilityRole="button"
+          accessibilityLabel={`${s.name} 빼기`}
+          style={({ pressed }) => [
+            styles.pickedChip,
+            { backgroundColor: c.primary, opacity: pressed ? 0.8 : 1 },
+          ]}>
+          <Text style={{ color: c.primaryText, fontWeight: '700', fontSize: fs(16) }}>
+            {s.name}
+          </Text>
+          <Icon name={Icons.close} size={18} color={c.primaryText} />
+        </Pressable>
+      ))}
+    </ScrollView>
   );
 }
 
@@ -142,6 +193,16 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   search: { marginHorizontal: Space.lg, marginTop: Space.md },
+  pickedRow: { gap: Space.sm, paddingHorizontal: Space.lg, paddingTop: Space.md },
+  pickedChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Space.xs,
+    minHeight: MinTouch - 8,
+    paddingLeft: Space.lg,
+    paddingRight: Space.md,
+    borderRadius: 999,
+  },
   list: { padding: Space.lg, gap: Space.sm, flexGrow: 1 },
   row: {
     flexDirection: 'row',
