@@ -67,6 +67,19 @@ export function isExpoPushToken(token) {
   return /^Expo(nent)?PushToken\[[^\]]+\]$/.test(String(token || ""));
 }
 
+/** 알림 본문 최대 글자 수 (잠금 화면에서 두세 줄 정도) */
+export const BODY_MAX = 80;
+
+/**
+ * 알림에 쓸 제목: 알림 제목에 이미 "가정통신문" 이 있으므로 [가정통신문] 같은 말머리는 떼고,
+ * [긴급]·[3학년] 처럼 뜻이 있는 말머리는 남긴다. 너무 길면 … 으로 줄인다.
+ */
+export function shortTitle(title, max = BODY_MAX) {
+  let s = String(title || "").replace(/\s+/g, " ").trim();
+  s = s.replace(/^\s*\[\s*가정\s*통신(문)?\s*\]\s*/, "").replace(/^\s*가정통신문\s*[-:·]\s*/, "") || s;
+  return [...s].length > max ? [...s].slice(0, max - 1).join("") + "…" : s;
+}
+
 /**
  * 학교 하나의 새 글들 → 알림 문구. 한 번에 여러 개면 하나로 묶는다(알림 폭탄 방지).
  * @param {{name?:string}} school
@@ -78,13 +91,13 @@ export function buildMessage(school, posts) {
   if (posts.length === 1) {
     return {
       title: `${name} 가정통신문`,
-      body: first.title,
+      body: shortTitle(first.title, BODY_MAX),
       data: { type: "post", schoolId: first.schoolId, postId: first.id, url: first.url },
     };
   }
   return {
     title: `${name} 가정통신문 ${posts.length}건`,
-    body: `${first.title} 외 ${posts.length - 1}건`,
+    body: `${shortTitle(first.title, BODY_MAX - 8)} 외 ${posts.length - 1}건`,
     data: { type: "posts", schoolId: first.schoolId, postIds: posts.map((p) => p.id) },
   };
 }

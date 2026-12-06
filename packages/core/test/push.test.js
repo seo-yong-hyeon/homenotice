@@ -115,3 +115,17 @@ test("구독 기기가 없는 학교도 처리한 것으로 기록한다", async
   assert.equal(fetch.requests.length, 0);
   assert.equal(r.notifiedPosts, 1);
 });
+
+test("알림 본문: 가정통신문 말머리는 떼고, 다른 말머리는 남기고, 길면 줄인다", async () => {
+  const { shortTitle } = await import("../src/push.js");
+  assert.equal(shortTitle("[가정통신문] 겨울방학 안내"), "겨울방학 안내");
+  assert.equal(shortTitle("[ 가정통신 ]  겨울방학   안내"), "겨울방학 안내");
+  assert.equal(shortTitle("가정통신문 - 겨울방학 안내"), "겨울방학 안내");
+  assert.equal(shortTitle("[긴급] 휴업 안내"), "[긴급] 휴업 안내");
+  assert.equal(shortTitle("[가정통신문]"), "[가정통신문]", "말머리만 있으면 그대로");
+  const long = "가".repeat(100);
+  assert.equal([...shortTitle(long, 10)].length, 10);
+  assert.ok(shortTitle(long, 10).endsWith("…"));
+  const msg = buildMessage({ name: "세연중학교" }, [{ id: 1, schoolId: "s1", title: "[가정통신문] 방학 안내" }]);
+  assert.equal(msg.body, "방학 안내");
+});
