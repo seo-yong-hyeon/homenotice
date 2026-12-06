@@ -7,6 +7,7 @@
 // 작성일이 "26.12.04" 처럼 두 자리 연도로 나온다.
 import * as cheerio from "cheerio";
 import { cleanTitle, parseDate } from "../text.js";
+import { rankNoticeBoards } from "../rank.js";
 
 export const id = "usm";
 export const label = "울산·전북·충북 학교 홈페이지";
@@ -69,21 +70,9 @@ export function listBoards(html, pageUrl) {
   return [...menus.values()].filter((b) => b.label);
 }
 
-const SIDE_MENU = /돌봄|방과후|유치원|특수|급식|보건|도서|학급|동아리|늘봄|운동부/;
-
-/** 가정통신문 메뉴 후보. 점수가 높은 순서(같으면 메뉴 순서) */
+/** 가정통신문 게시판 후보. 점수가 높은 순서(같으면 메뉴 순서). 점수 규칙은 rank.js */
 export function discover(html, pageUrl) {
-  return listBoards(html, pageUrl)
-    .filter((b) => b.label.includes("가정통신"))
-    .map((b, order) => {
-      let score = 1;
-      if (/^가정통신(문)?$/.test(b.label)) score += 2;
-      if (/교육청|교육지원청|공통/.test(b.label)) score -= 2;
-      if (b.path.some((p) => SIDE_MENU.test(p)) || SIDE_MENU.test(b.label)) score -= 2;
-      return { ...b, score, order };
-    })
-    .sort((a, b) => b.score - a.score || a.order - b.order)
-    .map(({ order, ...b }) => b);
+  return rankNoticeBoards(listBoards(html, pageUrl));
 }
 
 /** 목록 화면 HTML → 글 목록 */

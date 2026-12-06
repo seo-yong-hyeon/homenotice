@@ -12,6 +12,7 @@
 //                   부산(data-path 속성), fn_fileDownload('키') 등 여러 방식
 import * as cheerio from "cheerio";
 import { cleanTitle, parseDate } from "../text.js";
+import { rankNoticeBoards } from "../rank.js";
 
 export const id = "egov";
 export const label = "전자정부형 학교 홈페이지";
@@ -86,25 +87,9 @@ export function listBoards(html, pageUrl) {
   return [...boards.values()];
 }
 
-/** 이 메뉴 아래에 있으면 학부모 전체용 가정통신문이 아닐 가능성이 큼 */
-const SIDE_MENU = /돌봄|방과후|유치원|특수|급식|보건|도서|학급|동아리|늘봄|운동부/;
-
-/**
- * 첫 화면 메뉴에서 가정통신문 게시판 후보를 찾는다. 점수가 높은 순서(같으면 메뉴 순서).
- * @returns {{config:object, label:string, path:string[], score:number}[]}
- */
+/** 가정통신문 게시판 후보. 점수가 높은 순서(같으면 메뉴 순서). 점수 규칙은 rank.js */
 export function discover(html, pageUrl) {
-  return listBoards(html, pageUrl)
-    .filter((b) => b.label.includes("가정통신"))
-    .map((b, order) => {
-      let score = 1;
-      if (/^가정통신(문)?$/.test(b.label)) score += 2;
-      if (/교육청|교육지원청|공통/.test(b.label)) score -= 2;
-      if (b.path.some((p) => SIDE_MENU.test(p)) || SIDE_MENU.test(b.label)) score -= 2;
-      return { ...b, score, order };
-    })
-    .sort((a, b) => b.score - a.score || a.order - b.order)
-    .map(({ order, ...b }) => b);
+  return rankNoticeBoards(listBoards(html, pageUrl));
 }
 
 /**

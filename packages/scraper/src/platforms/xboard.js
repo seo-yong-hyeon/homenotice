@@ -7,6 +7,7 @@
 // 가정통신문(xhomenews) 상세 화면에는 작성일이 없어서 목록의 날짜를 쓴다.
 import * as cheerio from "cheerio";
 import { cleanTitle, parseDate } from "../text.js";
+import { rankNoticeBoards } from "../rank.js";
 
 export const id = "xboard";
 export const label = "광주 PHP 학교 홈페이지";
@@ -55,19 +56,9 @@ export function listBoards(html, pageUrl) {
   return [...boards.values()].filter((b) => b.label);
 }
 
-/** 가정통신문 게시판 후보 (xhomenews 가 가정통신문 전용이라 먼저) */
+/** 가정통신문 게시판 후보. 점수가 높은 순서(같으면 메뉴 순서). 점수 규칙은 rank.js */
 export function discover(html, pageUrl) {
-  return listBoards(html, pageUrl)
-    .filter((b) => b.label.includes("가정통신"))
-    .map((b, order) => {
-      let score = 1;
-      if (/^가정통신(문)?$/.test(b.label)) score += 2;
-      if (b.config.path.includes("xhomenews")) score += 1;
-      if (/교육청|교육지원청|공통/.test(b.label)) score -= 2;
-      return { ...b, score, order };
-    })
-    .sort((a, b) => b.score - a.score || a.order - b.order)
-    .map(({ order, ...b }) => b);
+  return rankNoticeBoards(listBoards(html, pageUrl), (b) => (b.config.path.includes("xhomenews") ? 1 : 0));
 }
 
 /** 목록 HTML → 글 목록 (목록이 <ul><li> 인 곳과 <table> 인 곳이 있다) */
