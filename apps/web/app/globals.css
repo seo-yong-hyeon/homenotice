@@ -224,4 +224,22 @@ td a.rowlink:hover { color: var(--primary); text-decoration: underline; }
   .card { padding: 16px; }
   th, td { padding: 10px; }
   .hide-sm { display: none; }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .stat { padding: 12px 14px; }
+  .stat .value { font-size: 1.6rem; }
+  .topbar { position: static; }
+  .topbar .container { min-height: 52px; gap: 4px; padding-bottom: 6px; }
+  .nav { margin-left: 0; width: 100%; }
+  .nav a { flex: 1; justify-content: center; padding: 6px 8px; }
+
+  /* 폰에서는 표를 카드처럼 쌓아 옆으로 밀지 않고 읽게 한다 (칸 이름은 data-label 로 표시) */
+  .stack-sm, .stack-sm tbody, .stack-sm tr, .stack-sm td { display: block; width: 100%; }
+  .stack-sm thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .stack-sm tr { border-bottom: 1px solid var(--border); padding: 10px 4px; }
+  .stack-sm tr:last-child { border-bottom: 0; }
+  .stack-sm td { border: 0; padding: 3px 10px; display: flex; gap: 10px; align-items: baseline; }
+  .stack-sm td[data-label]::before { content: attr(data-label); flex: none; width: 6.5em; color: var(--muted); font-size: .88rem; }
+  .stack-sm td.cell-title { font-size: 1.05rem; display: block; padding-bottom: 6px; }
+  .stack-sm td.hide-sm { display: flex; }
+  .stack-sm td > * { min-width: 0; }
 }

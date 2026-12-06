@@ -82,6 +82,9 @@
 - [D] **학교 일괄 등록**(`/admin/schools/bulk`): 학교 이름이나 홈페이지 주소를 한 줄에 하나씩(최대 30곳) 넣으면 한 곳씩 차례로 나이스 검색 → 중복 확인 → 게시판 자동 찾기를 하고, 찾은 학교만 골라 한 번에 저장(시작 전). 지역 단위로 학교를 늘릴 때 시간을 줄이려고. 이름이 같은 학교가 여러 곳이거나 게시판을 못 찾으면 이유를 보여 주고 건너뜀. `app/admin/schools/bulk/`, `actions.js` 의 `bulkCheckAction`·`bulkSaveAction`
   - 주소로 넣은 줄은 학교 이름을 직접 입력해야 함(나이스는 주소로 검색이 안 됨)
 
+- [D] **폰 화면 대응**: 폭이 좁으면 학교 목록·수집 기록 표를 카드처럼 쌓아 옆으로 밀지 않고 읽게 하고(칸 이름 표시), 요약 카드는 두 줄 두 칸, 메뉴는 화면 너비에 맞게. 운영자가 학교에서 휴대폰으로 상태를 확인할 때를 위해. `app/globals.css` 의 `.stack-sm`
+  - 근거: 모바일에서는 표 대신 카드를 쌓는 방식이 흔한 해법(toptal "Mobile Dashboard UI", setproduct "Data table UI design reference guide for 2026")
+
 ## 아침에 합치기 (사용자와 함께)
 - [ ] 각 브랜치 검토 후 `main` 에 병합, `npm install` 로 package-lock 정리
 - [ ] 트랙 B 의 수집 로직을 트랙 D 웹에 `/api/cron/crawl` 로 연결

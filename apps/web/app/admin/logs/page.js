@@ -39,20 +39,20 @@ export default async function LogsPage({ searchParams }) {
         <div className="card"><p className="muted" style={{ margin: 0 }}>기록이 없어요. 수집은 /api/cron/crawl 이 연결되면 시작돼요.</p></div>
       ) : (
         <div className="table-wrap">
-          <table>
+          <table className="stack-sm">
             <thead>
               <tr><th>시각</th><th>학교 · 게시판</th><th>결과</th><th>내용</th></tr>
             </thead>
             <tbody>
               {logs.map((l) => (
                 <tr key={l.id}>
-                  <td style={{ whiteSpace: "nowrap" }}>{formatDateTime(l.started_at)}</td>
-                  <td>
+                  <td data-label="시각" style={{ whiteSpace: "nowrap" }}>{formatDateTime(l.started_at)}</td>
+                  <td data-label="학교" className="cell-title">
                     {l.school_id ? <Link href={`/admin/schools/${l.school_id}`}>{l.school_name}</Link> : "-"}
                     <div className="small muted">{l.board_label}</div>
                   </td>
-                  <td><span className={`badge ${l.ok ? "ok" : "bad"}`}>{l.ok ? "성공" : "실패"}</span></td>
-                  <td className="small">
+                  <td data-label="결과"><span className={`badge ${l.ok ? "ok" : "bad"}`}>{l.ok ? "성공" : "실패"}</span></td>
+                  <td data-label="내용" className="small">
                     {l.ok ? `${METHOD_LABEL[l.method] || l.method || ""} · 글 ${l.found ?? "-"}개 · 새 글 ${l.new_posts ?? 0}개` : <span style={{ color: "var(--danger)" }}>{l.error}</span>}
                   </td>
                 </tr>

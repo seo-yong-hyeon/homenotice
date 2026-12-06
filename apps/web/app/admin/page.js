@@ -102,7 +102,7 @@ export default async function AdminHome({ searchParams }) {
         <p className="muted">이 조건에 맞는 학교가 없어요.</p>
       ) : (
         <div className="table-wrap">
-          <table>
+          <table className="stack-sm">
             <thead>
               <tr>
                 <th>학교</th>
@@ -115,30 +115,30 @@ export default async function AdminHome({ searchParams }) {
             <tbody>
               {shown.map((s) => (
                 <tr key={s.id}>
-                  <td style={{ minWidth: 160 }}>
+                  <td style={{ minWidth: 160 }} className="cell-title">
                     <Link href={`/admin/schools/${s.id}`} className="rowlink">{s.name}</Link>
                     <div className="small muted">{[s.region, s.boards.map((b) => b.label).join(", ") || "게시판 없음"].filter(Boolean).join(" · ")}</div>
                   </td>
-                  <td><span className={`badge ${s.status}`}>{STATUS_LABEL[s.status] || s.status}</span></td>
-                  <td title={s.last_checked_at ? formatDateTime(s.last_checked_at) : undefined} style={{ whiteSpace: "nowrap" }}>
+                  <td data-label="상태"><span className={`badge ${s.status}`}>{STATUS_LABEL[s.status] || s.status}</span></td>
+                  <td data-label="마지막 확인" title={s.last_checked_at ? formatDateTime(s.last_checked_at) : undefined} style={{ whiteSpace: "nowrap" }}>
                     {timeAgo(s.last_checked_at)}
                   </td>
-                  <td>
+                  <td data-label="연속 실패">
                     {s.fail_count > 0 ? (
                       <span className={`badge ${s.fail_count >= FAIL_WARN ? "bad" : "warn"}`} title={s.last_error || undefined}>{s.fail_count}회</span>
                     ) : (
                       <span className="muted">없음</span>
                     )}
                   </td>
-                  <td className="hide-sm" style={{ maxWidth: 360 }}>
+                  <td className="hide-sm" data-label="최근 글" style={{ maxWidth: 360 }}>
                     {s.latest_post ? (
-                      <>
+                      <div style={{ minWidth: 0, flex: 1 }}>
                         <a href={s.latest_post.url} target="_blank" rel="noreferrer" className="ellipsis" style={{ display: "block", color: "var(--text)" }}>
                           {s.latest_post.category && <span className="chip">{s.latest_post.category}</span>}
                           {withoutCategory(s.latest_post.title)}
                         </a>
                         <span className="small muted">{formatDate(s.latest_post.posted_at || s.latest_post.first_seen_at)} · 글 {s.post_count}개</span>
-                      </>
+                      </div>
                     ) : (
                       <span className="muted small">아직 수집 전</span>
                     )}
