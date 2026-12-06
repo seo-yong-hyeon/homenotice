@@ -1,7 +1,7 @@
 import * as WebBrowser from 'expo-web-browser';
 import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Alert, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, Platform, Pressable, ScrollView, Share, StyleSheet, View } from 'react-native';
 
 import {
   AppText,
@@ -31,6 +31,34 @@ async function openInApp(url: string) {
     const msg = '페이지를 열지 못했어요. 잠시 뒤 다시 시도해 주세요.';
     if (Platform.OS === 'web') window.alert(msg);
     else Alert.alert('열 수 없어요', msg);
+  }
+}
+
+function notify(title: string, msg: string) {
+  if (Platform.OS === 'web') window.alert(msg);
+  else Alert.alert(title, msg);
+}
+
+/**
+ * 가족에게 보내기: 휴대폰의 공유 창(카카오톡, 문자 등)으로 제목과 원문 주소를 보낸다.
+ * 웹 미리보기에서 공유 창이 없으면 주소를 복사한다.
+ */
+async function sharePost(post: PostWithSchool) {
+  const message = `[${post.school.name}] ${post.title}
+${post.url}`;
+  if (Platform.OS === 'web' && typeof navigator.share !== 'function') {
+    try {
+      await navigator.clipboard.writeText(message);
+      notify('복사했어요', '제목과 주소를 복사했어요. 원하는 곳에 붙여 넣으세요.');
+    } catch {
+      notify('보낼 수 없어요', '이 브라우저에서는 공유할 수 없어요.');
+    }
+    return;
+  }
+  try {
+    await Share.share({ message, url: post.url, title: post.title });
+  } catch {
+    // 사용자가 공유 창을 닫은 경우 등 — 따로 알리지 않는다
   }
 }
 
@@ -127,6 +155,14 @@ export default function PostDetail() {
         <AppText variant="caption" muted style={{ textAlign: 'center' }}>
           학교 홈페이지가 앱 안에서 열려요.
         </AppText>
+        <Button
+          label="가족에게 보내기"
+          kind="secondary"
+          icon={Icons.share}
+          style={{ marginTop: Space.md }}
+          onPress={() => sharePost(post)}
+          accessibilityHint="카카오톡이나 문자로 제목과 홈페이지 주소를 보냅니다"
+        />
       </View>
     </ScrollView>
   );

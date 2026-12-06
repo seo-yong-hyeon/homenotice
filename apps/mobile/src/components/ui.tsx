@@ -95,6 +95,7 @@ export const Icons = {
   inbox: { ios: 'tray', android: 'inbox', web: 'inbox' },
   offline: { ios: 'wifi.slash', android: 'wifi_off', web: 'wifi_off' },
   add: { ios: 'plus', android: 'add', web: 'add' },
+  share: { ios: 'square.and.arrow.up', android: 'share', web: 'share' },
 } satisfies Record<string, IconName>;
 
 /* 버튼 ------------------------------------------------------------------ */
