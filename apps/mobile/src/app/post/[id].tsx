@@ -1,0 +1,142 @@
+import * as WebBrowser from 'expo-web-browser';
+import { useLocalSearchParams } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { Alert, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+
+import { AppText, Button, Card, Icon, Icons, LoadingView, NewBadge, SectionTitle, StateView, Tag } from '@/components/ui';
+import { repo, type Attachment, type PostWithSchool } from '@/data';
+import { formatLongDate, isRecent } from '@/lib/date';
+import { MaxContentWidth, MinTouch, Space, useColors } from '@/theme';
+
+/** 앱 안 브라우저로 열기 (웹 미리보기에서는 새 탭) */
+async function openInApp(url: string) {
+  try {
+    await WebBrowser.openBrowserAsync(url, {
+      presentationStyle: WebBrowser.WebBrowserPresentationStyle.AUTOMATIC,
+    });
+  } catch {
+    const msg = '페이지를 열지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+    if (Platform.OS === 'web') window.alert(msg);
+    else Alert.alert('열 수 없어요', msg);
+  }
+}
+
+/** 상세: 제목, 작성일, 첨부파일, 홈페이지 원문 보기 */
+export default function PostDetail() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const c = useColors();
+  const [post, setPost] = useState<PostWithSchool | null | undefined>(undefined);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    repo
+      .getPost(Number(id))
+      .then((p) => alive && setPost(p))
+      .catch(() => alive && setError(true));
+    return () => {
+      alive = false;
+    };
+  }, [id]);
+
+  if (error) {
+    return (
+      <StateView
+        icon={Icons.offline}
+        title="통신문을 불러오지 못했어요"
+        message="인터넷 연결을 확인한 뒤 다시 열어 주세요."
+      />
+    );
+  }
+  if (post === undefined) return <LoadingView />;
+  if (post === null) {
+    return (
+      <StateView
+        icon={Icons.doc}
+        title="통신문을 찾을 수 없어요"
+        message="학교 홈페이지에서 지워졌거나 옮겨진 글일 수 있어요."
+      />
+    );
+  }
+
+  return (
+    <ScrollView contentContainerStyle={styles.container}>
+      <View style={styles.metaRow}>
+        {isRecent(post.first_seen_at) && <NewBadge />}
+        <AppText variant="caption" style={{ color: c.primary, fontWeight: '700' }}>
+          {post.school.name}
+        </AppText>
+        {post.category ? <Tag label={post.category} /> : null}
+      </View>
+
+      <AppText variant="heading" accessibilityRole="header" style={{ marginTop: Space.sm }}>
+        {post.title}
+      </AppText>
+      <AppText muted style={{ marginTop: Space.sm }}>
+        {formatLongDate(post.posted_at ?? post.first_seen_at)}
+      </AppText>
+
+      <SectionTitle>첨부파일 {post.attachments.length ? `${post.attachments.length}개` : ''}</SectionTitle>
+      {post.attachments.length ? (
+        <Card>
+          {post.attachments.map((a, i) => (
+            <AttachmentRow key={a.url} file={a} last={i === post.attachments.length - 1} />
+          ))}
+        </Card>
+      ) : (
+        <AppText muted style={{ marginHorizontal: Space.xs }}>
+          첨부파일이 없어요. 내용은 홈페이지 원문에서 볼 수 있어요.
+        </AppText>
+      )}
+
+      <View style={{ marginTop: Space.xxl, gap: Space.sm }}>
+        <Button label="홈페이지 원문 보기" icon={Icons.external} onPress={() => openInApp(post.url)} />
+        <AppText variant="caption" muted style={{ textAlign: 'center' }}>
+          학교 홈페이지가 앱 안에서 열려요.
+        </AppText>
+      </View>
+    </ScrollView>
+  );
+}
+
+function AttachmentRow({ file, last }: { file: Attachment; last: boolean }) {
+  const c = useColors();
+  return (
+    <Pressable
+      onPress={() => openInApp(file.url)}
+      accessibilityRole="link"
+      accessibilityLabel={`첨부파일 ${file.name} 열기`}
+      style={({ pressed }) => [
+        styles.fileRow,
+        { backgroundColor: pressed ? c.surfaceMuted : 'transparent' },
+        !last && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: c.border },
+      ]}>
+      <Icon name={Icons.doc} size={26} color={c.primary} />
+      <AppText style={{ flex: 1 }} numberOfLines={2}>
+        {file.name}
+      </AppText>
+      <AppText variant="caption" style={{ color: c.primary, fontWeight: '700' }}>
+        열기
+      </AppText>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    padding: Space.xl,
+    paddingBottom: Space.xxl * 2,
+    width: '100%',
+    maxWidth: MaxContentWidth,
+    alignSelf: 'center',
+  },
+  metaRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: Space.sm },
+  fileRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Space.md,
+    paddingHorizontal: Space.lg,
+    paddingVertical: Space.md,
+    minHeight: MinTouch + 8,
+  },
+});

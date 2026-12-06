@@ -23,15 +23,24 @@
 - [ ] Expo 푸시 발송: 학교 구독 기기 조회 → 100개씩 묶어 발송 → 무효 토큰 정리 (fetch 는 테스트에서 가짜로)
 - [ ] 위 전부 테스트 (실제 DB·실제 푸시 없이)
 
-## 트랙 C — 학부모·학생 앱 (`apps/mobile` 새로 만들기, Expo) · 브랜치 `feat/mobile-app`
-- [ ] Expo(SDK 최신 안정판) + expo-router 프로젝트
-- [ ] 첫 실행: 학부모/학생 고르기(건너뛰기 가능) → 학교 검색해서 고르기(여러 개)
-- [ ] 홈: 구독 학교들의 가정통신문 목록(최신순, 학교 이름·말머리 꼬리표, 새 글 표시), 당겨서 새로고침
-- [ ] 상세: 제목, 작성일, 첨부파일 목록(열기), "홈페이지 원문 보기"(앱 안 브라우저)
-- [ ] 설정: 구독 학교 관리, 알림 켜기/끄기, 개인정보 처리방침 링크, 버전
-- [ ] 데이터는 `src/data/` 의 인터페이스 뒤에 숨기고, 지금은 가짜 데이터로 동작 (나중에 Supabase 로 교체)
-- [ ] 푸시 알림 권한·토큰 받기 코드 (서버 등록은 나중에)
-- [ ] 웹 미리보기(`expo start --web`)로 화면 확인
+## 트랙 C — 학부모·학생 앱 (`apps/mobile` 새로 만들기, Expo) · 브랜치 `claude/mobile-app-7327bd`
+- [x] Expo(SDK 58, `expo@58.1.1`) + expo-router 프로젝트 — 의존성 버전은 정확히 고정
+- [x] 첫 실행: 학부모/학생 고르기(건너뛰기 가능) → 학교 검색해서 고르기(여러 개)
+- [x] 홈: 구독 학교들의 가정통신문 목록(최신순, 학교 이름·말머리 꼬리표, 새 글 표시), 당겨서 새로고침
+- [x] 상세: 제목, 작성일, 첨부파일 목록(열기), "홈페이지 원문 보기"(앱 안 브라우저)
+- [x] 설정: 구독 학교 관리, 알림 켜기/끄기, 개인정보 처리방침 링크, 버전
+- [x] 데이터는 `src/data/` 의 인터페이스 뒤에 숨기고, 지금은 가짜 데이터로 동작 (나중에 Supabase 로 교체)
+- [x] 푸시 알림 권한·토큰 받기 코드 (서버 등록은 나중에)
+- [x] 웹 미리보기(`expo start --web`)로 화면 확인
+
+메모
+- 실행: `cd apps/mobile` → `npm install` → `npm run web`. 자세한 내용은 `apps/mobile/README.md`.
+- `apps/mobile` 은 루트 workspaces 에 **넣지 않았다**(독립 package-lock). React Native 와 Next.js 의 React 버전이 한 node_modules 에 섞이면 꼬이기 쉬워서다.
+  트랙 D 가 루트에 `"apps/*"` 를 넣으면 앱도 workspace 가 되어 버리므로, 합칠 때는 `"apps/web"` 처럼 하나씩 적는 것을 권한다.
+- 데이터 모양은 `001_init.sql` 의 `schools`, `posts` 열 이름을 그대로 따른다(`src/data/types.ts`).
+- 알림을 누르면 글이 열리도록, 서버(트랙 B)는 푸시 `data` 에 `{ postId: posts.id }` 를 넣어 보내면 된다.
+- "새 글" 표시는 서버의 알림 규칙과 같게 `first_seen_at` 이 3일 이내인 글.
+- 웹 미리보기에서는 푸시 알림이 동작하지 않는다(설정 화면에 안내 문구가 뜸). 실제 알림 확인은 Expo 계정·EAS 프로젝트 ID 가 생긴 뒤 휴대폰에서.
 
 ## 트랙 D — 운영자 웹 (`apps/web` 새로 만들기, Next.js) · 브랜치 `feat/admin-web`
 - [ ] Next.js(App Router) 프로젝트, 버셀 서울 지역(`icn1`) 설정
@@ -71,4 +80,7 @@
 - 새 Supabase 프로젝트 만들기 (지역: Northeast Asia - Seoul) → `001_init.sql` 실행
 - NEIS API 키를 `apps/web/.env.local` 에 넣기
 - Expo 계정, 앱 이름·아이콘, 구글/애플 개발자 등록
+  - (트랙 C) 앱 이름은 임시로 "가정통신문 알림", 패키지 이름은 임시로 `kr.homenotice.app` (`apps/mobile/app.json`). 정해지면 바꾸기
+  - (트랙 C) Expo 계정에서 프로젝트를 만들면 생기는 EAS 프로젝트 ID 를 `app.json` 의 `extra.eas.projectId` 에 넣어야 푸시 토큰을 받을 수 있음
+  - (트랙 C) 앱 아이콘·시작 화면 그림은 Expo 기본 그림 그대로임
 - 버셀 프로젝트 연결과 배포

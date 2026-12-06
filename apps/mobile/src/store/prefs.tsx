@@ -1,0 +1,88 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+
+import type { Role } from '@/data';
+
+/**
+ * 기기 안에만 저장하는 설정. 서버로 보내는 것은 푸시 토큰·역할·구독 학교뿐이다(device-api.ts).
+ */
+export type Prefs = {
+  onboarded: boolean;
+  role: Role | null;
+  schoolIds: string[];
+  notificationsEnabled: boolean;
+};
+
+const DEFAULT_PREFS: Prefs = {
+  onboarded: false,
+  role: null,
+  schoolIds: [],
+  notificationsEnabled: true,
+};
+
+const STORAGE_KEY = 'homenotice.prefs.v1';
+
+type PrefsContextValue = {
+  prefs: Prefs;
+  /** 저장소에서 읽기를 마쳤는지. 마치기 전에는 화면을 그리지 않는다. */
+  loaded: boolean;
+  update: (patch: Partial<Prefs>) => void;
+  toggleSchool: (id: string) => void;
+  reset: () => void;
+};
+
+const PrefsContext = createContext<PrefsContextValue | null>(null);
+
+export function PrefsProvider({ children }: { children: ReactNode }) {
+  const [prefs, setPrefs] = useState<Prefs>(DEFAULT_PREFS);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    AsyncStorage.getItem(STORAGE_KEY)
+      .then((raw) => {
+        if (raw) setPrefs({ ...DEFAULT_PREFS, ...(JSON.parse(raw) as Partial<Prefs>) });
+      })
+      .catch(() => {
+        // 읽기 실패(손상된 값 등) → 처음 상태로 시작
+      })
+      .finally(() => setLoaded(true));
+  }, []);
+
+  const save = useCallback((next: Prefs) => {
+    AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(next)).catch(() => {});
+    return next;
+  }, []);
+
+  const update = useCallback(
+    (patch: Partial<Prefs>) => setPrefs((prev) => save({ ...prev, ...patch })),
+    [save],
+  );
+
+  const toggleSchool = useCallback(
+    (id: string) =>
+      setPrefs((prev) =>
+        save({
+          ...prev,
+          schoolIds: prev.schoolIds.includes(id)
+            ? prev.schoolIds.filter((x) => x !== id)
+            : [...prev.schoolIds, id],
+        }),
+      ),
+    [save],
+  );
+
+  const reset = useCallback(() => setPrefs(save(DEFAULT_PREFS)), [save]);
+
+  const value = useMemo(
+    () => ({ prefs, loaded, update, toggleSchool, reset }),
+    [prefs, loaded, update, toggleSchool, reset],
+  );
+
+  return <PrefsContext.Provider value={value}>{children}</PrefsContext.Provider>;
+}
+
+export function usePrefs(): PrefsContextValue {
+  const ctx = useContext(PrefsContext);
+  if (!ctx) throw new Error('PrefsProvider 안에서만 쓸 수 있습니다.');
+  return ctx;
+}

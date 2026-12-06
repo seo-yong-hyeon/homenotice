@@ -1,0 +1,208 @@
+import { router, Stack } from 'expo-router';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { FlatList, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+
+import { PostCard } from '@/components/post-card';
+import { Button, HeaderButton, Icons, LoadingView, StateView } from '@/components/ui';
+import { repo, type PostWithSchool, type School } from '@/data';
+import { isRecent } from '@/lib/date';
+import { usePrefs } from '@/store/prefs';
+import { MaxContentWidth, MinTouch, Space, useColors } from '@/theme';
+
+type LoadState = 'loading' | 'ready' | 'error';
+
+/** 홈: 구독 학교들의 가정통신문 (최신순) */
+export default function Home() {
+  const { prefs } = usePrefs();
+  const c = useColors();
+  const [posts, setPosts] = useState<PostWithSchool[]>([]);
+  const [schools, setSchools] = useState<School[]>([]);
+  const [state, setState] = useState<LoadState>('loading');
+  const [refreshing, setRefreshing] = useState(false);
+  const [filter, setFilter] = useState<string | null>(null); // 학교 하나만 보기
+  const schoolKey = prefs.schoolIds.join(',');
+
+  const [version, setVersion] = useState(0); // 올리면 다시 불러온다
+
+  useEffect(() => {
+    let alive = true;
+    const ids = schoolKey ? schoolKey.split(',') : [];
+    Promise.all([repo.listPosts(ids), repo.getSchools(ids)])
+      .then(([p, s]) => {
+        if (!alive) return;
+        setPosts(p);
+        setSchools(s);
+        setState('ready');
+      })
+      .catch(() => alive && setState('error'))
+      .finally(() => alive && setRefreshing(false));
+    return () => {
+      alive = false;
+    };
+  }, [schoolKey, version]);
+
+  // 구독을 바꿔서 고른 학교가 없어졌으면 "전체" 로 본다.
+  const activeFilter = filter && prefs.schoolIds.includes(filter) ? filter : null;
+
+  const refresh = useCallback(() => {
+    setRefreshing(true);
+    setVersion((v) => v + 1);
+  }, []);
+
+  const retry = () => {
+    setState('loading');
+    setVersion((v) => v + 1);
+  };
+
+  const visible = useMemo(
+    () => (activeFilter ? posts.filter((p) => p.school_id === activeFilter) : posts),
+    [posts, activeFilter],
+  );
+
+  const header = (
+    <Stack.Screen
+      options={{
+        // 학교가 하나면 머리줄에 학교 이름을 보여 준다(목록에는 학교 이름을 빼므로).
+        title: schools.length === 1 ? schools[0].name : '가정통신문',
+        headerRight: () => (
+          <View style={{ flexDirection: 'row' }}>
+            {Platform.OS === 'web' && <HeaderButton label="새로고침" icon={Icons.refresh} onPress={refresh} />}
+            <HeaderButton label="설정" icon={Icons.settings} onPress={() => router.push('/settings')} />
+          </View>
+        ),
+      }}
+    />
+  );
+
+  if (!prefs.schoolIds.length) {
+    return (
+      <>
+        {header}
+        <StateView
+          icon={Icons.school}
+          title="고른 학교가 없어요"
+          message="알림을 받을 학교를 골라 주세요."
+          action={<Button label="학교 고르기" icon={Icons.add} onPress={() => router.push('/settings/schools')} />}
+        />
+      </>
+    );
+  }
+
+  if (state === 'loading') {
+    return (
+      <>
+        {header}
+        <LoadingView label="통신문을 불러오는 중…" />
+      </>
+    );
+  }
+
+  if (state === 'error') {
+    return (
+      <>
+        {header}
+        <StateView
+          icon={Icons.offline}
+          title="통신문을 불러오지 못했어요"
+          message="인터넷 연결을 확인한 뒤 다시 시도해 주세요."
+          action={
+            <Button
+              label="다시 시도"
+              icon={Icons.refresh}
+              onPress={retry}
+            />
+          }
+        />
+      </>
+    );
+  }
+
+  return (
+    <>
+      {header}
+      <FlatList
+        data={visible}
+        keyExtractor={(p) => String(p.id)}
+        contentContainerStyle={styles.list}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={c.primary} colors={[c.primary]} />}
+        ListHeaderComponent={
+          schools.length > 1 ? (
+            <SchoolFilter schools={schools} value={activeFilter} onChange={setFilter} />
+          ) : undefined
+        }
+        ListEmptyComponent={
+          <StateView
+            icon={Icons.inbox}
+            title="아직 올라온 통신문이 없어요"
+            message="새 통신문이 올라오면 알림으로 알려 드릴게요."
+          />
+        }
+        renderItem={({ item }) => (
+          <PostCard
+            post={item}
+            isNew={isRecent(item.first_seen_at)}
+            showSchool={schools.length > 1}
+            onPress={() => router.push({ pathname: '/post/[id]', params: { id: String(item.id) } })}
+          />
+        )}
+      />
+    </>
+  );
+}
+
+/** 학교가 여러 개일 때 위쪽에 보이는 "전체 / 학교별" 고르기 */
+function SchoolFilter({
+  schools,
+  value,
+  onChange,
+}: {
+  schools: School[];
+  value: string | null;
+  onChange: (id: string | null) => void;
+}) {
+  const c = useColors();
+  const items: { id: string | null; label: string }[] = [
+    { id: null, label: '전체' },
+    ...schools.map((s) => ({ id: s.id, label: s.name })),
+  ];
+  return (
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filterRow}>
+      {items.map((it) => {
+        const on = it.id === value;
+        return (
+          <Pressable
+            key={it.id ?? 'all'}
+            onPress={() => onChange(it.id)}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: on }}
+            style={[
+              styles.chip,
+              { backgroundColor: on ? c.text : c.surface, borderColor: on ? c.text : c.border },
+            ]}>
+            <Text style={[styles.chipText, { color: on ? c.background : c.text }]}>{it.label}</Text>
+          </Pressable>
+        );
+      })}
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  list: {
+    padding: Space.lg,
+    gap: Space.md,
+    width: '100%',
+    maxWidth: MaxContentWidth,
+    alignSelf: 'center',
+    flexGrow: 1,
+  },
+  filterRow: { gap: Space.sm, paddingBottom: Space.xs },
+  chip: {
+    minHeight: MinTouch - 8,
+    paddingHorizontal: Space.lg,
+    borderRadius: 999,
+    borderWidth: 1.5,
+    justifyContent: 'center',
+  },
+  chipText: { fontSize: 16, fontWeight: '700' },
+});
