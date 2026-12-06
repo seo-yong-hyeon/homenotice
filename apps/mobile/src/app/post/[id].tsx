@@ -6,6 +6,7 @@ import { Alert, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-
 import { AppText, Button, Card, Icon, Icons, LoadingView, NewBadge, SectionTitle, StateView, Tag } from '@/components/ui';
 import { repo, type Attachment, type PostWithSchool } from '@/data';
 import { formatLongDate, isRecent } from '@/lib/date';
+import { useReadState } from '@/store/read';
 import { MaxContentWidth, MinTouch, Space, useColors } from '@/theme';
 
 /** 앱 안 브라우저로 열기 (웹 미리보기에서는 새 탭) */
@@ -27,6 +28,12 @@ export default function PostDetail() {
   const c = useColors();
   const [post, setPost] = useState<PostWithSchool | null | undefined>(undefined);
   const [error, setError] = useState(false);
+  const { markRead } = useReadState();
+
+  // 열어 본 글은 읽음으로 (기기 안에만 저장)
+  useEffect(() => {
+    if (post) markRead(post.id);
+  }, [post, markRead]);
 
   useEffect(() => {
     let alive = true;

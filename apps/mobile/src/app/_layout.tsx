@@ -6,6 +6,7 @@ import { useColorScheme } from 'react-native';
 
 import { PushStatusContext, useNotificationTapRouting, usePushSync } from '@/lib/use-push-sync';
 import { PrefsProvider, usePrefs } from '@/store/prefs';
+import { ReadProvider } from '@/store/read';
 import { FontSize, useColors } from '@/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -16,9 +17,11 @@ export const unstable_settings = { initialRouteName: 'index' };
 export default function RootLayout() {
   return (
     <PrefsProvider>
-      <Shell>
-        <Navigator />
-      </Shell>
+      <ReadProvider>
+        <Shell>
+          <Navigator />
+        </Shell>
+      </ReadProvider>
     </PrefsProvider>
   );
 }

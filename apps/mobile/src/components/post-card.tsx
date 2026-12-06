@@ -10,11 +10,14 @@ import { AppText, Icon, Icons, NewBadge, Tag } from './ui';
 export function PostCard({
   post,
   isNew,
+  read,
   showSchool,
   onPress,
 }: {
   post: PostWithSchool;
   isNew: boolean;
+  /** 이 기기에서 열어 본 글 */
+  read: boolean;
   showSchool: boolean;
   onPress: () => void;
 }) {
@@ -27,7 +30,7 @@ export function PostCard({
       onPress={onPress}
       accessibilityRole="link"
       accessibilityLabel={[
-        isNew ? '새 글' : '',
+        read ? '읽음' : isNew ? '새 글, 안 읽음' : '안 읽음',
         showSchool ? post.school.name : '',
         post.category ?? '',
         post.title,
@@ -40,8 +43,10 @@ export function PostCard({
         styles.card,
         { backgroundColor: pressed ? c.surfaceMuted : c.surface, borderColor: c.border },
       ]}>
+      {/* 안 읽은 글은 왼쪽에 색 띠 (색만으로 구분하지 않도록 제목 굵기도 함께 바꾼다) */}
+      {!read && <View style={[styles.unreadBar, { backgroundColor: c.primary }]} />}
       <View style={styles.metaRow}>
-        {isNew && <NewBadge />}
+        {isNew && !read && <NewBadge />}
         {showSchool && (
           <AppText variant="caption" style={{ color: c.primary, fontWeight: '700' }}>
             {post.school.name}
@@ -50,7 +55,11 @@ export function PostCard({
         {post.category ? <Tag label={post.category} /> : null}
       </View>
 
-      <AppText variant="title" style={styles.title} numberOfLines={3}>
+      <AppText
+        variant="title"
+        muted={read}
+        style={{ fontWeight: read ? '400' : '700' }}
+        numberOfLines={3}>
         {post.title}
       </AppText>
 
@@ -58,6 +67,11 @@ export function PostCard({
         <AppText variant="caption" muted>
           {date}
         </AppText>
+        {read && (
+          <AppText variant="caption" muted>
+            읽음
+          </AppText>
+        )}
         {files > 0 && (
           <View style={styles.files}>
             <Icon name={Icons.attach} size={18} color={c.textSecondary} />
@@ -77,9 +91,10 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
     padding: Space.lg,
     gap: Space.sm,
+    overflow: 'hidden',
   },
+  unreadBar: { position: 'absolute', left: 0, top: 0, bottom: 0, width: 5 },
   metaRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: Space.sm },
-  title: { fontWeight: '600' },
   footRow: { flexDirection: 'row', alignItems: 'center', gap: Space.lg },
   files: { flexDirection: 'row', alignItems: 'center', gap: 2 },
 });
