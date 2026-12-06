@@ -170,9 +170,18 @@ const POSTS: Post[] = RAW_POSTS.map(([schoolId, daysAgo, category, title, files]
   };
 });
 
-/** 실제 네트워크처럼 조금 기다린다(로딩 화면 확인용) */
+/**
+ * 실제 네트워크처럼 조금 기다린다(로딩 화면 확인용).
+ * 개발 중 오류 화면을 보려면 브라우저 콘솔에서 `globalThis.__MOCK_OFFLINE__ = true` 로 실패를 흉내 낸다.
+ */
 function delay<T>(value: T, ms = 250): Promise<T> {
-  return new Promise((resolve) => setTimeout(() => resolve(value), ms));
+  return new Promise((resolve, reject) =>
+    setTimeout(() => {
+      if ((globalThis as { __MOCK_OFFLINE__?: boolean }).__MOCK_OFFLINE__) {
+        reject(new Error('가짜 데이터: 오프라인 흉내'));
+      } else resolve(value);
+    }, ms),
+  );
 }
 
 /** 띄어쓰기·대소문자를 무시하고 비교 (예: "세연 중" → "세연중학교") */

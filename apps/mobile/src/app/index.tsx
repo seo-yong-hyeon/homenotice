@@ -13,9 +13,18 @@ import {
 
 import { PostCard } from '@/components/post-card';
 import { matchesQuery, SearchField } from '@/components/search-field';
-import { AppText, Button, HeaderButton, Icons, LoadingView, StateView } from '@/components/ui';
+import {
+  AppText,
+  Button,
+  HeaderButton,
+  Icon,
+  Icons,
+  LoadingView,
+  StateView,
+} from '@/components/ui';
 import { repo, type PostWithSchool, type School } from '@/data';
-import { isRecent } from '@/lib/date';
+import { loadHomeSnapshot, saveHomeSnapshot } from '@/data/cache';
+import { formatShortDate, isRecent } from '@/lib/date';
 import { usePrefs } from '@/store/prefs';
 import { useReadState } from '@/store/read';
 import { MaxContentWidth, MinTouch, Space, useColors, useFontScale } from '@/theme';
@@ -33,6 +42,8 @@ export default function Home() {
   const [refreshing, setRefreshing] = useState(false);
   const [filter, setFilter] = useState<string | null>(null); // 학교 하나만 보기
   const [query, setQuery] = useState(''); // 제목 검색
+  /** 인터넷이 안 돼서 보관해 둔 목록을 보여 주는 중이면, 그 목록을 받은 시각 */
+  const [offlineSince, setOfflineSince] = useState<string | null>(null);
   const schoolKey = prefs.schoolIds.join(',');
 
   const [version, setVersion] = useState(0); // 올리면 다시 불러온다
@@ -40,15 +51,34 @@ export default function Home() {
   useEffect(() => {
     let alive = true;
     const ids = schoolKey ? schoolKey.split(',') : [];
-    Promise.all([repo.listPosts(ids), repo.getSchools(ids)])
-      .then(([p, s]) => {
+    (async () => {
+      // 1) 보관해 둔 지난 목록이 있으면 먼저 보여 준다.
+      const cached = await loadHomeSnapshot(schoolKey);
+      if (alive && cached) {
+        setPosts(cached.posts);
+        setSchools(cached.schools);
+        setState((s) => (s === 'loading' ? 'ready' : s));
+      }
+      // 2) 새 목록을 받아 바꾸고 보관한다.
+      try {
+        const [p, s] = await Promise.all([repo.listPosts(ids), repo.getSchools(ids)]);
         if (!alive) return;
         setPosts(p);
         setSchools(s);
         setState('ready');
-      })
-      .catch(() => alive && setState('error'))
-      .finally(() => alive && setRefreshing(false));
+        setOfflineSince(null);
+        saveHomeSnapshot({ schoolKey, posts: p, schools: s });
+      } catch {
+        if (!alive) return;
+        // 3) 못 받았으면: 보관한 목록이 있으면 그걸 보여 주며 안내, 없으면 오류 화면
+        if (cached) {
+          setOfflineSince(cached.savedAt);
+          setState('ready');
+        } else setState('error');
+      } finally {
+        if (alive) setRefreshing(false);
+      }
+    })();
     return () => {
       alive = false;
     };
@@ -167,6 +197,7 @@ export default function Home() {
             {schools.length > 1 && (
               <SchoolFilter schools={schools} value={activeFilter} onChange={setFilter} />
             )}
+            {offlineSince ? <OfflineBanner since={offlineSince} onRetry={refresh} /> : null}
             {query.trim() ? (
               <AppText variant="caption" muted accessibilityLiveRegion="polite">
                 “{query.trim()}” 찾은 결과 {visible.length}개
@@ -211,6 +242,32 @@ export default function Home() {
         )}
       />
     </>
+  );
+}
+
+/** 인터넷이 안 될 때 위쪽 안내 */
+function OfflineBanner({ since, onRetry }: { since: string; onRetry: () => void }) {
+  const c = useColors();
+  const time = new Date(since);
+  const hh = String(time.getHours()).padStart(2, '0');
+  const mm = String(time.getMinutes()).padStart(2, '0');
+  return (
+    <View
+      style={[styles.banner, { backgroundColor: c.surfaceMuted, borderColor: c.border }]}
+      accessibilityRole="alert">
+      <Icon name={Icons.offline} size={22} color={c.textSecondary} />
+      <View style={{ flex: 1 }}>
+        <AppText variant="caption" style={{ fontWeight: '700' }}>
+          인터넷에 연결되지 않았어요
+        </AppText>
+        <AppText variant="caption" muted>
+          {formatShortDate(since)} {hh}:{mm}에 받은 목록이에요.
+        </AppText>
+      </View>
+      <Pressable onPress={onRetry} accessibilityRole="button" hitSlop={10}>
+        <Text style={{ color: c.primary, fontWeight: '700', fontSize: 15 }}>다시 시도</Text>
+      </Pressable>
+    </View>
   );
 }
 
@@ -301,6 +358,14 @@ const styles = StyleSheet.create({
     maxWidth: MaxContentWidth,
     alignSelf: 'center',
     flexGrow: 1,
+  },
+  banner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Space.md,
+    padding: Space.md,
+    borderRadius: 14,
+    borderWidth: StyleSheet.hairlineWidth,
   },
   summary: {
     flexDirection: 'row',
