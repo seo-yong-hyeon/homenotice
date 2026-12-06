@@ -6,7 +6,7 @@
 //   RSS : {host}/{sysId}/{menuId}/board/{boardId}/rss.do
 //   상세: {host}/boardCnts/view.do?boardID=..&boardSeq=..&lev=0&m=..&s=..
 import * as cheerio from "cheerio";
-import { cleanTitle, parseDate } from "../text.js";
+import { cleanTitle, parseDate, isNoAccessPage } from "../text.js";
 
 export const id = "nuri";
 export const label = "학교통합누리집";
@@ -214,5 +214,7 @@ export async function fetchPosts(session, config) {
 export async function fetchDetail(session, config, post) {
   const r = await session.get(post.url || viewUrl(config, post.externalId));
   if (r.status !== 200) throw new Error(`상세 화면 응답 ${r.status}`);
+  // 인천 일부 학교: 목록은 공개인데 글은 "읽기 권한이 없습니다" → 상세는 비우고 목록 정보를 쓰게 한다
+  if (isNoAccessPage(r.text)) return { postedAt: null, title: null, attachments: [], loginRequired: true };
   return parseView(r.text, config);
 }

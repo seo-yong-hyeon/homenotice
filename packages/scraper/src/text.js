@@ -38,3 +38,13 @@ export function parseDate(s) {
 export function isExcluded(title, excludeKeywords = []) {
   return excludeKeywords.some((k) => k && title.includes(k));
 }
+
+/**
+ * 글을 열었는데 "로그인하세요 / 읽기 권한이 없습니다" 로 돌려보내는 짧은 화면인가.
+ * (광주: 통합 로그인으로 이동, 인천 일부 초등: alert('읽기 권한이 없습니다.'))
+ */
+export function isNoAccessPage(html) {
+  const s = String(html ?? "");
+  if (s.length > 6000) return false;
+  return /location\.href\s*=\s*["'][^"']*login/i.test(s) || /alert\(\s*["'][^"']*(읽기\s*권한이\s*없|로그인\s*(이|을|후)|권한이\s*없습니다)/.test(s);
+}

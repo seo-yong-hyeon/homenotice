@@ -11,7 +11,7 @@
 //   상세의 첨부파일: 링크(<a href>), RAONK/DEXT5 업로더(AddUploadedFile), xFreeUploader(fileAttachAddTxt),
 //                   부산(data-path 속성), fn_fileDownload('키') 등 여러 방식
 import * as cheerio from "cheerio";
-import { cleanTitle, parseDate } from "../text.js";
+import { cleanTitle, parseDate, isNoAccessPage } from "../text.js";
 import { rankNoticeBoards, isNoticeLabel } from "../rank.js";
 
 export const id = "egov";
@@ -233,5 +233,5 @@ export async function fetchDetail(session, config, post) {
  * 이때 상세는 비워 두고 loginRequired 로 알린다(작성일은 목록의 것을 쓰면 된다).
  */
 export function isLoginPage(html) {
-  return html.length < 4000 && /location\.href\s*=\s*["'][^"']*login/i.test(html);
+  return isNoAccessPage(html);
 }
