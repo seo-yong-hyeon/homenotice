@@ -77,6 +77,8 @@
 - [D] 학교 목록 위 **요약 카드**(운영 중 학교, 확인 필요, 24시간 새 글, 24시간 수집 성공률)와 "읽지 못하는 학교" 경고 — 운영자가 손봐야 할 것을 먼저 보게. `apps/web/app/admin/page.js`, 저장소 `stats()`
   - 근거: 관리자 대시보드는 요약 카드로 핵심 숫자를 맨 위에, 상태는 색과 글자를 함께 쓰라는 권고(색약 대비) — adminlte.io "Admin Dashboard Design (2026)", designrush "Dashboard Design Principles for 2026"
 
+- [D] **게시판 진단** 버튼(학교 상세): 홈페이지 연결 → 글 목록(RSS/목록) → 최신 글 상세 → 최근 글 날짜(60일 넘으면 경고)를 차례로 확인하고 막힌 단계를 쉬운 말로 알려 줌. 수집이 실패할 때 원인을 바로 볼 수 있게. `apps/web/lib/diagnose.js`, `app/admin/schools/[id]/Diagnose.jsx` (전에 있던 "지금 읽어 보기"를 대신함)
+
 ## 아침에 합치기 (사용자와 함께)
 - [ ] 각 브랜치 검토 후 `main` 에 병합, `npm install` 로 package-lock 정리
 - [ ] 트랙 B 의 수집 로직을 트랙 D 웹에 `/api/cron/crawl` 로 연결

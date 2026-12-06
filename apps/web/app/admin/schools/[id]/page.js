@@ -6,7 +6,7 @@ import { boardLink, platformLabel } from "@/lib/boards";
 import { timeAgo, formatDate, formatDateTime, STATUS_LABEL, METHOD_LABEL, withoutCategory } from "@/lib/format";
 import { setStatusAction, deleteSchoolAction, devCrawlAction } from "../actions";
 import BoardSettings from "./BoardSettings";
-import LivePreview from "./LivePreview";
+import Diagnose from "./Diagnose";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -68,7 +68,7 @@ export default async function SchoolPage({ params, searchParams }) {
           ))}
         </div>
         {school.status === "draft" && school.boards.every((b) => !b.last_success_at) && (
-          <p className="hint" style={{ marginTop: 10 }}>아직 한 번도 수집하지 않았어요. 아래 “지금 읽어 보기”로 게시판이 잘 읽히는지 먼저 확인해 보세요.</p>
+          <p className="hint" style={{ marginTop: 10 }}>아직 한 번도 수집하지 않았어요. 아래 “게시판 진단”으로 게시판이 잘 읽히는지 먼저 확인해 보세요.</p>
         )}
       </section>
 
@@ -103,7 +103,7 @@ export default async function SchoolPage({ params, searchParams }) {
               </p>
             )}
             <div className="row" style={{ marginBottom: 16 }}>
-              <LivePreview board={b} />
+              <Diagnose schoolId={school.id} boardId={b.id} />
               {admin.dev && (
                 <form action={devCrawlAction}>
                   <input type="hidden" name="schoolId" value={school.id} />

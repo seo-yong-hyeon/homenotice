@@ -198,6 +198,15 @@ td a.rowlink:hover { color: var(--primary); text-decoration: underline; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }
 
+/* 게시판 진단 단계 */
+.diag { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 10px; }
+.diag li { display: flex; gap: 10px; align-items: flex-start; }
+.diag li strong { display: inline; }
+.diag-icon { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .9rem; color: #fff; background: var(--ok); }
+.diag li.warn .diag-icon { background: var(--warn); }
+.diag li.bad .diag-icon { background: var(--danger); }
+@media (prefers-color-scheme: dark) { .diag-icon { color: #111; } }
+
 /* 공개 페이지 */
 .hero { padding: 48px 0 24px; }
 .hero h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); }

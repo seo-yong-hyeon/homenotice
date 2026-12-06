@@ -9,6 +9,7 @@ import { findBoards, previewBoard, validateBoardChoice, explainError } from "@/l
 import { parseKeywords, STATUSES } from "@/lib/store/shared";
 import { appMode } from "@/lib/config";
 import { fetchBoard } from "@homenotice/scraper";
+import { diagnoseBoard } from "@/lib/diagnose";
 
 const fail = (e) => ({ error: explainError(e) });
 
@@ -155,4 +156,13 @@ export async function devCrawlAction(formData) {
   revalidatePath(`/admin/schools/${schoolId}`);
   revalidatePath("/admin");
   revalidatePath("/admin/logs");
+}
+
+/** 게시판 진단: 저장된 게시판을 단계별로 읽어 보고 어디서 막히는지 알려 준다(저장·알림 없음) */
+export async function diagnoseAction(schoolId, boardId) {
+  await requireAdmin();
+  const school = await getStore().getSchool(String(schoolId));
+  const board = school?.boards.find((b) => b.id === String(boardId));
+  if (!board) return { error: { message: "게시판을 찾을 수 없어요" } };
+  return diagnoseBoard({ homepage: school.homepage, board });
 }

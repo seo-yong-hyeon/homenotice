@@ -157,3 +157,38 @@ test("대시보드 숫자: 기간 안의 수집·실패·새 글만 센다", asy
   assert.deepEqual(await store.stats({ since }), { checks: 2, failures: 1, newPosts: 1 });
   assert.deepEqual(await store.stats({ since: new Date(Date.now() + 3600e3).toISOString() }), { checks: 0, failures: 0, newPosts: 0 });
 });
+
+test("게시판 진단: 단계별 결과와 막힌 곳 요약 (가짜 네트워크)", async () => {
+  const { diagnoseBoard } = await import("../lib/diagnose.js");
+  const board = { platform: "nuri", config: NURI, exclude_keywords: [] };
+  const now = new Date("2026-12-07T12:00:00+09:00");
+  const okDeps = {
+    createSession: () => ({ get: async (url) => ({ status: 200, url, text: "" }) }),
+    fetchBoard: async () => ({ method: "list", posts: [{ externalId: "9", title: "겨울방학 안내", url: "u", postedAt: null }] }),
+    fetchPostDetail: async () => ({ postedAt: "2026-12-04", attachments: [{ name: "a.hwp", url: "x" }] }),
+  };
+  const good = await diagnoseBoard({ homepage: "http://seyeon.gwe.ms.kr/", board }, { now, deps: okDeps });
+  assert.equal(good.ok, true);
+  assert.equal(good.steps.length, 4);
+  assert.match(good.steps[1].message, /RSS 가 꺼져/);
+  assert.match(good.steps[3].message, /3일 전/);
+
+  const stale = await diagnoseBoard({ homepage: "http://a.kr/", board }, {
+    now, deps: { ...okDeps, fetchPostDetail: async () => ({ postedAt: "2026-03-01", attachments: [] }) },
+  });
+  assert.equal(stale.ok, true);
+  assert.ok(stale.steps[3].warn, "오래된 게시판은 경고");
+
+  const broken = await diagnoseBoard({ homepage: "http://a.kr/", board }, {
+    now,
+    deps: {
+      ...okDeps,
+      createSession: () => ({ get: async () => { throw Object.assign(new Error("getaddrinfo ENOTFOUND a.kr"), { code: "ENOTFOUND" }); } }),
+      fetchBoard: async () => { throw Object.assign(new Error("시간 초과"), { code: "TIMEOUT" }); },
+    },
+  });
+  assert.equal(broken.ok, false);
+  assert.match(broken.summary, /홈페이지 연결/);
+  assert.match(broken.steps[0].message, /주소를 찾을 수 없어요/);
+  assert.equal(broken.steps.length, 2, "글을 못 읽으면 상세 단계는 건너뜀");
+});
