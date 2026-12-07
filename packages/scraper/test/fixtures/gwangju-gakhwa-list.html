@@ -1,0 +1,2548 @@
+
+
+
+<!-- 웹빌더 전용 누리집 공통 서브 레이아웃 (WBLD_USE_YN='Y' && 시스템별 subLayout.jsp 부재 시 폴백) -->
+<!-- goeic/subLayout.jsp 를 사이트-종속 요소(상대 import·하드코딩 sysId)만 gakhwa_ms 로 공통화한 것 -->
+<!-- 서브페이지는 .builder 대신 헤더 + nfu/co/na/nttHCNotieList.jsp(서버 렌더) + 푸터 일반 서버 레이아웃 -->
+<!-- 헤더/푸터/left/tab 등 사이트별 크롬은 nfu/la/web/{ctx}/*.jsp 를 절대경로로 import (사이트별 파일이 존재해야 함) -->
+<!doctype html>
+<html lang="ko">
+	<head>
+		
+
+
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		
+		<meta property="og:title" content="각화중학교">
+		<meta property="og:description" content="가정통신문 &lt; 학생/학부모마당 | 각화중학교">
+		<meta name="description" lang="ko" content="가정통신문 &lt; 학생/학부모마당 | 각화중학교">
+		<title>가정통신문 &lt; 학생/학부모마당 | 각화중학교</title>
+		<link rel="shortcut icon" href="/images/web/gakhwa_ms/common/favicon.ico">
+
+		<!-- 공통 css -->
+		<link rel="stylesheet" href="/css/common/font.css" media="all">
+		<link rel="stylesheet" href="/css/common/layout.css" media="all">
+		<link rel="stylesheet" href="/js/common/swiper/swiper.min.css" media="all">
+		<link rel="stylesheet" href="/js/common/slick-1.8.1/slick/slick.css" media="all">
+		<link rel="stylesheet" href="/css/common/con_com.css" media="all">
+		<link rel="stylesheet" href="/css/common/sub_com.css" media="all">
+		<link rel="stylesheet" href="/builder/resources/common/css/builder-embed.css?v=22" media="all">
+		<link rel="stylesheet" href="/css/common/board.css" media="all">
+		<link rel="stylesheet" href="/css/common/commonModal.css">
+
+		<!-- 사이트별 템플릿 css -->
+		<link rel="stylesheet" href="/css/web/gakhwa_ms/layout.css" media="all">
+		<link rel="stylesheet" href="/css/web/gakhwa_ms/sub.css" media="all">
+
+		<!-- 웹빌더 테마(5색상) TAP_WB_WBLD_MANAGE 값을 CSS 변수로 반영 -->
+		
+		<style>
+			:root {
+				--colorUtilText: #ffffff !important;
+				--colorMenuTextActive: #6D330F !important;
+				--colorMenuTextActiveComplement: #0f496d !important;
+				--colorMenuTextActiveTertiary: #f6f3f1 !important;
+				--colorMenuTextActiveInvert: #92ccf0 !important;
+			}
+		</style>
+		
+
+		<!-- 공통 js -->
+		<script src="/js/common/jquery.min.js"></script>
+		<script src="/js/common/swiper/swiper.min.js"></script>
+		<script src="/js/common/slick.min.js"></script>
+		<script src="/js/common/modernizr-2.6.2.min.js"></script>
+		<script src="/js/common/common.js"></script>
+		<script src="/js/common/con_com.js"></script>
+		<script src="/js/common/sub_com.js?v=5"></script>
+		
+		<script>
+			window.__KLIC_BUILDER_CTX = "gakhwa_ms";
+			
+		</script>
+		
+
+
+
+
+
+<script>window.__KLIC_EDIT_ALLOWED = false;</script>
+
+		<script src="/builder/resources/common/js/builder-embed.js?v=36"></script>
+		<script src="/js/jquery-ui.min.js"></script>
+		<script src="/js/jquery.form.js"></script>
+		<script src="/js/jquery.bpopup.min.js"></script>
+		<script src="/js/common/commonModal.js"></script>
+		<script src="/js/co/js_developer.js"></script>
+	</head>
+	<body data-lyr-type="B" data-color-type="dark">
+		<!-- 바로가기 -->
+		<div id="skipArea">
+			<a href="#sub_container">본문으로 바로가기</a><a href="#gnb">메인메뉴 바로가기</a>
+		</div>
+		<!-- //바로가기 -->
+		<div id="wrap">
+			<!-- 헤더 (사이트별) -->
+			
+
+
+
+
+
+	
+	
+	<!-- header -->
+	<header id="header">
+		<div class="header_wrap container">				
+			<div class="header-branding">
+				<h1><a href="/gakhwa_ms/main.do">
+				<!--LST-->
+						<img src="/images/web/gakhwa_ms/common/logo.png" alt="각화중학교">
+				<!--LED-->
+					</a>
+				</h1>
+				<button class="searchOpen" id="searchOpen"><i class="ri-search-line"></i><span class="hid">검색 활성화</span></button>				
+				<div class="box_search_0 sch_wrap">
+					<form name="searchForm" id="searchForm" method="POST" target="_blank">
+						<input type="text" placeholder="검색어를 입력해주세요" name="qt" id="total_search" title="검색어를 입력해주세요">
+						<input type="hidden" name="sysId" value="gakhwa_ms">
+						<button class="srch_btn" onclick="javascript:goSearchForm();"><i class="ri-search-line"></i><span class="hid">검색</span></button>
+					</form>
+					<button class="btnSearchClose" id="btnSearchClose">
+						<i class="xi-close" aria-hidden="true"></i><span class="hid">검색 비활성화</span>
+					</button>
+				</div>					
+				<div class="topUtil">
+					<div class="util_wrap">
+						
+
+
+
+
+
+
+
+<script type="text/javascript">
+	// 로그인 버튼 클릭 시점의 현재 페이지 URL을 returnUrl로 실어서 이동 (이 헤더는 미리 생성/캐시되므로 서버에서 값을 박아둘 수 없음), returnUrl변수에 ?, &값이 치환되어, 페이지 이동시 오류 발생 문제해결
+	function base64UrlEncode(str) {
+		var b64 = btoa(unescape(encodeURIComponent(str)));
+		return b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+	}
+	function goUrl(baseUrl, fromSysId) {
+		var sep = (baseUrl.indexOf('?') > -1) ? '&' : '?';
+		location.href = baseUrl + sep + 'returnUrl=' + base64UrlEncode(location.href) + '&fromSysId=' + encodeURIComponent(fromSysId);
+	}
+</script>
+
+
+
+
+
+
+<ul class="util">
+	<li><a href="" class="totalSearch"><i class="ri-search-line"></i><span>통합검색</span></a></li>
+</ul>
+
+
+<div class="gt-slot" data-gt-slot></div>
+
+<div class="user-menu">
+<button type="button" class="user-trigger" aria-expanded="false" aria-controls="userMenuList"><i class="ri-user-3-line" aria-hidden="true"></i><span>회원메뉴</span><i class="ri-arrow-down-s-line user-caret" aria-hidden="true"></i></button>
+<ul class="user" id="userMenuList">
+	
+		
+					<li class="name mob">로그인 후 이용해주세요</li>
+					<li class="login">
+						<a href="javascript:goUrl('https://hportal.jge.go.kr/portal/lo/login/loginTotalPage.do', 'gakhwa_ms')"  title="로그인"><span>로그인</span></a></li>
+				
+					
+					
+							
+					
+				
+		
+		
+	
+	
+	
+</ul>
+</div>
+<script>
+(function () {
+	var wrap = document.currentScript && document.currentScript.previousElementSibling;
+	if (!wrap || !wrap.classList.contains('user-menu')) return;
+	var btn = wrap.querySelector('.user-trigger');
+	function setOpen(open, refocus) {
+		wrap.classList.toggle('is-open', open);
+		btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+		if (!open && refocus) btn.focus();
+	}
+	btn.addEventListener('click', function () { setOpen(!wrap.classList.contains('is-open')); });
+	wrap.addEventListener('keydown', function (e) {
+		if (e.key === 'Escape' && wrap.classList.contains('is-open')) { e.preventDefault(); setOpen(false, true); }
+	});
+	wrap.addEventListener('focusout', function (e) {
+		if (!wrap.contains(e.relatedTarget)) setOpen(false);
+	});
+	document.addEventListener('click', function (e) {
+		if (!wrap.contains(e.target)) setOpen(false);
+	});
+})();
+</script>
+
+
+	<ul class="sitemap">
+		<li><a href="#" class="fullmenu" id="fullmenuOpen"><i class="ri-menu-2-line"></i><span>전체메뉴</span></a></li>
+	</ul>
+
+
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<!-- NAV : fullDown / oneDown / oneFull -->
+		<div id="nav" class="oneDown">
+			<div id="blind"></div>
+			<div id="gnb">
+				<!--START-->	
+				
+				<div class="depth01 depWidth">
+					<ul>
+						<li><a href="/gakhwa_ms/cm/cntnts/cntntsView.do?mi=31358&cntntsId=6823" data-cnnc-mi="31358" ><span>학교소개</span></a>
+							<div class="depth02">
+								<div class="titBox">
+									<strong>학교소개</strong>
+									<p>메뉴를 클릭하시면 <br>해당 페이지로 이동합니다</p>
+								</div>
+								<ul class="group">
+									<li><a href="/gakhwa_ms/cm/cntnts/cntntsView.do?mi=31358&cntntsId=6823"  ><span>인사말</span></a></li>
+									<li><a id="31359" href="#?mi=31359" data-cnnc-mi="31360" ><span>학교연혁</span></a>
+										<div class="depth03">
+											<ul  class="group">
+												<li><a href="/gakhwa_ms/hm/hist/selectHistList.do?mi=31360"  ><span>학교연혁</span></a></li>
+												<li><a href="/gakhwa_ms/cm/cntnts/cntntsView.do?mi=31361&cntntsId=6824"  ><span>학교현황</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/gakhwa_ms/ss/schulSymbol/selectSongSymbolInfo.do?mi=31362"  ><span>학교상징</span></a></li>
+									<li><a href="/gakhwa_ms/cm/cntnts/cntntsView.do?mi=31363&cntntsId=6825"  ><span>교육목표</span></a></li>
+									<li><a href="/gakhwa_ms/cm/cntnts/cntntsView.do?mi=31364&cntntsId=6826"  ><span>교직원소개</span></a></li>
+									<li><a href="/gakhwa_ms/lm/location/locationMapView.do?mi=31365"  ><span>찾아오시는길</span></a></li>
+								</ul>
+							</div>
+						</li>
+						<li><a href="#check" data-cnnc-mi="31367" ><span>학교소식</span></a>
+							<div class="depth02">
+								<div class="titBox">
+									<strong>학교소식</strong>
+									<p>메뉴를 클릭하시면 <br>해당 페이지로 이동합니다</p>
+								</div>
+								<ul class="group">
+									<li><a href="#check" onclick="menuAccessCheck('31367', 'gakhwa_ms')" ><span>공지사항</span></a></li>
+									<li><a href="/gakhwa_ms/cm/cntnts/cntntsView.do?mi=31368&cntntsId=6828"  ><span>학사일정</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('31369', 'gakhwa_ms')" ><span>월중행사</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('31370', 'gakhwa_ms')" ><span>각화갤러리</span></a></li>
+								</ul>
+							</div>
+						</li>
+						<li><a href="#check" data-cnnc-mi="31372" ><span>교직원마당</span></a>
+							<div class="depth02">
+								<div class="titBox">
+									<strong>교직원마당</strong>
+									<p>메뉴를 클릭하시면 <br>해당 페이지로 이동합니다</p>
+								</div>
+								<ul class="group">
+									<li><a href="#check" onclick="menuAccessCheck('31372', 'gakhwa_ms')" ><span>교직원공지사항</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('31373', 'gakhwa_ms')" ><span>부서별업무자료실</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('31374', 'gakhwa_ms')" ><span>학교시설물 수리</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('31375', 'gakhwa_ms')" ><span>정보 기자재 유지보수</span></a></li>
+								</ul>
+							</div>
+						</li>
+						<li><a href="#check" data-cnnc-mi="31377" ><span>학생/학부모마당</span></a>
+							<div class="depth02">
+								<div class="titBox">
+									<strong>학생/학부모마당</strong>
+									<p>메뉴를 클릭하시면 <br>해당 페이지로 이동합니다</p>
+								</div>
+								<ul class="group">
+									<li><a href="#check" onclick="menuAccessCheck('31377', 'gakhwa_ms')" ><span>학생·학부모 공지사항</span></a></li>
+									<li><a href="/gakhwa_ms/na/ntt/selectNttList.do?mi=31378&bbsId=15273"  ><span>가정통신문</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('31379', 'gakhwa_ms')" ><span>학생회 게시판</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('31380', 'gakhwa_ms')" ><span>보건교실</span></a></li>
+									<li><a id="31381" href="#?mi=31381" data-cnnc-mi="31382" ><span> 진로진학정보</span></a>
+										<div class="depth03">
+											<ul  class="group">
+												<li><a href="https://jinhak.gen.go.kr/"   rel="noopener noreferrer" target="_blank" title="새창열림" ><span>광주시교육청진학정보센터</span></a></li>
+												<li><a href="#check" onclick="menuAccessCheck('31382', 'gakhwa_ms')" ><span>게시판</span></a></li>
+												<li><a href="https://www.work24.go.kr/cm/main.do"   rel="noopener noreferrer" target="_blank" title="새창열림" ><span>노동부 워크넷</span></a></li>
+												<li><a href="https://www.career.go.kr/cloud/w/main/home"   rel="noopener noreferrer" target="_blank" title="새창열림" ><span>커리어넷</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="#check" onclick="menuAccessCheck('31386', 'gakhwa_ms')" ><span>학생동아리활동 공지사항</span></a></li>
+									<li><a id="31387" href="#?mi=31387" data-cnnc-mi="31388" ><span>독서생활</span></a>
+										<div class="depth03">
+											<ul  class="group">
+												<li><a href="https://read365.edunet.net/"   rel="noopener noreferrer" target="_blank" title="새창열림" ><span>전자도서관</span></a></li>
+												<li><a href="#check" onclick="menuAccessCheck('31388', 'gakhwa_ms')" ><span>독서게시판</span></a></li>
+												<li><a href="#check" onclick="menuAccessCheck('31390', 'gakhwa_ms')" ><span>학부모독서회</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="#check" onclick="menuAccessCheck('31391', 'gakhwa_ms')" ><span>Wee class 상담</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('31392', 'gakhwa_ms')" ><span>학부모상담 사전예약신청</span></a></li>
+									<li><a href="https://hakbumo.jge.go.kr/"   rel="noopener noreferrer" target="_blank" title="새창열림" ><span>광주학부모지원센터</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('31394', 'gakhwa_ms')" ><span>방과후학교</span></a></li>
+									<li><a href="/gakhwa_ms/el/exprn/selectExprnView.do?mi=32877"  ><span>교외체험학습 신청</span></a></li>
+								</ul>
+							</div>
+						</li>
+						<li><a href="#check" data-cnnc-mi="31396" ><span>학습마당</span></a>
+							<div class="depth02">
+								<div class="titBox">
+									<strong>학습마당</strong>
+									<p>메뉴를 클릭하시면 <br>해당 페이지로 이동합니다</p>
+								</div>
+								<ul class="group">
+									<li><a href="#check" onclick="menuAccessCheck('31396', 'gakhwa_ms')" ><span>평가안내</span></a></li>
+									<li><a id="31397" href="#?mi=31397" data-cnnc-mi="31400" ><span>1학년 공부방</span></a>
+										<div class="depth03">
+											<ul  class="group">
+												<li><a href="#check" onclick="menuAccessCheck('31400', 'gakhwa_ms')" ><span>학습자료실</span></a></li>
+												<li><a href="#check" onclick="menuAccessCheck('31403', 'gakhwa_ms')" ><span>과제올리기</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a id="31398" href="#?mi=31398" data-cnnc-mi="31401" ><span>2학년 공부방</span></a>
+										<div class="depth03">
+											<ul  class="group">
+												<li><a href="#check" onclick="menuAccessCheck('31401', 'gakhwa_ms')" ><span>학습자료실</span></a></li>
+												<li><a href="#check" onclick="menuAccessCheck('31404', 'gakhwa_ms')" ><span>과제올리기</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a id="31399" href="#?mi=31399" data-cnnc-mi="31402" ><span>3학년 공부방</span></a>
+										<div class="depth03">
+											<ul  class="group">
+												<li><a href="#check" onclick="menuAccessCheck('31402', 'gakhwa_ms')" ><span>학습자료실</span></a></li>
+												<li><a href="#check" onclick="menuAccessCheck('31405', 'gakhwa_ms')" ><span>과제올리기</span></a></li>
+											</ul>
+										</div>
+									</li>
+								</ul>
+							</div>
+						</li>
+						<li><a href="/gakhwa_ms/na/ntt/selectNttList.do?mi=31407&bbsId=15290" data-cnnc-mi="31407" ><span>행정마당</span></a>
+							<div class="depth02">
+								<div class="titBox">
+									<strong>행정마당</strong>
+									<p>메뉴를 클릭하시면 <br>해당 페이지로 이동합니다</p>
+								</div>
+								<ul class="group">
+									<li><a href="/gakhwa_ms/na/ntt/selectNttList.do?mi=31407&bbsId=15290"  ><span>학교행정 공지사항</span></a></li>
+									<li><a id="31408" href="#?mi=31408" data-cnnc-mi="31409" ><span>학교운영위원회</span></a>
+										<div class="depth03">
+											<ul  class="group">
+												<li><a href="/gakhwa_ms/cm/cntnts/cntntsView.do?mi=31409&cntntsId=6829"  ><span>명단</span></a></li>
+												<li><a href="/gakhwa_ms/cm/cntnts/cntntsView.do?mi=31410&cntntsId=6830"  ><span>규정</span></a></li>
+												<li><a href="#check" onclick="menuAccessCheck('31411', 'gakhwa_ms')" ><span>게시판</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="#check" onclick="menuAccessCheck('31412', 'gakhwa_ms')" ><span>학교회계</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('31413', 'gakhwa_ms')" ><span>자율예산제</span></a></li>
+									<li><a id="31414" href="#?mi=31414" data-cnnc-mi="31415" ><span>정보공개</span></a>
+										<div class="depth03">
+											<ul  class="group">
+												<li><a href="/gakhwa_ms/cm/cntnts/cntntsView.do?mi=31415&cntntsId=6831"  ><span>정보공개제도 안내</span></a></li>
+												<li><a href="/gakhwa_ms/cm/cntnts/cntntsView.do?mi=31416&cntntsId=6832"  ><span>비공개대상정보</span></a></li>
+												<li><a href="https://www.open.go.kr/infOthbc/infOthbc/infOthbcFee.do"   rel="noopener noreferrer" target="_blank" title="새창열림" ><span>수수료기준</span></a></li>
+												<li><a href="https://www.open.go.kr/infOthbc/infOthbc/infOthbcLaword.do"   rel="noopener noreferrer" target="_blank" title="새창열림" ><span>청구서식</span></a></li>
+												<li><a href="/gakhwa_ms/cm/cntnts/cntntsView.do?mi=31419&cntntsId=6833"  ><span>사전정보공표</span></a></li>
+												<li><a href="#check" onclick="menuAccessCheck('31420', 'gakhwa_ms')" ><span>정보목록(~14년)</span></a></li>
+												<li><a href="https://www.open.go.kr/othicInfo/infoList/infoList.do"   rel="noopener noreferrer" target="_blank" title="새창열림" ><span>정보목록(15년~)</span></a></li>
+												<li><a href="https://www.open.go.kr/othicInfo/infoList/orginlInfoList.do"   rel="noopener noreferrer" target="_blank" title="새창열림" ><span>공개대상 정보의 원문공개</span></a></li>
+												<li><a href="https://www.open.go.kr/com/login/memberLogin.do"   rel="noopener noreferrer" target="_blank" title="새창열림" ><span>인터넷정보공개청구</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/gakhwa_ms/na/ntt/selectNttList.do?mi=31424&bbsId=15295"  ><span>학교행정서비스</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('31425', 'gakhwa_ms')" ><span>불법찬조금신고</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('31426', 'gakhwa_ms')" ><span>전자민원창구</span></a></li>
+									<li><a id="31427" href="#?mi=31427" data-cnnc-mi="31428" ><span>학교급식</span></a>
+										<div class="depth03">
+											<ul  class="group">
+												<li><a href="/gakhwa_ms/ad/fm/foodmenu/selectFoodMenuView.do?mi=31428"  ><span>이달의식단</span></a></li>
+												<li><a href="#check" onclick="menuAccessCheck('31429', 'gakhwa_ms')" ><span>급식정보</span></a></li>
+												<li><a href="#check" onclick="menuAccessCheck('31430', 'gakhwa_ms')" ><span>영양상담</span></a></li>
+												<li><a href="https://www.ekape.or.kr/kapecp/ui/kapecp/trust.jsp?searchKeyword=4098304400"   rel="noopener noreferrer" target="_blank" title="새창열림" ><span>축산물이력조회</span></a></li>
+												<li><a href="#check" onclick="menuAccessCheck('31432', 'gakhwa_ms')" ><span>급식건의함</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a id="31433" href="#?mi=31433" data-cnnc-mi="31434" ><span>클린센터</span></a>
+										<div class="depth03">
+											<ul  class="group">
+												<li><a href="#check" onclick="menuAccessCheck('31434', 'gakhwa_ms')" ><span>클린신고센터</span></a></li>
+												<li><a href="#check" onclick="menuAccessCheck('31435', 'gakhwa_ms')" ><span>안내자료</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="#check" onclick="menuAccessCheck('31436', 'gakhwa_ms')" ><span>산업안전보건 게시판</span></a></li>
+									<li><a href="/gakhwa_ms/na/ntt/selectNttList.do?mi=31437&bbsId=15304"  ><span>학생정현원 및 결원</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('31438', 'gakhwa_ms')" ><span>학교환경</span></a></li>
+								</ul>
+							</div>
+						</li>
+						<li><a href="/gakhwa_ms/cm/cntnts/cntntsView.do?mi=31441&cntntsId=6834" data-cnnc-mi="31441" ><span>혁신학교</span></a>
+							<div class="depth02">
+								<div class="titBox">
+									<strong>혁신학교</strong>
+									<p>메뉴를 클릭하시면 <br>해당 페이지로 이동합니다</p>
+								</div>
+								<ul class="group">
+									<li><a id="31440" href="#?mi=31440" data-cnnc-mi="31441" ><span>각화중혁신학교</span></a>
+										<div class="depth03">
+											<ul  class="group">
+												<li><a href="/gakhwa_ms/cm/cntnts/cntntsView.do?mi=31441&cntntsId=6834"  ><span>교육목표 구현체계</span></a></li>
+												<li><a href="/gakhwa_ms/cm/cntnts/cntntsView.do?mi=31442&cntntsId=6835"  ><span>노력중점</span></a></li>
+												<li><a href="/gakhwa_ms/cm/cntnts/cntntsView.do?mi=31444&cntntsId=6836"  ><span>중점사업</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="#check" onclick="menuAccessCheck('31446', 'gakhwa_ms')" ><span>자료실</span></a></li>
+								</ul>
+							</div>
+						</li>
+						<li><a href="#check" data-cnnc-mi="31448" ><span>열린마당</span></a>
+							<div class="depth02">
+								<div class="titBox">
+									<strong>열린마당</strong>
+									<p>메뉴를 클릭하시면 <br>해당 페이지로 이동합니다</p>
+								</div>
+								<ul class="group">
+									<li><a href="#check" onclick="menuAccessCheck('31448', 'gakhwa_ms')" ><span>열린게시판</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('31449', 'gakhwa_ms')" ><span>학생인권(학교폭력)신고센터</span></a></li>
+									<li><a href="https://www.gen.go.kr/sub/page.php?page_code=information_23_02"   rel="noopener noreferrer" target="_blank" title="새창열림" ><span>사이버 성고충 신고센터</span></a></li>
+								</ul>
+							</div>
+						</li>
+					</ul>
+				</div>
+				<!--END-->
+			</div>
+		</div>
+		<!-- //NAV : fullDown / oneDown / oneFull -->
+			
+		<div class="popFullmenu">
+			<div class="fullmenu_wrap">
+				<h2>전체메뉴</h2>
+				<div class="popUntil">
+					<ul class="user"></ul>
+					<ul class="util"></ul>
+				</div>
+				<div class="fullmenu_group"></div>
+				<a href="#" id="fullmenuClose" class="fullmenuClose"><span class="hid">사이트맵 비활성화</span><i class="xi-close" aria-hidden="true"></i></a>
+			</div>
+		</div>
+	</header>
+	<!-- //header -->
+
+
+			<!-- //헤더 -->
+
+			<!-- 컨테이너 -->
+			<div id="container">
+				<div class="naivgator-list"></div>
+				<div id="subVisual">
+					<!-- 서브비주얼 : 서브페이지 이미지(TAP_SM_SYS_MANAGE.SUB_IMG_ID) 미설정 시 출력하지 않음 -->
+					
+					<div class="visual-img">
+						<img src="/upload/gakhwa_ms/subImg/img_9b5387a7-a2a7-4f17-8781-b580eedc6621d58d4cac40775c195fe0.png" alt="">
+						<p class="tit">가정통신문</p>
+					</div>
+					
+					<!-- // 서브비주얼 -->
+
+					<div id="contNaviTop">
+						<div class="cont-navi">
+							
+
+
+				<aside id="snb">
+					<div class="snb_wrap">
+						<a href="/gakhwa_ms/main.do" class="home"><em class="hid">HOME</em></a>
+						<!--START-->
+						
+						<input type="hidden" id="leftCurrMi" value="31378">
+						<input type="hidden" id="tabBaseMi" value="31378">
+						<input type="hidden" id="tabUpperMi" value="">
+
+						
+						
+						
+						
+							<h2><span>학생/학부모마당</span></h2>
+							<nav class="snb_wrap">
+								<ul class='lnb'>
+									<li><a id="currMenuId31377" href="#check" onclick="menuAccessCheck('31377', 'gakhwa_ms')" ><span>학생·학부모 공지사항</span></a></li>
+									<li><a id="currMenuId31378" href="/gakhwa_ms/na/ntt/selectNttList.do?mi=31378&bbsId=15273"  ><span>가정통신문</span></a></li>
+									<li><a id="currMenuId31379" href="#check" onclick="menuAccessCheck('31379', 'gakhwa_ms')" ><span>학생회 게시판</span></a></li>
+									<li><a id="currMenuId31380" href="#check" onclick="menuAccessCheck('31380', 'gakhwa_ms')" ><span>보건교실</span></a></li>
+									<li><a id="currMenuId31381" href="#?mi=31381" onclick="menuAccessCheck('31381', 'gakhwa_ms')" ><span> 진로진학정보</span></a>
+										<ul class='subLnb'>
+											<li><a id="currMenuId31383" href="https://jinhak.gen.go.kr/"   rel="noopener noreferrer" target="_blank"  title="새창열림" ><span>광주시교육청진학정보센터</span></a></li>
+											<li><a id="currMenuId31382" href="#check" onclick="menuAccessCheck('31382', 'gakhwa_ms')" ><span>게시판</span></a></li>
+											<li><a id="currMenuId31384" href="https://www.work24.go.kr/cm/main.do"   rel="noopener noreferrer" target="_blank"  title="새창열림" ><span>노동부 워크넷</span></a></li>
+											<li><a id="currMenuId31385" href="https://www.career.go.kr/cloud/w/main/home"   rel="noopener noreferrer" target="_blank"  title="새창열림" ><span>커리어넷</span></a></li>
+										</ul>
+									<li><a id="currMenuId31386" href="#check" onclick="menuAccessCheck('31386', 'gakhwa_ms')" ><span>학생동아리활동 공지사항</span></a></li>
+									<li><a id="currMenuId31387" href="#?mi=31387" onclick="menuAccessCheck('31387', 'gakhwa_ms')" ><span>독서생활</span></a>
+										<ul class='subLnb'>
+											<li><a id="currMenuId31389" href="https://read365.edunet.net/"   rel="noopener noreferrer" target="_blank"  title="새창열림" ><span>전자도서관</span></a></li>
+											<li><a id="currMenuId31388" href="#check" onclick="menuAccessCheck('31388', 'gakhwa_ms')" ><span>독서게시판</span></a></li>
+											<li><a id="currMenuId31390" href="#check" onclick="menuAccessCheck('31390', 'gakhwa_ms')" ><span>학부모독서회</span></a></li>
+										</ul>
+									<li><a id="currMenuId31391" href="#check" onclick="menuAccessCheck('31391', 'gakhwa_ms')" ><span>Wee class 상담</span></a></li>
+									<li><a id="currMenuId31392" href="#check" onclick="menuAccessCheck('31392', 'gakhwa_ms')" ><span>학부모상담 사전예약신청</span></a></li>
+									<li><a id="currMenuId31393" href="https://hakbumo.jge.go.kr/"   rel="noopener noreferrer" target="_blank"  title="새창열림" ><span>광주학부모지원센터</span></a></li>
+									<li><a id="currMenuId31394" href="#check" onclick="menuAccessCheck('31394', 'gakhwa_ms')" ><span>방과후학교</span></a></li>
+									<li><a id="currMenuId32877" href="/gakhwa_ms/el/exprn/selectExprnView.do?mi=32877"  ><span>교외체험학습 신청</span></a></li>
+								</ul>
+							</nav>
+						
+						
+						
+						
+						
+						<!--END-->
+					</div>
+				</aside>
+								
+				 <!-- 공통 Sns -->
+							
+				<script>
+					// 미들메뉴 활성화 시키기
+					$(document).ready(function(){
+						var menuLevel = "2";
+						var currMenuId = "";
+						if (menuLevel < 4) {
+							currMenuId = "31378";
+						} else {
+							currMenuId = "31378";
+						}
+						
+						if (currMenuId != "") {
+							if (menuLevel > 0) { // 1,2,3,4,5
+								$("#currMenuId" + currMenuId).addClass("active");
+								$("#che" + currMenuId).removeAttr('onclick');
+								if (menuLevel > 1) { // 2,3,4,5
+									$("#currMenuId" + currMenuId).parent().parent().addClass("active");
+									$("#che" + currMenuId).removeAttr('onclick');
+									if (menuLevel > 2) { // 3,4,5 (4,5는 3레벨 취급)
+										$("#currMenuId" + currMenuId).parent().parent().parent().parent().addClass("active");
+										$("#che" + currMenuId).removeAttr('onclick');
+									}
+								}
+							}
+							snb(); // active 되어있는 메뉴를 중심으로 select 생성 (/js/common/common.js)
+						}
+					});
+				</script>
+
+
+						</div>
+					</div>
+				</div>
+
+				<div class="qfAnchor">
+	                <div class="qfWrap">
+	                    
+
+
+			<!-- 퀵메뉴 -->
+			
+			
+			<!-- //퀵메뉴 -->
+
+						<!-- 바로가기 (사이트별, 없으면 무시) -->
+	                    
+						<!-- //바로가기 -->
+	                </div>
+	            </div>
+
+				<div class="sub_content">
+					<!-- 서브 영역 -->
+					<section id="subContent">
+						<div class="subContent_body">
+							<div class="title_area">
+								
+
+
+
+
+
+
+
+
+
+<h3 id="pageTitle">가정통신문</h3>
+								
+
+
+<script src="//developers.kakao.com/sdk/js/kakao.min.js"></script>
+<!-- 240304 -->
+<div class="snsBox">
+	
+	<button type="button" class="btnShare"><i class="ri-share-line"></i><span class="hid">공유</span></button>
+	<div class="sns_more">
+		<button type="button" class="btnFbook" title="페이스북 새창 열림" onclick="goSns('fbook');"><i class="ri-facebook-fill" aria-hidden="true"></i></button>
+		<button type="button" class="btnTwt" title="트위터 새창 열림" onclick="goSns('twt');"><i class="ri-twitter-x-line"></i></button>
+		<button type="button" class="btnkks" title="카카오톡 새창 열림" onclick="goSns('kkot');"><i class="ri-kakao-talk-line"></i></button>
+	</div>
+	<button type="button" class="btnPrint"><i class="ri-printer-line"></i><span class="hid">인쇄</span></button>
+	<button type="button" class="btnUrlCopy"><i class="ri-file-copy-line"></i><span class="hid">복사</span></button>
+	<button type="button" class="btnQr"><i class="ri-qr-code-line"></i><span class="hid">QR코드</span></button>
+</div>
+<!-- //240304 -->
+
+<script>
+  
+//게시물 공유
+function goSns(shareTy){ 
+	var htmlTitle = '각화중학교';
+	var title = ''; // 메뉴타이틀의 경우 스크립트 추가되어 오류  ;
+	var menuTitle = '가정통신문';
+	var mi = '31378';
+	var _br2 = encodeURIComponent('\n'); 
+	var linkUrl = location.href;
+	
+ 	var KakaoInitYN = 'N';
+	
+	if(linkUrl.indexOf('?') > -1) {
+		if(linkUrl.indexOf('mi=') < 0) {
+			linkUrl = linkUrl + '&mi=' +mi;
+		}
+	} else {
+		if(linkUrl.indexOf('mi=') < 0) {
+			linkUrl = linkUrl + '?mi=' +mi;
+		}
+	}
+	
+	linkUrl = encodeURIComponent(linkUrl);
+	
+	if(menuTitle != '메뉴명없음') {
+		title = htmlTitle + ' : ' + menuTitle;
+	} else {
+		title = htmlTitle;
+	}
+	
+	title = encodeURIComponent(title);
+
+	if(shareTy == "fbook") {
+		window.open('https://www.facebook.com/sharer/sharer.php?u='+ linkUrl, 'facebook', 'width=626,height=436');
+	} else if(shareTy == "twt") {
+		window.open('https://twitter.com/intent/tweet?url='+ linkUrl + '&text=' + title, 'twitter', 'width=626,height=436');
+	} else if(shareTy == "kkot") {
+		
+			if(KakaoInitYN == 'N'){
+				/*kakao developer에 어플리케이션 등록 후 키 변경  필요*/
+				Kakao.init('9bbf5a469eeaa1a5a390c4bdfd055b4d');
+ 				KakaoInitYN = 'Y';
+			}
+			
+			var description = '#전남광주통합특별시교육청';
+			//var description = '#'+$('.header h1 a').attr('title');
+			var title = $('.title').text();
+			
+			if(title == "") {
+				title = document.title;
+			}
+			
+			Kakao.Link.sendDefault({
+				objectType: 'feed',
+				content: {
+					title: title, //제목
+					description: description, // 로고 title 값(sysNM), 설명
+					imageUrl: '/images/com/goedu.gif', //이미지URL
+					link: {
+						mobileWebUrl: location.href, //공유할 URL
+						webUrl: location.href //공유할 URL
+					}
+				},
+				/* social: {
+					likeCount: 286,
+					commentCount: 45,
+					sharedCount: 845
+				}, */
+				buttons: [
+				  	{
+				  		title: '자세히보기',
+				  		link: {
+				  			mobileWebUrl: location.href,
+				  			webUrl: location.href
+				  		}
+				  	}
+				  	/*, {
+				  		title: '링크 보기',
+				  		link: {
+				  			mobileWebUrl: linkUrl,
+				  			webUrl: linkUrl
+				  		}
+				  	} */
+				 ]
+		    });
+			
+	} else if(shareTy == "kkots") {
+		window.open('https://story.kakao.com/s/share?url='+ linkUrl + '&text=' + title, 'kakaostory', 'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=400,width=600');
+	} else if(shareTy == "band") {
+		window.open('http://band.us/plugin/share?body='+ title + _br2 + linkUrl + '&route=' + linkUrl, 'band', 'width=410, height=540, resizable=no');
+	} else if(shareTy == "blog") {
+		window.open('https://share.naver.com/web/shareView.nhn?url='+ linkUrl + '&title='+title, 'blog', 'width=410, height=540, resizable=no');
+	}
+}
+</script>
+							</div>
+							<div>
+								<!-- contents -->
+								
+
+
+
+<div>
+	<!--START-->
+	
+	<!-- 31443 UPPER TAB START-->
+	
+	<!-- 31443 UPPER TAB END-->
+
+    <!--END-->
+</div>
+
+
+								
+
+
+
+
+<script src="/js/calendar.js"></script>
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<!-- 점검이력 목록시 필요함 -->
+<link href="/css/com/jquery/jquery-confirm.min.css" rel="stylesheet">
+<script src="/js/jquery-confirm.min.js"></script>
+<!-- 점검이력 목록시 필요함 -->
+<!-- popover 사용 -->
+<script src="/js/ap/hc/bootstrap.min.js"></script>
+<!-- popover 사용 -->
+
+
+
+
+
+
+	
+	
+
+
+<!-- 게시판 상단 정보 -->
+
+<!-- //게시판 상단 정보 -->
+
+<!-- 머리글 -->
+
+
+
+		
+		
+		
+		
+		
+		
+		
+		
+		<div class="box-st info intro">
+			
+			
+			<p class="ico" data-ico="ico-box-b8" aria-hidden="true"></p>
+			<div class="inner">
+				<h4 class="tit-st">확인사항</h4>
+			
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<ul class="bu-st1 list">
+			
+				
+				
+				
+					<li>게시되는 글의 본문이나 첨부파일에 <span class="f_weightB txt-dgr">개인정보(주민등록번호, 휴대폰번호, 주소, 은행계좌번호, 신용카드번호 등 개인을 식별할 수 있는 모든 정보)를 포함시키지 않도록 주의</span>하시기 바랍니다.</li>
+					<li><span class="f_weightB txt-dgr">개인정보가 게시되어 노출 될 경우 해당 게시물 작성자가 관련 법령에 따라 처분</span>을 받을 수 있으니 유의하시기 바랍니다.</li>
+					<li>게시글에 이미지 삽입 시 [상세 내용]을 “그림설명”에 입력해야 합니다.<span class="f_weightB txt-dgr">(장애인차별금지법에 따른 웹접근성 준수)</span></li>
+					<li>외부 동영상 탑재 시 콘텐츠(음성정보 등)에 대한 대체 수단(자막삽입 또는 본문설명)이 제공되어야 합니다.</li>
+					<li>저작권자의 허락없이 제작물(사진,그림,영상,폰트 등)을 올릴경우 저작권법에 의하여 처벌 받을 수 있으니 유의하시기 바랍니다.</li>
+					
+				
+			
+			</ul>
+			
+			
+		
+			</div>
+		
+		</div>
+		
+		<br/>
+		
+<!-- //머리글 -->
+
+<!-- 게시판 상단 -->
+	<form name="srchForm" id="srchForm" method="post">
+		<input type="hidden" name="sysId" value="gakhwa_ms"/>
+		<input type="hidden" name="currPage" value=""/>
+		<input type="hidden" name="bbsId"  value="15273" id="bbsId"/>
+		<input type="hidden" name="nttSn"  value="" id="nttSn"/>
+		<input type="hidden" name="mi"  value="31378" id="mi"/>
+		<input type="hidden" name="selectType" id="selectType"  value="" />
+		<input type="hidden" name="bbsAdit" value="[]"/>
+		<input type="hidden" name="registNttUseAt" value=""/>
+		<input type="hidden" name="chckTy" value="B"/>
+	
+		
+		
+		<div class="bbs-srch">
+			<fieldset class="type-box">
+				<legend>게시물 검색</legend>
+				<div class="srch-list">
+					<div class="select-box">
+						<select name="schBase" id="schBase" title="조회 기준 선택">
+							<option value="" selected>조회 기준 선택</option>
+							<option value="NO" >안내장 번호</option>
+							<option value="DATE" >등록일</option>
+						</select>
+					</div>
+					<input type="text" name="schNoFrom" id="schNoFrom" class="schNo" title="시작 번호" placeholder="시작 번호" maxlength="9" inputmode="numeric" value="" disabled >
+					<input type="text" name="schNoTo" id="schNoTo" class="schNo" title="끝 번호" placeholder="끝 번호" maxlength="9" inputmode="numeric" value="" disabled >
+					<span class="date-box schDt" style="display:none;">
+						<input type="text" name="schDtFrom" id="schDtFrom" title="시작일" placeholder="시작일" readonly value="">
+						<i class="ri-calendar-line" aria-hidden="true"></i>
+					</span>
+					<span class="date-box schDt" style="display:none;">
+						<input type="text" name="schDtTo" id="schDtTo" title="종료일" placeholder="종료일" readonly value="">
+						<i class="ri-calendar-line" aria-hidden="true"></i>
+					</span>
+					<div class="select-box">
+						<select name="listCo" title="한페이지당 게시물 갯수" >
+							<option value="10" selected>10건</option>
+							<option value="20" >20건</option>
+							<option value="30" >30건</option>
+							<option value="40" >40건</option>
+							<option value="50" >50건</option>
+						</select>
+					</div>
+				</div>
+				<div>
+					<div class="select-box">
+						<select name="schYear" title="연도 선택">
+							<option value="ALL" selected>전체학년도</option>
+							
+								
+								<option value="2026" >2026학년도</option>
+							
+								
+								<option value="2025" >2025학년도</option>
+							
+								
+								<option value="2024" >2024학년도</option>
+							
+								
+								<option value="2023" >2023학년도</option>
+							
+								
+								<option value="2022" >2022학년도</option>
+							
+								
+								<option value="2021" >2021학년도</option>
+							
+								
+								<option value="2020" >2020학년도</option>
+							
+								
+								<option value="2019" >2019학년도</option>
+							
+								
+								<option value="2018" >2018학년도</option>
+							
+								
+								<option value="2017" >2017학년도</option>
+							
+								
+								<option value="2016" >2016학년도</option>
+							
+						</select>
+					</div>
+					<div class="select-box">
+						<select name="schAtrz" title="결재 여부 선택">
+							<option value="" selected>결재 여부 선택</option>
+							<option value="Y" >결재</option>
+							<option value="N" >미결재</option>
+						</select>
+					</div>
+					<div class="select-box">
+						<select name="searchType" title="검색 항목 선택">
+							<option value="all"  >제목+내용</option>
+							<option value="sj"    >제목</option>
+							<option value="cn"    >내용</option>
+							<option value="nm"    >작성자</option>
+							<option value="no"    >안내장번호</option>
+						</select>
+					</div>
+					<input name="searchValue" id="searchValue" title="검색어" placeholder="검색어를 입력하세요." type="text" value=''>
+					<button  title="검색" class="btn-search" onClick="javascript:searchEvent()">검색</button>
+				</div>
+			</fieldset>
+		</div>
+		
+		
+		
+
+		
+		
+		<div class="bbs-info bar">
+			<div class="page-total">
+				
+
+
+
+
+				<a href="javascript:rssFeed('gakhwa_ms','31378','15273','HCNOTIE');" class="rss_btn" title="RSS 주소 복사">
+					<img src="/images/co/na/icon_rss.png" alt="RSS 피드">
+				</a>
+				<p class="total">전체게시글 <strong>748</strong>건</p>
+				<p class="page">현재페이지 <strong>1</strong>/75</p>
+				
+
+
+
+
+			</div>
+			
+		</div>
+		
+		
+		
+	</form>
+	<!-- //게시판 검색 -->
+
+<!-- //게시판 상단 -->
+
+<!-- 게시판 리스트 -->
+<div class="bbs-list">
+	<table>
+		<caption>
+			<span>
+				
+					
+						가정통신문의 게시물 번호, 제목, 작성자, 등록일, 조회수 정보를 확인할 수 있습니다.
+					
+					
+				
+			</span>
+		</caption>
+		
+		
+			
+			<colgroup>
+			
+				<col style="width:5%;" class="mNone">
+				<col style="width:22%;">
+				
+				<col style="width:auto;">
+				<col style="width:11%;">
+				<col style="width:10%;">
+				
+				<col style="width:7%;">
+				 
+					
+				
+			</colgroup>
+			<thead>
+				<tr>
+				
+					<th scope="col" class="mNone">번호</th>
+					<th scope="col">안내장번호</th>
+					
+					<th scope="col">제목</th>
+					<th scope="col">작성자</th>
+					<th scope="col">등록일</th>
+					
+					<th scope="col">조회수</th>
+					 
+						
+					
+				</tr>
+			</thead>
+			<tbody>
+				
+				
+				
+					<tr>
+					
+						<td class="mNone">748</td>
+						<td data-label="안내장번호">각화중-2026-102</td>
+					
+						<td class="bbs_tit">
+							<a href="javascript:" data-id="1127880" class="nttInfoBtn">
+								
+								
+								
+								
+								
+								
+								
+								<span class="tit">신규 학교누리집 구축에 따른 회원계정 정비 안내</span>
+								
+								
+								
+								
+							</a>
+						</td>
+						<td data-label="작성자">
+							
+							<!-- authorAt 관리자 권한이 있을 시 Y값이 들어간다. 본인글이거나 관리자일 경우 작성자가 보이도록 수정 -->
+							
+								
+								
+									운**
+								
+							
+						</td>
+						<td data-label="등록일">
+							
+							
+							2026.11.26
+						</td>
+						
+						<td data-label="조회수">
+							
+							0
+						</td>
+						
+							
+						
+					</tr>
+					
+				
+					<tr>
+					
+						<td class="mNone">747</td>
+						<td data-label="안내장번호">각화중-2026-101</td>
+					
+						<td class="bbs_tit">
+							<a href="javascript:" data-id="1127879" class="nttInfoBtn">
+								
+								
+								
+								
+								
+								
+								
+								<span class="tit">스마트기기 활용 시험 부정행위 방지를 위한 시험 관리 강화 및 처리 기준 안내</span>
+								
+								
+								
+								
+							</a>
+						</td>
+						<td data-label="작성자">
+							
+							<!-- authorAt 관리자 권한이 있을 시 Y값이 들어간다. 본인글이거나 관리자일 경우 작성자가 보이도록 수정 -->
+							
+								
+								
+									운**
+								
+							
+						</td>
+						<td data-label="등록일">
+							
+							
+							2026.11.25
+						</td>
+						
+						<td data-label="조회수">
+							
+							0
+						</td>
+						
+							
+						
+					</tr>
+					
+				
+					<tr>
+					
+						<td class="mNone">746</td>
+						<td data-label="안내장번호">각화중-2026-100</td>
+					
+						<td class="bbs_tit">
+							<a href="javascript:" data-id="1127878" class="nttInfoBtn">
+								
+								
+								
+								
+								
+								
+								
+								<span class="tit">질문하는 학교 선도학교 설문 참여 안내</span>
+								
+								
+								
+								
+							</a>
+						</td>
+						<td data-label="작성자">
+							
+							<!-- authorAt 관리자 권한이 있을 시 Y값이 들어간다. 본인글이거나 관리자일 경우 작성자가 보이도록 수정 -->
+							
+								
+								
+									운**
+								
+							
+						</td>
+						<td data-label="등록일">
+							
+							
+							2026.11.13
+						</td>
+						
+						<td data-label="조회수">
+							
+							0
+						</td>
+						
+							
+						
+					</tr>
+					
+				
+					<tr>
+					
+						<td class="mNone">745</td>
+						<td data-label="안내장번호">각화중-2026-099</td>
+					
+						<td class="bbs_tit">
+							<a href="javascript:" data-id="1127877" class="nttInfoBtn">
+								
+								
+								
+								
+								
+								
+								
+								<span class="tit">가정통신문(2026학년도 2학기 1, 2학년 2차 정기시험 안내)</span>
+								
+								
+								
+								
+							</a>
+						</td>
+						<td data-label="작성자">
+							
+							<!-- authorAt 관리자 권한이 있을 시 Y값이 들어간다. 본인글이거나 관리자일 경우 작성자가 보이도록 수정 -->
+							
+								
+								
+									운**
+								
+							
+						</td>
+						<td data-label="등록일">
+							
+							
+							2026.11.05
+						</td>
+						
+						<td data-label="조회수">
+							
+							1
+						</td>
+						
+							
+						
+					</tr>
+					
+				
+					<tr>
+					
+						<td class="mNone">744</td>
+						<td data-label="안내장번호">각화중-2026-098</td>
+					
+						<td class="bbs_tit">
+							<a href="javascript:" data-id="1127876" class="nttInfoBtn">
+								
+								
+								
+								
+								
+								
+								
+								<span class="tit">가정통신문(2026학년도 2학기 3학년 2차 정기시험 안내)</span>
+								
+								
+								
+								
+							</a>
+						</td>
+						<td data-label="작성자">
+							
+							<!-- authorAt 관리자 권한이 있을 시 Y값이 들어간다. 본인글이거나 관리자일 경우 작성자가 보이도록 수정 -->
+							
+								
+								
+									운**
+								
+							
+						</td>
+						<td data-label="등록일">
+							
+							
+							2026.11.05
+						</td>
+						
+						<td data-label="조회수">
+							
+							0
+						</td>
+						
+							
+						
+					</tr>
+					
+				
+					<tr>
+					
+						<td class="mNone">743</td>
+						<td data-label="안내장번호">각화중-2026-097</td>
+					
+						<td class="bbs_tit">
+							<a href="javascript:" data-id="1127875" class="nttInfoBtn">
+								
+								
+								
+								
+								
+								
+								
+								<span class="tit">동부Wee센터 위(Wee)로하는 가족교육 ‘사춘기 자녀 이해하기’ 안내</span>
+								
+								
+								
+								
+							</a>
+						</td>
+						<td data-label="작성자">
+							
+							<!-- authorAt 관리자 권한이 있을 시 Y값이 들어간다. 본인글이거나 관리자일 경우 작성자가 보이도록 수정 -->
+							
+								
+								
+									운**
+								
+							
+						</td>
+						<td data-label="등록일">
+							
+							
+							2026.11.03
+						</td>
+						
+						<td data-label="조회수">
+							
+							0
+						</td>
+						
+							
+						
+					</tr>
+					
+				
+					<tr>
+					
+						<td class="mNone">742</td>
+						<td data-label="안내장번호">각화중-2026-096</td>
+					
+						<td class="bbs_tit">
+							<a href="javascript:" data-id="1127874" class="nttInfoBtn">
+								
+								
+								
+								
+								
+								
+								
+								<span class="tit">2026 수학 자신감 회복을 위한  전환기 맞춤형 특강 안내</span>
+								
+								
+								
+								
+							</a>
+						</td>
+						<td data-label="작성자">
+							
+							<!-- authorAt 관리자 권한이 있을 시 Y값이 들어간다. 본인글이거나 관리자일 경우 작성자가 보이도록 수정 -->
+							
+								
+								
+									운**
+								
+							
+						</td>
+						<td data-label="등록일">
+							
+							
+							2026.10.28
+						</td>
+						
+						<td data-label="조회수">
+							
+							0
+						</td>
+						
+							
+						
+					</tr>
+					
+				
+					<tr>
+					
+						<td class="mNone">741</td>
+						<td data-label="안내장번호">각화중-2026-095</td>
+					
+						<td class="bbs_tit">
+							<a href="javascript:" data-id="1127873" class="nttInfoBtn">
+								
+								
+								
+								
+								
+								
+								
+								<span class="tit">2026학년도 학생교육비‘꿈드리미’지원 관련  설문조사 참여 안내</span>
+								
+								
+								
+								
+							</a>
+						</td>
+						<td data-label="작성자">
+							
+							<!-- authorAt 관리자 권한이 있을 시 Y값이 들어간다. 본인글이거나 관리자일 경우 작성자가 보이도록 수정 -->
+							
+								
+								
+									운**
+								
+							
+						</td>
+						<td data-label="등록일">
+							
+							
+							2026.10.27
+						</td>
+						
+						<td data-label="조회수">
+							
+							0
+						</td>
+						
+							
+						
+					</tr>
+					
+				
+					<tr>
+					
+						<td class="mNone">740</td>
+						<td data-label="안내장번호">각화중-2026-094</td>
+					
+						<td class="bbs_tit">
+							<a href="javascript:" data-id="1127872" class="nttInfoBtn">
+								
+								
+								
+								
+								
+								
+								
+								<span class="tit">2026 초‧중학생을 위한 진로캠프 드림포유(Dream4U) 신청 안내장</span>
+								
+								
+								
+								
+							</a>
+						</td>
+						<td data-label="작성자">
+							
+							<!-- authorAt 관리자 권한이 있을 시 Y값이 들어간다. 본인글이거나 관리자일 경우 작성자가 보이도록 수정 -->
+							
+								
+								
+									운**
+								
+							
+						</td>
+						<td data-label="등록일">
+							
+							
+							2026.10.20
+						</td>
+						
+						<td data-label="조회수">
+							
+							0
+						</td>
+						
+							
+						
+					</tr>
+					
+				
+					<tr>
+					
+						<td class="mNone">739</td>
+						<td data-label="안내장번호">각화중-2026-093</td>
+					
+						<td class="bbs_tit">
+							<a href="javascript:" data-id="1127871" class="nttInfoBtn">
+								
+								
+								
+								
+								
+								
+								
+								<span class="tit">2026년 11월 학부모 교육 안내</span>
+								
+								
+								
+								
+							</a>
+						</td>
+						<td data-label="작성자">
+							
+							<!-- authorAt 관리자 권한이 있을 시 Y값이 들어간다. 본인글이거나 관리자일 경우 작성자가 보이도록 수정 -->
+							
+								
+								
+									운**
+								
+							
+						</td>
+						<td data-label="등록일">
+							
+							
+							2026.10.15
+						</td>
+						
+						<td data-label="조회수">
+							
+							0
+						</td>
+						
+							
+						
+					</tr>
+					
+				
+				
+			</tbody>
+		
+		
+	</table>
+</div>
+<!-- //게시판 리스트 -->
+
+<!-- 페이징 -->
+
+
+
+	
+	<form name="pagingForm" id="pagingForm" action="/gakhwa_ms/na/ntt/selectNttList.do" method="post">
+		<input type="hidden" name="currPage" value="1" />
+		
+			<input type="hidden" name="replyAt" value="N" />
+		
+			<input type="hidden" name="atrzViewAll" value="N" />
+		
+			<input type="hidden" name="sysId" value="gakhwa_ms" />
+		
+			<input type="hidden" name="ownAnnymtyUseAt" value="Y" />
+		
+			<input type="hidden" name="HCNotieAuth" value="N" />
+		
+			<input type="hidden" name="schYear" value="ALL" />
+		
+			<input type="hidden" name="bbsTy" value="HCNOTIE" />
+		
+			<input type="hidden" name="annymtyUseAt" value="Y" />
+		
+			<input type="hidden" name="ownBbsAuthYN" value="N" />
+		
+			<input type="hidden" name="newHour" value="24" />
+		
+			<input type="hidden" name="langAt" value="N" />
+		
+			<input type="hidden" name="noticeAt" value="N" />
+		
+			<input type="hidden" name="ownConfmUseAt" value="N" />
+		
+			<input type="hidden" name="mi" value="31378" />
+		
+			<input type="hidden" name="instGrdNm" value="mskul" />
+		
+			<input type="hidden" name="listUseAt" value="Y" />
+		
+			<input type="hidden" name="excpClsdrMberId" value="N" />
+		
+			<input type="hidden" name="manageAt" value="N" />
+		
+			<input type="hidden" name="confmUseAt" value="N" />
+		
+			<input type="hidden" name="ownBbsId" value="15273" />
+		
+			<input type="hidden" name="regionEnabled" value="false" />
+		
+			<input type="hidden" name="schoolBranchAt" value="Y" />
+		
+			<input type="hidden" name="maxSn" value="10" />
+		
+			<input type="hidden" name="ownManageAt" value="N" />
+		
+			<input type="hidden" name="useAt" value="Y" />
+		
+			<input type="hidden" name="minSn" value="0" />
+		
+			<input type="hidden" name="bbsId" value="15814" />
+		
+		<div class="bbs_pagerA">
+			
+				
+					
+					
+					
+						<a href="javascript:" class="bbs_arr pgeL2">첫 페이지</a>
+					
+				
+			
+				
+					
+						<strong class="bbs_pge_num" title="현재페이지">1</strong>
+					
+					
+					
+				
+			
+				
+					
+					
+						<a href="javascript:" onclick="goPaging(2)" class="bbs_pge_num">2</a>
+					
+					
+				
+			
+				
+					
+					
+						<a href="javascript:" onclick="goPaging(3)" class="bbs_pge_num">3</a>
+					
+					
+				
+			
+				
+					
+					
+						<a href="javascript:" onclick="goPaging(4)" class="bbs_pge_num">4</a>
+					
+					
+				
+			
+				
+					
+					
+						<a href="javascript:" onclick="goPaging(5)" class="bbs_pge_num">5</a>
+					
+					
+				
+			
+				
+					
+					
+						<a href="javascript:" onclick="goPaging(6)" class="bbs_pge_num">6</a>
+					
+					
+				
+			
+				
+					
+					
+						<a href="javascript:" onclick="goPaging(7)" class="bbs_pge_num">7</a>
+					
+					
+				
+			
+				
+					
+					
+						<a href="javascript:" onclick="goPaging(8)" class="bbs_pge_num">8</a>
+					
+					
+				
+			
+				
+					
+					
+						<a href="javascript:" onclick="goPaging(9)" class="bbs_pge_num">9</a>
+					
+					
+				
+			
+				
+					
+					
+						<a href="javascript:" onclick="goPaging(10)" class="bbs_pge_num">10</a>
+					
+					
+				
+			
+				
+					
+					
+						<a href="javascript:" onclick="goPaging(11)" class="bbs_arr w_paging pgeR1">다음 페이지</a>
+					
+					
+				
+			
+				
+					
+					
+						<a href="javascript:" onclick="goPaging(2)" class="bbs_arr m_paging pgeR1">다음 페이지</a>
+					
+					
+				
+			
+				
+					
+					
+						<a href="javascript:" onclick="goPaging(75)" class="bbs_arr pgeR2">끝 페이지</a>
+					
+					
+				
+			
+		</div>
+	</form>
+	
+	<script>
+		function goPaging(pageSn){
+			var f=document.forms['pagingForm'];
+			f['currPage'].value=pageSn;
+			HTMLFormElement.prototype.submit.call(f);
+		}
+	</script>
+
+
+
+
+
+
+<!-- //페이징 -->
+
+<!-- 버튼 -->
+
+	<div class="btns ar mgt20">
+		
+		
+			<a href="javascript:" data-id = '15273' title="글쓰기" class="btn-st pri insertNttPage">글쓰기</a>
+		
+		
+	</div>
+
+<!-- //버튼 -->
+
+<script>
+
+	$(document).ready(function(){
+		$("#checkAll").prop("checked",false);
+	});
+	
+	$(document).on('click', '#checkAll', function(){
+		if($("#checkAll").prop("checked")){
+			$("input[name='check_nttSn']").prop("checked",true);
+		}else{
+			$("input[name='check_nttSn']").prop("checked",false);
+		}
+	});
+
+	function nttDelete(){
+		var check = $("input[name='check_nttSn']:checked").length;
+	
+		if(check < 1){
+			alert("먼저 삭제할 게시물을 선택하여 주십시오.");
+		}else{
+			var nttSnList = new Array();
+			$("input[name='check_nttSn']:checked").each(function(){
+				var data = new Object();
+				data.nttSn = $(this).val();
+				nttSnList.push(data);
+			});
+			var jsonData = JSON.stringify(nttSnList);
+			
+			
+			$.ajax({
+				type : "POST",
+				url : "/gakhwa_ms/na/ntt/deleteNttInfoInput.do",
+				success : function(data) {
+					(typeof openDeleteReasonModal === 'function' ? openDeleteReasonModal : $.confirm)({
+						title : '<h3 class="tit01">삭제사유</h3>',                                  
+						boxWidth : '40%',
+						useBootstrap : false,
+						content : data,
+		 				buttons : {
+		 					formSubmit : {
+								text : '삭제',
+								btnClass : 'btn-blue',
+								action : function () {
+									var delInfoInput = $("input[name='delInfoInput']").val();
+									
+									if(delInfoInput == '') {
+										if (!confirm("삭제 사유 없이 삭제하시겠습니까?")) {
+											return false;
+										}	
+									} else {
+										if (!confirm("등록한 삭제 사유로 삭제하시겠습니까?")) {
+											return false;
+										}	
+									}
+									
+									$.ajax({
+										type : "POST",
+										url : "/gakhwa_ms/na/ntt/deleteNttInfo.do",
+										dataType : 'json',
+										data : {
+											deleteType : 'list',
+											nttSnList : jsonData,
+											bbsId : '15273',
+											bbsPrpos : 'HOMEPAGE',
+											delInfo : delInfoInput
+										},
+										success : function(data){
+											if(data.resultAt == 'X') {
+												alert('삭제 권한이 없습니다.');
+											} else if(data.resultAt == 'E') {
+												alert('올바르지 않은 접근입니다.');
+											} else {
+												alert('게시물이 삭제되었습니다.');
+												$("input[name=mi]").remove();
+												$("input[name=bbsId]").remove();
+									 			$("#srchForm").attr('action', "/gakhwa_ms/na/ntt/selectNttList.do?mi=31378&bbsId=15273").submit();
+											}
+										},
+										error : function(data){
+											alert("통신에 오류가 있습니다 관리자에게 문의바랍니다.");
+										}
+									});
+						        }
+							}
+							,close : {
+								text: '닫기',
+								btnClass: 'btn-dark popClose'
+							}
+						},
+					})
+				},
+				error : function(data) {
+					alert("오류가 발생하였습니다.\n관리자에게 문의하세요.");
+				}
+			});
+		}
+	}
+
+	// 검색
+	// 가정통신문 검색 개편 : 입력 확인(기간·번호 범위). 문제가 있으면 알림을 띄우고 false
+	function hcSearchValid() {
+		// 가정통신문 검색 개편 : 안내장 번호 범위는 시작 번호가 끝 번호보다 클 수 없다 (003 과 3 은 같은 값)
+		if ($("#schBase").val() == "NO" && $("#schNoFrom").val() != "" && $("#schNoTo").val() != "" && parseInt($("#schNoFrom").val(), 10) > parseInt($("#schNoTo").val(), 10)) {
+			alert("시작 번호가 끝 번호보다 클 수 없습니다.");
+			return false;
+		}
+		// 가정통신문 검색 개편 : 등록일 기간은 시작일이 종료일보다 늦을 수 없다
+		if ($("#schBase").val() == "DATE" && $("#schDtFrom").val() != "" && $("#schDtTo").val() != "" && $("#schDtFrom").val() > $("#schDtTo").val()) {
+			alert("시작일이 종료일보다 늦을 수 없습니다.");
+			return false;
+		}
+		return true;
+	}
+
+	function searchEvent() {
+		if (!hcSearchValid()) {
+			return;
+		}
+		$("#srchForm input[name=currPage]").val(1);
+	    $("#srchForm").attr('action', "/gakhwa_ms/na/ntt/selectNttList.do").submit();
+	}
+
+ 	$(function(){
+
+ 		// 가정통신문 검색 개편(1단계 골격) : 조회 기준(안내장 번호/등록일)에 따라 입력칸을 전환한다 (검색 조건 적용은 다음 단계)
+ 		if ($('#schBase').length) {
+ 			var setSchBase = function (clear) {
+ 				var base = $('#schBase').val();
+ 				var isDate = (base == 'DATE');
+ 				$('.schNo').toggle(!isDate).prop('disabled', base != 'NO');
+ 				$('.schDt').toggle(isDate);
+ 				if (clear) {
+ 					if (isDate) { $('.schNo').val(''); } else { $('.schDt input').val(''); }
+ 				}
+ 			};
+ 			$('#schBase').on('change', function () { setSchBase(true); });
+ 			setSchBase(false);
+
+ 			// 번호는 숫자만
+ 			$('.schNo').on('input', function () { this.value = this.value.replace(/[^0-9]/g, ''); });
+
+ 			if ($.fn.datepicker) {
+ 				$('.schDt input').datepicker({
+ 					dateFormat: 'yy/mm/dd',
+ 					prevText: '이전 달',
+ 					nextText: '다음 달',
+ 					yearRange: 'c-100:c+10',
+ 					monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+ 					monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+ 					dayNames: ['일','월','화','수','목','금','토'],
+ 					dayNamesShort: ['일','월','화','수','목','금','토'],
+ 					dayNamesMin: ['일','월','화','수','목','금','토'],
+ 					showMonthAfterYear: true,
+ 					changeMonth: true,
+ 					changeYear: true
+ 				});
+ 			}
+
+ 			// 엑셀저장 : 지금 화면의 검색 조건 그대로 검색 결과 전체를 내려받는다 (현재 페이지가 아니라 전체)
+ 			$('#excelBtn').on('click', function () {
+ 				if (!hcSearchValid()) {
+ 					return;
+ 				}
+ 				var $f = $('#srchForm');
+ 				var oldAction = $f.attr('action');
+ 				$f.attr('action', "/gakhwa_ms/na/ntt/selectNttList.do");
+ 				$f.append('<input type="hidden" name="excelAt" id="excelAt" value="Y"/>');
+ 				$f.submit();
+ 				$('#excelAt').remove();
+ 				$f.attr('action', oldAction);
+ 			});
+ 		}
+
+ 		// 검색 ( 엔터 )
+ 		$('#searchValue').keypress(function(event){
+ 		    if ( event.which == 13 ) {
+ 		    	searchEvent();
+ 		         return false;
+ 		    }
+ 		});
+
+ 		// 게시물 보기
+ 		$(".nttInfoBtn").click(function() {
+ 			var nttSn = $(this).attr('data-id');
+ 			//$("#nttSn").val(nttSn);
+ 			$("#bbsId").remove();
+ 			$("#mi").remove();
+ 			$("#nttSn").remove();
+
+ 			// 학급누리집 분기처리
+ 			var bbsProps = "HOMEPAGE";
+ 			if (bbsProps == "CLASHMPG") {
+	 			$("#srchForm").attr('action', "/gakhwa_ms/na/ntt/selectNttInfo.do?mi=31378&clasHmpgId=&bbsId=15273&nttSn="+nttSn).submit();
+ 			} else {
+	 			$("#srchForm").attr('action', "/gakhwa_ms/na/ntt/selectNttInfo.do?mi=31378&bbsId=15273&nttSn="+nttSn).submit();
+ 			}
+ 		});
+ 	
+ 		// 게시물 작성 페이지
+ 		$(".insertNttPage").click(function() {
+ 			$("input[name=mi]").remove();
+			$("input[name=bbsId]").remove();
+ 			$("#srchForm").attr('action', "/gakhwa_ms/na/ntt/insertNttPage.do?mi=31378&bbsId=15273").submit();
+ 		});
+	
+	
+ 	});
+ 	function boardCheck(){
+		// 점검 이력 등록
+			var sysId = $("#sysId").val();
+
+			var data = $("#srchForm").serialize();
+		  	$.ajax({
+				type: "POST",
+				url: "/gakhwa_ms/ch/check/insertCheckHistInfo.do",
+				data:data,
+				dataType : "json",
+				success:function(result){
+					/* CustomArgumentResolver */
+					if (result.xssChk == 'Y') {
+						alert("유효하지 않은 요청입니다.");
+						return;
+					}
+					if(result != "0"){
+						alert("점검 이력이 등록되었습니다.");
+					}else{
+						alert("점검 이력이 등록되지 않았습니다.");		
+					}
+					
+				},
+				error:function(data) {   
+					alert("오류가 발생하였습니다.\n관리자에게 문의하세요.");
+				}
+						
+			});
+		}
+ 	function boardCheckHist(){
+		var data = $("#srchForm").serialize();
+		
+			$.ajax({
+				type : "POST",
+				url : "/gakhwa_ms/ch/check/selectCheckHistListView.do",
+				data:data,
+				success : function(data){
+					$.confirm({
+						title : '점검 이력 리스트',
+						theme : 'check-hist',
+						boxWidth : '70%',
+						useBootstrap : false,
+						closeIcon : true,
+						draggable : false,
+						content : data,
+		 				buttons : {
+							close : {
+								text: '닫기',
+								btnClass: 'btn-st sec popClose'
+							}
+						},
+					})
+				},
+				error : function(data){   
+					alert("오류가 발생하였습니다.\n관리자에게 문의하세요.");
+				}					
+			});
+	}
+</script>
+
+								<!-- //contents -->
+							</div>
+						</div>
+						<!-- 자료관리자 -->
+						
+
+
+															
+
+
+						<!--// 자료관리자 -->
+					</section>
+					<!-- //서브 영역 -->
+				</div>
+			</div>
+			<!-- //컨테이너 -->
+
+			<!-- 배너모음 -->
+			
+
+
+
+<!-- 배너 -->
+<div class="foot-banner">
+	<div class="inner">
+		<div class="header-box">
+			<h3>배너모음</h3>
+			<div class="control">
+				<a href="javascript:void(0);" class="prev" aria-disabled="true"><span class="hid">banner 이전</span><i class="ri-arrow-left-s-line" aria-hidden="true"></i></a>
+				<a href="javascript:void(0);" class="stop"><span class="hid">banner 정지</span><i class="ri-pause-mini-line" aria-hidden="true"></i></a>
+				<a href="javascript:void(0);" class="play"><span class="hid">banner 재생</span><i class="ri-play-mini-fill" aria-hidden="true"></i></a>
+				<a href="javascript:void(0);" class="next" aria-disabled="true"><span class="hid">banner 다음</span><i class="ri-arrow-right-s-line" aria-hidden="true"></i></a>					
+				<a href="javascript:;" class="list dialogAllBannerList" onClick="bannerListAct('gakhwa_ms')" title="배너 리스트"><i class="ri-add-line" aria-hidden="true"></i></a>			
+			</div>
+		</div>
+		<div class="banner-wrap">
+			<div id="banner">
+					
+			</div>
+		</div>
+	</div>
+</div>
+<!-- // 배너 -->
+			<!-- footer (사이트별) -->
+			
+
+
+
+			<!-- 퀵메뉴 -->
+			
+			<!-- //퀵메뉴 -->
+
+			<footer id="footer">			
+				<div class="inner">
+					<div class="f-btm">
+						<div class="f-btm-text">
+							<div class="f-menu">
+								<!--LPM_START-->
+						
+						<ul>
+							<li><a href="/gakhwa_ms/iv/indvdlView/selectIndvdlView.do" ><strong>개인정보처리방침</strong></a></li>
+							<li><a href="/gakhwa_ms/iv/indvdlView/selectVideoView.do" >영상정보처리기기운영·관리방침</a></li>
+							<li><a href="/gakhwa_ms/iv/indvdlView/selectCpyrhtView.do" >저작권신고 및 보호규정</a></li>
+							<li><a href="/gakhwa_ms/lm/location/locationMapView.do?mi=31365" >찾아오시는길</a></li>
+						</ul>
+								<!--LPM_END-->
+								
+								<!-- 방문통계 -->
+								<div class="visitor">
+									
+
+
+<div class="visitant">
+	<a href="#visitantList" onclick="viewVisitCnt('gakhwa_ms');" class="list hash" title="방문통계 리스트">
+		<span>방문통계 보기</span>
+		<i class="xi-chart-bar" aria-hidden="true"></i>
+	</a>
+</div>
+
+<div class="lyrPop" id="visitantList">
+	<div class="lyrWrap">
+		<div class="tit">
+			<h2>방문자 통계 리스트</h2>
+		</div>
+		<div class="inner">
+			<ul class="visList">
+				<li>오늘 방문객 <strong class="todayVisit">0명</strong></li>
+				<li>전체 방문객 <strong class="totalVisit">0명</strong></li>
+			</ul>
+		</div>
+		<a href="#visitantList" class="btnClose hashClose"><i class="xi-close" aria-hidden="true"></i><em class="hid">방문자 통계 닫기</em></a>
+	</div>
+</div>
+
+<script>
+// 누리집 하단 방문통계 뷰
+function viewVisitCnt(sysId){
+	$.ajax({
+		type : "post",
+		dataType : "json",
+		url : "/" + sysId + "/st/visit/selectVisitTodayToal.do",
+		data : {
+			sysId : sysId
+		},
+		success : function(result){
+			var todayLi = result.todayCount + "명";
+			var totalLi = result.totalCount + "명";
+
+			$("#visitantList ul .todayVisit").html(todayLi);
+			$("#visitantList ul .totalVisit").html(totalLi);
+		},
+		error:function(data){
+			alert("오류가 발생하였습니다.\n관리자에게 문의하세요.");
+		}
+	});
+}
+</script>
+								</div>
+							</div>							
+						</div>			
+					</div>
+										
+					<div class="f-cnt">
+						<div class="f-info">
+							
+							
+								
+									<p class="info-addr">
+										전남광주통합특별시 북구 군왕로 234 각화중학교(61142)
+									</p>
+								
+								<ul class="info-cs">
+									
+										<li><strong class="strong">TEL</strong> 대표번호) 062-250-1600 당직실) 062-250-1699</li>
+									
+									
+										<li><strong class="strong">FAX</strong> 행정실 : 062-268-6305 / 교무실:062-433-0070</li>
+									
+								</ul>
+							
+						</div>				
+						
+						
+						
+							<p class="f-copy">COPYRIGHT © 2026 각화중학교. ALL RIGHTS RESERVED.</p>
+							
+						
+						<!-- 방문자 통계 및 구글번역 -->
+						
+						
+							
+						
+
+
+<div class="gbSchlTrans">
+	<div id="google_translate_element"></div>
+</div>
+<script>
+function googleTranslateElementInit() {
+	  new google.translate.TranslateElement({pageLanguage: 'ko', includedLanguages: 'en,vi,zh-CN,zh-TW,tl,ja,ru,th,mn,uz,ky,kk,km', layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL}, 'google_translate_element');
+	}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script>
+(function () {
+	// transLanguage.jsp의 언어코드-한글명 목록과 1:1매칭 (재정렬 시 텍스트 매칭용)
+	var LNG_ORDER_LIST = {
+		"gl": "갈리시아어", "gn": "과라니어", "gu": "구자라트어", "el": "그리스어", "nl": "네덜란드어",
+		"ne": "네팔어", "no": "노르웨이어", "da": "덴마크어", "doi": "도그리어", "de": "독일어",
+		"dv": "디베히어", "lo": "라오어", "lv": "라트비아어", "la": "라틴어", "ru": "러시아어",
+		"lg": "루간다어", "ro": "루마니아어", "lb": "룩셈부르크어", "lt": "리투아니아어", "ln": "링갈라어",
+		"mr": "마라티어", "mi": "마오리어", "mai": "마이틸어", "mk": "마케도니아어", "mg": "말라가시어",
+		"ml": "말라얄람어", "ms": "말레이어", "mni-Mtei": "메이테이어(마니푸르어)", "mt": "몰타어", "mn": "몽골어",
+		"hmn": "몽어", "my": "미얀마어(버마어)", "lus": "미조어", "eu": "바스크어", "bm": "밤바라어",
+		"vi": "베트남어", "be": "벨라루스어", "bn": "벵골어", "bs": "보스니아어", "bho": "보즈푸리어",
+		"nso": "북소토어", "bg": "불가리아어", "sm": "사모아어", "sa": "산스크리트", "sr": "세르비아어",
+		"ceb": "세부아노어", "st": "세소토어", "so": "소말리아어", "sn": "쇼나어", "su": "순다어",
+		"sw": "스와힐리어", "sv": "스웨덴어", "gd": "스코틀랜드 게일어", "es": "스페인어", "sk": "슬로바키아어",
+		"sl": "슬로베니아어", "sd": "신디어", "si": "싱할라어", "ar": "아랍어", "hy": "아르메니아어",
+		"as": "아삼어", "ay": "아이마라어", "is": "아이슬란드어", "ht": "아이티 크리올어", "ga": "아일랜드어",
+		"az": "아제르바이잔어", "af": "아프리칸스어", "sq": "알바니아어", "am": "암하라어", "et": "에스토니아어",
+		"eo": "에스페란토어", "ee": "에웨어", "en": "영어", "om": "오로모어", "or": "오리야어",
+		"yo": "요루바어", "ur": "우르두어", "uz": "우즈베크어", "uk": "우크라이나어", "cy": "웨일즈어",
+		"ug": "위구르어", "ig": "이그보어", "yi": "이디시어", "it": "이탈리아어", "id": "인도네시아어",
+		"ilo": "일로카노어", "ja": "일본어", "jw": "자바어", "ka": "조지아어", "zu": "줄루어",
+		"zh-CN": "중국어(간체)", "zh-TW": "중국어(번체)", "ny": "체와어", "cs": "체코어", "ts": "총가어",
+		"kk": "카자흐어", "ca": "카탈로니아어", "kn": "칸나다어", "qu": "케추아어", "co": "코르시카어",
+		"xh": "코사어", "gom": "콘칸어", "ckb": "쿠르드어(소라니)", "ku": "쿠르드어(쿠르만지)", "hr": "크로아티아어",
+		"kri": "크리오어", "km": "크메르어", "rw": "키냐르완다어", "ky": "키르기스어", "ta": "타밀어",
+		"tg": "타지크어", "tt": "타타르어", "th": "태국어", "tr": "터키어", "te": "텔루구어",
+		"tk": "투르크멘어", "ak": "트위어", "ti": "티그리냐어", "ps": "파슈토어", "pa": "펀자브어",
+		"fa": "페르시아어", "pt": "포르투갈어", "pl": "폴란드어", "fr": "프랑스어", "fy": "프리지아어",
+		"fi": "핀란드어", "tl": "필리핀어", "haw": "하와이어", "ha": "하우사어", "ko": "한국어",
+		"hu": "헝가리어", "iw": "히브리어", "hi": "힌디어"
+	};
+
+	// 관리자가 설정한 순서 (transLanguage.jsp에서 sortable로 정한 순서 그대로)
+	var desiredOrder = 'en,vi,zh-CN,zh-TW,tl,ja,ru,th,mn,uz,ky,kk,km'.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+
+	function reorderGoogleMenu(doc) {
+		var container = doc.querySelector('table tbody tr td') || doc.querySelector('table tr td');
+		if (!container) return false;
+
+		var items = Array.prototype.slice.call(container.querySelectorAll('a'));
+		if (!items.length) return false;
+
+		var nameToCode = {};
+		Object.keys(LNG_ORDER_LIST).forEach(function (code) { nameToCode[LNG_ORDER_LIST[code]] = code; });
+
+		var fixedItems = [];
+		var langItems = {};
+		items.forEach(function (a) {
+			var span = a.querySelector('.text');
+			var text = span ? span.textContent.trim() : '';
+			var code = nameToCode[text];
+			if (code) {
+				langItems[code] = a;
+			} else {
+				fixedItems.push(a); // 원문보기 등 언어 목록이 아닌 고정 항목
+			}
+		});
+
+		var ordered = [];
+		desiredOrder.forEach(function (code) {
+			if (langItems[code]) ordered.push(langItems[code]);
+		});
+		Object.keys(langItems).forEach(function (code) {
+			if (ordered.indexOf(langItems[code]) === -1) ordered.push(langItems[code]); // 누락 방지
+		});
+
+		if (!ordered.length) return false;
+
+		fixedItems.concat(ordered).forEach(function (el) { container.appendChild(el); });
+		return true;
+	}
+
+	function watchAndReorder() {
+		var tries = 0;
+		var timer = setInterval(function () {
+			tries++;
+			var frames = document.querySelectorAll('iframe.skiptranslate');
+			for (var i = 0; i < frames.length; i++) {
+				var f = frames[i];
+				if ((f.title || '').indexOf('번역') === -1) continue;
+				var doc = f.contentDocument;
+				if (doc && doc.querySelector('table')) {
+					if (reorderGoogleMenu(doc)) {
+						clearInterval(timer);
+						return;
+					}
+				}
+			}
+			if (tries > 40) clearInterval(timer);
+		}, 100);
+	}
+
+	document.addEventListener('click', function (e) {
+		if (e.target.closest && e.target.closest('.goog-te-gadget-simple')) {
+			watchAndReorder();
+		}
+	}, true);
+})();
+</script>
+
+
+<script src="/js/common/lngFlag.js"></script>
+<script>
+(function () {
+	var wrap = document.querySelector('.gbSchlTrans');
+	var order = 'en,vi,zh-CN,zh-TW,tl,ja,ru,th,mn,uz,ky,kk,km'.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+	if (!wrap || !order.length || !window.LNG_FLAG) return;
+
+	var KO_LABEL = '한국어 (원문)';
+	var slot = document.querySelector('#header [data-gt-slot]');
+
+	function readLang() {
+		var m = document.cookie.match(/(?:^|;\s*)googtrans=\/[^\/;]*\/([^;]+)/);
+		return m ? decodeURIComponent(m[1]) : 'ko';
+	}
+
+	// 번역 해제: googtrans 쿠키를 가능한 도메인 범위에서 모두 지우고 새로고침
+	function clearTranslation() {
+		var host = location.hostname.split('.');
+		var domains = ['', location.hostname];
+		for (var i = 1; i < host.length - 1; i++) domains.push('.' + host.slice(i).join('.'));
+		domains.forEach(function (d) {
+			document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+		});
+		location.reload();
+	}
+
+	function flagEl(code) {
+		var img = window.flagImg ? window.flagImg(code) : null;
+		if (!img) return null;
+		img.className = 'gt-flag';
+		return img;
+	}
+
+	function build(combo) {
+		var names = {};
+		Array.prototype.forEach.call(combo.options, function (o) {
+			if (o.value) names[o.value] = o.textContent.trim();
+		});
+		var codes = order.filter(function (c) { return names[c]; });
+		if (!codes.length) return false;
+
+		var menu = document.createElement('div');
+		menu.className = slot ? 'gt-menu gt-menu--header' : 'gt-menu';
+
+		var trigger = document.createElement('button');
+		trigger.type = 'button';
+		trigger.className = 'gt-trigger';
+		trigger.setAttribute('aria-haspopup', 'listbox');
+		trigger.setAttribute('aria-expanded', 'false');
+
+		var list = document.createElement('div');
+		list.className = 'gt-list gt-list--split';
+		list.setAttribute('role', 'listbox');
+		list.setAttribute('aria-label', '언어 선택');
+		list.id = 'gtList';
+		list.hidden = true;
+		trigger.setAttribute('aria-controls', list.id);
+
+		var FEAT_COUNT = 6;
+		function group(cls, label) {
+			var ul = document.createElement('ul');
+			ul.className = cls;
+			ul.setAttribute('role', 'group');
+			ul.setAttribute('aria-label', label);
+			return ul;
+		}
+		var featUl = group('gt-feat', '주요 언어');
+		var moreUl = group('gt-more', '그 밖의 언어');
+
+		var optEls = [];
+		function addItem(code, label, target, withFlag) {
+			var li = document.createElement('li');
+			li.setAttribute('role', 'option');
+			li.setAttribute('data-lang', code);
+			li.tabIndex = -1;
+			var f = withFlag ? flagEl(code) : null;
+			if (f) li.appendChild(f);
+			var t = document.createElement('span');
+			t.className = 'gt-name';
+			t.textContent = label;
+			li.appendChild(t);
+			target.appendChild(li);
+			optEls.push(li);
+		}
+		codes.slice(0, FEAT_COUNT).forEach(function (c) { addItem(c, names[c], featUl, true); });
+		addItem('ko', KO_LABEL, moreUl, false);
+		codes.slice(FEAT_COUNT).forEach(function (c) { addItem(c, names[c], moreUl, false); });
+		list.appendChild(featUl);
+		list.appendChild(moreUl);
+
+		function showCurrent() {
+			var cur = readLang();
+			if (!names[cur]) cur = 'ko';
+			trigger.textContent = '';
+			optEls.forEach(function (li) {
+				li.setAttribute('aria-selected', li.getAttribute('data-lang') === cur ? 'true' : 'false');
+			});
+			if (slot) {
+				var gi = document.createElement('i');
+				gi.className = 'ri-global-line gt-globe';
+				gi.setAttribute('aria-hidden', 'true');
+				var gt = document.createElement('span');
+				gt.className = 'gt-current notranslate';
+				gt.setAttribute('translate', 'no');
+				gt.textContent = 'Language';
+				var gc = document.createElement('i');
+				gc.className = 'ri-arrow-down-s-line gt-caret';
+				gc.setAttribute('aria-hidden', 'true');
+				trigger.appendChild(gi);
+				trigger.appendChild(gt);
+				trigger.appendChild(gc);
+				trigger.setAttribute('aria-label', 'Language 언어 선택 (현재: ' + (cur === 'ko' ? KO_LABEL : names[cur]) + ')');
+				return;
+			}
+			var f = cur === 'ko' ? null : flagEl(cur); // 번역 전(원문)에는 국기 없이 안내 문구만
+			if (f) trigger.appendChild(f);
+				else { var ic = document.createElement('img'); ic.className = 'gt-icon'; ic.src = '/images/common/google_g.svg'; ic.alt = ''; trigger.appendChild(ic); }
+			var t = document.createElement('span');
+			t.className = 'gt-current';
+			t.textContent = cur === 'ko' ? '언어선택' : names[cur];
+			trigger.appendChild(t);
+		}
+
+		function open() {
+			list.hidden = false;
+			trigger.setAttribute('aria-expanded', 'true');
+			var sel = list.querySelector('[aria-selected="true"]') || optEls[0];
+			sel.focus();
+		}
+		function close(refocus) {
+			list.hidden = true;
+			trigger.setAttribute('aria-expanded', 'false');
+			if (refocus) trigger.focus();
+		}
+
+		function choose(code) {
+			close(true);
+			if (code === readLang()) return;
+			if (code === 'ko') { clearTranslation(); return; }
+			combo.value = code;
+			combo.dispatchEvent(new Event('change'));
+			// 번역이 실제로 걸리지 않았으면(Google 내부 구조 변경 등) 원래 위젯으로 되돌린다
+			setTimeout(function () {
+				if (readLang() !== code) fallback();
+				else showCurrent();
+			}, 2500);
+		}
+
+		var bar = null;
+		var mq = window.matchMedia ? window.matchMedia('(max-width:480px)') : null;
+		function place() {
+			if (!slot || !menu.parentNode) return;
+			close(false);
+			var top = document.querySelector('.popFullmenu .popUntilTop');
+			if (mq && mq.matches && top) {
+				if (top.querySelector(':scope > :not(.popUntilTop-bar):not(.gt-menu)')) {
+					if (!bar) {
+						bar = document.createElement('span');
+						bar.className = 'popUntilTop-bar';
+						bar.setAttribute('aria-hidden', 'true');
+					}
+					top.appendChild(bar);
+				}
+				top.appendChild(menu);
+			} else {
+				if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
+				slot.appendChild(menu);
+			}
+		}
+
+		function fallback() {
+			if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
+			if (menu.parentNode) menu.parentNode.removeChild(menu);
+			wrap.classList.remove('gt-ready', 'gt-moved');
+			var eng = document.getElementById('google_translate_element');
+			if (eng) eng.removeAttribute('inert');
+		}
+
+		trigger.addEventListener('click', function () { list.hidden ? open() : close(false); });
+		list.addEventListener('click', function (e) {
+			var li = e.target.closest('li[data-lang]');
+			if (li) choose(li.getAttribute('data-lang'));
+		});
+		list.addEventListener('keydown', function (e) {
+			var i = optEls.indexOf(document.activeElement);
+			if (e.key === 'Escape') { e.preventDefault(); close(true); }
+			else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); optEls[Math.min(i + 1, optEls.length - 1)].focus(); }
+			else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); optEls[Math.max(i - 1, 0)].focus(); }
+			else if (e.key === 'Home') { e.preventDefault(); optEls[0].focus(); }
+			else if (e.key === 'End') { e.preventDefault(); optEls[optEls.length - 1].focus(); }
+			else if (e.key === 'Enter' || e.key === ' ') {
+				e.preventDefault();
+				if (i > -1) choose(optEls[i].getAttribute('data-lang'));
+			}
+			else if (e.key === 'Tab') close(false);
+		});
+		document.addEventListener('click', function (e) {
+			if (!menu.contains(e.target)) close(false);
+		});
+
+		menu.appendChild(trigger);
+		menu.appendChild(list);
+		(slot || wrap).appendChild(menu);
+		if (slot) {
+			wrap.classList.add('gt-moved');
+			place();
+			if (mq) {
+				if (mq.addEventListener) mq.addEventListener('change', place);
+				else if (mq.addListener) mq.addListener(place);
+			}
+		}
+		showCurrent();
+
+		var engine = document.getElementById('google_translate_element');
+		if (engine) engine.setAttribute('inert', '');
+		wrap.classList.add('gt-ready');
+		return true;
+	}
+
+	var tries = 0;
+	var timer = setInterval(function () {
+		tries++;
+		var combo = wrap.querySelector('select.goog-te-combo');
+		if (combo && combo.options.length > 1) {
+			clearInterval(timer);
+			try { build(combo); } catch (err) {
+				var m = document.querySelector('.gt-menu');
+				if (m && m.parentNode) m.parentNode.removeChild(m);
+				wrap.classList.remove('gt-ready', 'gt-moved');
+			}
+		} else if (tries > 100) {
+			clearInterval(timer);
+		}
+	}, 100);
+})();
+</script>
+
+						<!-- 구글 번역 스크립트 -->	
+					</div>
+					<a href="#" class="btn_top"><i class="ri-skip-up-line" aria-hidden="true"></i><em class="hid">상단이동</em></a>
+				</div>
+			</footer>
+
+			<script>
+			(function(){
+				var $visitor = $('#footer .f-btm .f-menu .visitor');
+				var $trans = $('#footer .f-cnt .gbSchlTrans');
+				if (!$visitor.length || !$trans.length) return;
+
+				var $transHome = $trans.parent();
+				var $familySite = $('#familySiteOpen');
+				var $familySiteHome = $familySite.length ? $familySite.parent() : null;
+				var mq = window.matchMedia('(max-width:1024px)');
+
+				function layout(matches){
+					if (matches) {
+						$trans.insertAfter($visitor);
+						if ($familySite.length) $familySite.insertAfter($trans);
+					} else {
+						$trans.appendTo($transHome);
+						if ($familySite.length && $familySiteHome) $familySite.appendTo($familySiteHome);
+					}
+				}
+
+				mq.addEventListener('change', function(e){ layout(e.matches); });
+				layout(mq.matches);
+			})();
+			</script>
+			
+			
+
+			<!-- //footer -->
+		</div>
+		<script src="/js/common-scroll.js"></script>
+		<script src="/js/common.js"></script>
+		<!-- menuForm -->
+		
+
+
+<!--공통 메뉴 Form -->
+<form name="mainMenuForm" id="mainMenuForm" method="post">
+	<input type="hidden" name="mi" id="nowMenuId" value="31378" >
+	<input type="hidden" name="paramNm" id="paramNm" value="">
+	<input type="hidden" name="paramVal" id="paramVal" value="">
+</form>
+<!--/공통 메뉴 Form -->
+	
+<script>
+$(function() {
+	
+	//공통 submit
+	$(".menuFormBtn").click(function(){
+		var paramVal = $(this).attr('data-param'); 
+		var paramNm = $(this).attr('data-nm');
+		var paramUrl = $(this).attr('data-url');
+		$("#paramVal").val(paramVal);
+		$("#paramNm").val(paramNm);
+		setTrimMenuId();
+		$("#mainMenuForm").attr('action', paramUrl).submit();
+	});
+	
+});
+
+//파라미터 페이지 이동 
+function goParamPage( setVal, setNm, setUrl ) {
+	$("#paramNm").val(setNm);
+	$("#paramVal").val(setVal);
+	setTrimMenuId();
+	$("#mainMenuForm").attr('action', setUrl).submit();
+};
+
+//메뉴 아이디 공백제거
+function setTrimMenuId(){
+	var nowMenuId = $.trim($("#nowMenuId").val());
+	$("nowMenuId").val(nowMenuId);
+};
+</script>
+	
+	 
+	
+	
+
+	
+		<!-- /menuForm -->
+		
+
+
+
+
+
+
+
+	</body>
+</html>

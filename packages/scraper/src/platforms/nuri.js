@@ -6,7 +6,7 @@
 //   RSS : {host}/{sysId}/{menuId}/board/{boardId}/rss.do
 //   상세: {host}/boardCnts/view.do?boardID=..&boardSeq=..&lev=0&m=..&s=..
 import * as cheerio from "cheerio";
-import { cleanTitle, parseDate } from "../text.js";
+import { cleanTitle, parseDate, isNoAccessPage, isEmptyBoard } from "../text.js";
 
 export const id = "nuri";
 export const label = "학교통합누리집";
@@ -73,6 +73,8 @@ export function discover(html, pageUrl) {
     .sort((a, b) => b.score - a.score);
 }
 
+export const boardUrl = (c) =>
+  `${c.host}/boardCnts/list.do?boardID=${c.boardId}&m=${c.menuId}&s=${c.sysId}`;
 const listUrl = (c) => `${c.host}/boardCnts/list.do?boardID=${c.boardId}&m=${c.menuId}&s=${c.sysId}`;
 const rssUrl = (c) => `${c.host}/${c.sysId}/${c.menuId}/board/${c.boardId}/rss.do`;
 export const viewUrl = (c, seq) => `${c.host}/boardCnts/view.do?boardID=${c.boardId}&boardSeq=${seq}&lev=0&m=${c.menuId}&s=${c.sysId}`;
@@ -153,9 +155,13 @@ export function parseView(html, config) {
   $("dt").each((_, dt) => {
     if (!postedAt && $(dt).text().includes("작성일")) postedAt = parseDate($(dt).next("dd").text());
   });
+  // 인천 누리집: <th>작성일</th><td>2026-12-04</td>
+  $("th").each((_, th) => {
+    if (!postedAt && /^(작성일|등록일)$/.test($(th).text().trim())) postedAt = parseDate($(th).next("td").text());
+  });
   postedAt ||= parseDate($("input[name='regDate']").attr("value"));
 
-  let title = cleanTitle($("h1.tit").clone().children("strong").remove().end().text());
+  let title = cleanTitle($("h1.tit").clone().children("strong").remove().end().text()) || cleanTitle($("h3.bbsTitle").first().text());
   if (!title) {
     $("th").each((_, th) => {
       if (!title && $(th).text().trim() === "제목") title = cleanTitle($(th).next("td").text());
@@ -191,7 +197,9 @@ export async function fetchPosts(session, config) {
     try {
       const r = await session.get(rssUrl(config));
       if (r.status === 200 && r.text.includes("<rss")) {
-        return { method: "rss", posts: parseRss(r.text, config) };
+        const posts = parseRss(r.text, config);
+        // RSS 가 비어 있으면(강원 간성초의 교육청 게시판 등) 목록 화면으로 한 번 더 확인
+        if (posts.length) return { method: "rss", posts };
       }
     } catch {
       /* RSS 실패 → 목록으로 */
@@ -200,6 +208,7 @@ export async function fetchPosts(session, config) {
   const r = await session.get(listUrl(config));
   if (r.status !== 200) throw new Error(`목록 화면 응답 ${r.status}`);
   const posts = parseList(r.text, config);
+  if (!posts.length && isEmptyBoard(r.text)) return { method: "list", posts: [] };
   if (!posts.length) throw new Error("목록에서 글을 하나도 찾지 못했어요 (홈페이지 구조가 바뀌었을 수 있어요)");
   return { method: "list", posts };
 }
@@ -208,5 +217,7 @@ export async function fetchPosts(session, config) {
 export async function fetchDetail(session, config, post) {
   const r = await session.get(post.url || viewUrl(config, post.externalId));
   if (r.status !== 200) throw new Error(`상세 화면 응답 ${r.status}`);
+  // 인천 일부 학교: 목록은 공개인데 글은 "읽기 권한이 없습니다" → 상세는 비우고 목록 정보를 쓰게 한다
+  if (isNoAccessPage(r.text)) return { postedAt: null, title: null, attachments: [], loginRequired: true };
   return parseView(r.text, config);
 }

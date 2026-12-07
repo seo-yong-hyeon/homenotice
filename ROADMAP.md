@@ -7,13 +7,13 @@
 - [x] 데이터베이스 1차 설계 (`supabase/migrations/001_init.sql`)
 
 ## 트랙 A — 게시판 읽기 모듈 늘리기 (`packages/scraper` 만) · 브랜치 `feat/scraper-egov`
-- [ ] 전자정부형 게시판 모듈 `platforms/egov.js`
+- [x] 전자정부형 게시판 모듈 `platforms/egov.js` (부산·대구·세종·경기·경북·경남·제주·전남·광주 일부 실제 확인, 시도마다 2곳 이상)
   - 주소 모양: `/{사이트}/na/ntt/selectNttList.do?mi=..&bbsId=..`, 상세 `selectNttInfo.do?nttSn=..&mi=..`
   - 확인된 학교: 부산 남산중(`school.busanedu.net/p-namsan-m`), 경기 천현초(`chunhyun-e.goepj.kr`), 경북 청도중(`school.gyo6.net/cheongdoms`), 대구 구지중(`guji.dge.ms.kr` → `/gujim/main.do`), 제주(`school.jje.go.kr/...`)
   - 서울은 메뉴가 `/{번호}/subMenu.do` 로 한 번 감싸져 있음 → 실제 게시판 주소를 따라가는 처리 필요
   - 시도마다 최소 1곳씩 화면을 fixtures 로 저장하고 테스트
-- [ ] 여유가 있으면: 울산(`school.use.go.kr/{학교}/M01`), 전북(`school.jbedu.kr/{학교}`), 인천(`*.icees.kr` 등) 구조 조사 후 모듈 추가
-- [ ] README 의 지원 현황 표 갱신
+- [x] 여유가 있으면: 울산(`school.use.go.kr/{학교}/M01`), 전북(`school.jbedu.kr/{학교}`), 인천(`*.icees.kr` 등) 구조 조사 후 모듈 추가 → 울산·전북·충북 `usm.js`, 인천은 누리집(nuri), 서울 `seoul.js`, 광주 PHP `xboard.js`
+- [x] README 의 지원 현황 표 갱신
 
 ## 트랙 B — 수집·알림 핵심 로직 (`packages/core` 새로 만들기) · 브랜치 `feat/core-crawler`
 - [x] 게시판 하나 수집: `fetchBoard` → 처음 보는 글 찾기 → 상세 읽기 → 저장할 글 목록
@@ -75,6 +75,10 @@
 - [B] 오래된 수집 기록 정리: runCrawl 이 한국 시간 새벽 4시대에 30일 넘은 crawl_logs 를 지움(keepLogDays 로 조절, 0 이면 끔) — 게시판 100개면 하루 1만 4천 줄씩 쌓여 무료 DB 용량을 넘기지 않게 · `packages/core/src/maintenance.js` pruneCrawlLogs
 - [B] 고장 게시판 목록·구독 기기 수 통계: listBrokenBoards(연속 3번 실패 / 한 번도 못 읽음 / 24시간째 성공 없음, 이유와 마지막 오류를 붙여 심한 순), subscriberStats(학교별 구독 기기 수, 학부모/학생 별 — 숫자만) — 트랙 D 운영자 대시보드에서 바로 쓰도록 · `packages/core/src/maintenance.js`
 - [B] 못 보낸 알림 다시 보내기: 알림 대상 글을 push_pending=true 로 저장하고 발송 성공 때 해제. Expo 장애로 통째로 실패하면 다음 수집 때(처음 본 지 24시간 안이면) 다시 보냄 — 서버가 잠깐 멈춰도 가정통신문 알림이 사라지지 않게 · `supabase/migrations/002_push_pending.sql`, `packages/core/src/run.js` (002 실행 필요)
+- [A] detect().note: 게시판을 못 찾은 까닭(로그인 전용 메뉴, PHP 홈페이지, 교육청 게시판만 있음)을 운영자에게 — `packages/scraper/src/index.js`
+- [A] 게시판 고르기 점수를 rank.js 로 통합, "가정&학생통신문"·"OO통신문" 도 인식 — `src/rank.js`
+- [A] 빈 게시판은 오류 대신 빈 목록, 끊긴 연결 1회 재시도, www 인증서 불일치·http 차단 시 주소 바로잡기 — `src/http.js`, `src/text.js`, `src/index.js`
+- [A] 로그인이 필요한 상세(광주·인천 일부)는 loginRequired:true (목록 날짜 사용) — 각 모듈
 
 ## 아침에 합치기 (사용자와 함께)
 - [ ] 각 브랜치 검토 후 `main` 에 병합, `npm install` 로 package-lock 정리
@@ -82,6 +86,11 @@
 - [ ] 트랙 C 앱의 가짜 데이터를 Supabase 로 교체
 
 ## 사용자 확인 필요
+- [A] 트랙 A 는 지시대로 `claude/scraper-egov-795a1f` 브랜치에 커밋(ROADMAP 의 feat/scraper-egov 이름과 다름)
+- [A] 광주 새 누리집 일부 학교(광덕고·고실초·각화초)는 가정통신문 메뉴가 로그인 회원 전용 → 학교에 공개 요청 필요
+- [A] 서울 역삼중·가재울고 등 일부 학교의 가정통신문 게시판이 회원 전용
+- [A] 미지원: 사립·자체 홈페이지(서울 경복초·계성초 등), 광주 일부 서버(HTTP 헤더 오류 HPE_INVALID_HEADER_TOKEN)
+- [A] PC 잠자기 방지 요청이 자동 승인에서 거절됨(작업은 계속함)
 - 새 Supabase 프로젝트 만들기 (지역: Northeast Asia - Seoul) → `001_init.sql` 실행
   → 이어서 `002_push_pending.sql` 도 실행 (트랙 B 의 "못 보낸 알림 다시 보내기"용. 안 하면 수집 때 글 저장이 실패함)
 - NEIS API 키를 `apps/web/.env.local` 에 넣기

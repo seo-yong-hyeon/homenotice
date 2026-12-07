@@ -1,0 +1,1447 @@
+
+
+
+<!-- 웹빌더 전용 누리집 공통 메인 레이아웃 (WBLD_USE_YN='Y' && 시스템별 mainLayout.jsp 부재 시 폴백) -->
+<!-- goeic/mainLayout.jsp 를 사이트-종속 요소(상대 import·하드코딩 sysId)만 gosil_ms 로 공통화한 것 -->
+<!-- 헤더/푸터/left 등 사이트별 크롬은 nfu/la/web/{ctx}/*.jsp 를 절대경로로 import (사이트별 파일이 존재해야 함) -->
+<!doctype html>
+<html lang="ko">
+	<head>
+		
+
+
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta property="og:title" content="고실중학교">
+		<meta property="og:description" content="고실중학교 누리집에 오신 것을 환영합니다.">
+		<meta name="description" lang="ko" content="고실중학교 누리집에 오신 것을 환영합니다.">
+		<title>고실중학교</title>
+		<link rel="shortcut icon" href="/images/web/gosil_ms/common/favicon.ico">
+
+		<!-- 공통 css -->
+		<link rel="stylesheet" href="/css/common/layout.css" media="all">
+		<link rel="stylesheet" href="/js/common/slick-1.8.1/slick/slick.css" media="all">
+		<link rel="stylesheet" href="/css/common/up_pop.css" media="all">
+		<link rel="stylesheet" href="/css/common/commonModal.css">
+		<link rel="stylesheet" href="/css/common/con_com.css">
+
+		<!-- 사이트별 템플릿 css -->
+		<link rel="stylesheet" href="/css/web/gosil_ms/layout.css" media="all">
+		<link rel="stylesheet" href="/css/web/gosil_ms/main.css" media="all">
+
+		<!-- 빌더 프론트 정적 CSS (앱 globalStyles 목록과 동일 — 런타임 JS 주입에 의존하지 않고 명시 로드) -->
+		<link rel="stylesheet" href="/static/css/basic.css" media="all">
+		<link rel="stylesheet" href="/static/css/swiper-bundle.min.css" media="all">
+		<link rel="stylesheet" href="/static/css/main.css" media="all">
+		<link rel="stylesheet" href="/static/fonts/Pretendard/fonts.css" media="all">		
+		<link rel="stylesheet" href="/static/fonts/Xeicon/fonts.css" media="all">
+		<link rel="stylesheet" href="/static/fonts/Remixicon/remixicon.css" media="all">
+		<link rel="stylesheet" href="/static/builder/Widgets/widgets.css" media="all">
+
+		<!-- 웹빌더 테마(5색상) TAP_WB_WBLD_MANAGE 값을 CSS 변수로 반영 -->
+		
+		<style>
+			:root {
+				--colorUtilText: #ffffff !important;
+				--colorMenuTextActive: #466BD3 !important;
+				--colorMenuTextActiveComplement: #d3ae46 !important;
+				--colorMenuTextActiveTertiary: #f4f6fc !important;
+				--colorMenuTextActiveInvert: #b9942c !important;
+			}
+		</style>
+		
+
+		<!-- 공통 js -->
+		<script src="/js/common/jquery.min.js"></script>
+		<script src="/js/common/slick.min.js"></script>
+		<script src="/js/common/modernizr-2.6.2.min.js"></script>
+		<script src="/js/common/common.js"></script>
+		<script src="/js/common/con_com.js"></script>
+		<script src="/js/common/jquery.bxslider.js"></script>
+
+		
+
+		<!-- 위젯 002 (팝업) -->
+		<script src="/js/common.js"></script>
+		<link rel="stylesheet" href="/css/com/jquery/jquery-ui.min.css">
+		<script src="/js/jquery-ui.min.js"></script>
+		<script src="/js/jquery.form.min.js"></script>
+		<script src="/js/jquery.bpopup.min.js"></script>
+
+		<!-- 개발자 추가 -->
+		<script src="/js/common/commonModal.js"></script>
+		<script src="/js/co/js_developer.js"></script>
+	</head>
+	<body data-lyr-type="A" data-color-type="dark">
+		<!-- 바로가기 -->
+		<div id="skipArea">
+			<a href="#container">본문으로 바로가기</a>
+			<a href="#gnb">메인메뉴 바로가기</a>
+		</div>
+		<!-- //바로가기 -->
+
+		<!-- 팝업 자세히보기 -->
+		
+
+
+
+
+<!-- 상단팝업 자세히 보기 -->
+
+<!-- // 상단팝업 자세히 보기 -->
+
+<!-- 일반팝업 (list형) -->
+
+	<div id="normalPopupTextSample" style="display:none;">
+		<div class="popupContent" style="margin:0 auto; width:100%; padding:0.75rem 1rem; box-sizing:border-box;">
+			<ul class="popuplst">
+				
+			</ul>
+		</div>
+	</div>
+	
+
+
+<!-- 일반팝업 (slide형) -->
+
+
+<!-- //팝업 자세히 보기 -->
+
+<script>
+// 팝업 창 타입 띄우기
+$(document).ready(function() {
+	var popupIndctTypeNm = "";
+	var popupLength = "0";
+
+	
+
+  	normalPopupKeyupEvent = function(e){
+		if(e.keyCode == 13){
+			var normalPopup = $(".normalPopup:visible .ui-widget-content");
+			$(this).css("display","none");
+			$("a[href='#container']").focus();
+		} else if (e.keyCode == 27){
+			var normalPopup = $(".normalPopup:visible .ui-widget-content");
+			$("a[href='#container']").focus();
+		}
+	}
+	var el = document.querySelector(".normalPopup");
+	if(el){
+		document.querySelector(".normalPopup .ui-dialog-titlebar-close").addEventListener("keyup",normalPopupKeyupEvent);
+		document.querySelector(".normalPopup").addEventListener("keydown",normalPopupKeyupEvent);
+	}
+
+	if(popupLength != 0 && (popupIndctTypeNm == "" || popupIndctTypeNm == "list")){
+		$("#normalPopupTextSample").dialog({
+			dialogClass: "normalPopup",
+		    autoOpen: true,
+		    modal: false,
+		    resizeable : false,
+		    title: "고실중학교 팝업 목록",
+		    width: '380',
+		    height: '450',
+		    show:{
+		        effect:"blind",
+		        duration: 100
+		    },
+		    hide:{
+		        effect:"blind",
+		        duration: 100
+		    },
+		    position: {my:'left+10 top+192', at: 'left top'}
+		}).dialog('open');
+	}
+
+	$(".normalPopup").each(function() {
+		this.addEventListener("keydown", function(e) {
+			if (e.key !== "Tab" && e.keyCode !== 9) return;
+			var $tabbables = $(this).find(":tabbable");
+			if (!$tabbables.length) return;
+			var atEnd = !e.shiftKey && (e.target === $tabbables.last()[0] || e.target === this);
+			var atStart = e.shiftKey && (e.target === $tabbables.first()[0] || e.target === this);
+			if (atEnd || atStart) e.stopPropagation();
+		}, true);
+	});
+});
+
+$('.viewPopupBtn').on('click',function() {
+	var popupSn = $(this).attr("data-seq");
+
+	$("#popupNormal"+popupSn).dialog('open');
+});
+</script>
+		<!-- //팝업 자세히보기 -->
+
+		<div id="wrap" >
+			<!-- 상단팝업 -->
+			
+
+
+
+			<!-- //상단팝업 -->
+
+			<!-- 헤더 (사이트별) -->
+			
+				
+				
+					
+
+
+
+
+
+	
+	
+	<!-- header -->
+	<header id="header">
+		<div class="header_wrap container">				
+			<div class="header-branding">
+				<h1><a href="/gosil_ms/main.do">
+				<!--LST-->
+						<img src="/images/web/gosil_ms/common/logo.png" alt="고실중학교">
+				<!--LED-->
+					</a>
+				</h1>
+				<button class="searchOpen" id="searchOpen"><i class="ri-search-line"></i><span class="hid">검색 활성화</span></button>				
+				<div class="box_search_0 sch_wrap">
+					<form name="searchForm" id="searchForm" method="POST" target="_blank">
+						<input type="text" placeholder="검색어를 입력해주세요" name="qt" id="total_search" title="검색어를 입력해주세요">
+						<input type="hidden" name="sysId" value="gosil_ms">
+						<button class="srch_btn" onclick="javascript:goSearchForm();"><i class="ri-search-line"></i><span class="hid">검색</span></button>
+					</form>
+					<button class="btnSearchClose" id="btnSearchClose">
+						<i class="xi-close" aria-hidden="true"></i><span class="hid">검색 비활성화</span>
+					</button>
+				</div>					
+				<div class="topUtil">
+					<div class="util_wrap">
+						
+
+
+
+
+
+
+
+<script type="text/javascript">
+	// 로그인 버튼 클릭 시점의 현재 페이지 URL을 returnUrl로 실어서 이동 (이 헤더는 미리 생성/캐시되므로 서버에서 값을 박아둘 수 없음), returnUrl변수에 ?, &값이 치환되어, 페이지 이동시 오류 발생 문제해결
+	function base64UrlEncode(str) {
+		var b64 = btoa(unescape(encodeURIComponent(str)));
+		return b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+	}
+	function goUrl(baseUrl, fromSysId) {
+		var sep = (baseUrl.indexOf('?') > -1) ? '&' : '?';
+		location.href = baseUrl + sep + 'returnUrl=' + base64UrlEncode(location.href) + '&fromSysId=' + encodeURIComponent(fromSysId);
+	}
+</script>
+
+
+
+
+
+
+<ul class="util">
+	<li><a href="" class="totalSearch"><i class="ri-search-line"></i><span>통합검색</span></a></li>
+</ul>
+
+
+<div class="gt-slot" data-gt-slot></div>
+
+<div class="user-menu">
+<button type="button" class="user-trigger" aria-expanded="false" aria-controls="userMenuList"><i class="ri-user-3-line" aria-hidden="true"></i><span>회원메뉴</span><i class="ri-arrow-down-s-line user-caret" aria-hidden="true"></i></button>
+<ul class="user" id="userMenuList">
+	
+		
+					<li class="name mob">로그인 후 이용해주세요</li>
+					<li class="login">
+						<a href="javascript:goUrl('https://hportal.jge.go.kr/portal/lo/login/loginTotalPage.do', 'gosil_ms')"  title="로그인"><span>로그인</span></a></li>
+				
+					
+					
+							
+					
+				
+		
+		
+	
+	
+	
+</ul>
+</div>
+<script>
+(function () {
+	var wrap = document.currentScript && document.currentScript.previousElementSibling;
+	if (!wrap || !wrap.classList.contains('user-menu')) return;
+	var btn = wrap.querySelector('.user-trigger');
+	function setOpen(open, refocus) {
+		wrap.classList.toggle('is-open', open);
+		btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+		if (!open && refocus) btn.focus();
+	}
+	btn.addEventListener('click', function () { setOpen(!wrap.classList.contains('is-open')); });
+	wrap.addEventListener('keydown', function (e) {
+		if (e.key === 'Escape' && wrap.classList.contains('is-open')) { e.preventDefault(); setOpen(false, true); }
+	});
+	wrap.addEventListener('focusout', function (e) {
+		if (!wrap.contains(e.relatedTarget)) setOpen(false);
+	});
+	document.addEventListener('click', function (e) {
+		if (!wrap.contains(e.target)) setOpen(false);
+	});
+})();
+</script>
+
+
+	<ul class="sitemap">
+		<li><a href="#" class="fullmenu" id="fullmenuOpen"><i class="ri-menu-2-line"></i><span>전체메뉴</span></a></li>
+	</ul>
+
+
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<!-- NAV : fullDown / oneDown / oneFull -->
+		<div id="nav" class="oneDown">
+			<div id="blind"></div>
+			<div id="gnb">
+				<!--START-->	
+				
+				<div class="depth01 depWidth">
+					<ul>
+						<li><a href="/gosil_ms/cm/cntnts/cntntsView.do?mi=8890&cntntsId=2337" data-cnnc-mi="8890" ><span>학교소개</span></a>
+							<div class="depth02">
+								<div class="titBox">
+									<strong>학교소개</strong>
+									<p>메뉴를 클릭하시면 <br>해당 페이지로 이동합니다</p>
+								</div>
+								<ul class="group">
+									<li><a href="/gosil_ms/cm/cntnts/cntntsView.do?mi=8890&cntntsId=2337"  ><span>소개글</span></a></li>
+									<li><a id="8892" href="#?mi=8892" data-cnnc-mi="8894" ><span>학교연혁/상징/교가</span></a>
+										<div class="depth03">
+											<ul  class="group">
+												<li><a href="/gosil_ms/hm/hist/selectHistList.do?mi=8894"  ><span>연혁</span></a></li>
+												<li><a href="/gosil_ms/ss/schulSymbol/selectSongSymbolInfo.do?mi=8895"  ><span>상징&amp;교가</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="https://www.schoolinfo.go.kr/Main.do"   rel="noopener noreferrer" target="_blank" title="새창열림" ><span>학교현황</span></a></li>
+									<li><a href="/gosil_ms/na/ntt/selectNttList.do?mi=8907&bbsId=4997"  ><span>학생정현원/결원현황</span></a></li>
+									<li><a href="/gosil_ms/cm/cntnts/cntntsView.do?mi=8910&cntntsId=2340"  ><span>교직원소개</span></a></li>
+									<li><a id="8912" href="#?mi=8912" data-cnnc-mi="8914" ><span>학교배치도</span></a>
+										<div class="depth03">
+											<ul  class="group">
+												<li><a href="/gosil_ms/cm/cntnts/cntntsView.do?mi=8914&cntntsId=2343"  ><span>1층 단면도</span></a></li>
+												<li><a href="/gosil_ms/cm/cntnts/cntntsView.do?mi=8915&cntntsId=2344"  ><span>2층 단면도</span></a></li>
+												<li><a href="/gosil_ms/cm/cntnts/cntntsView.do?mi=8916&cntntsId=2345"  ><span>3층 단면도</span></a></li>
+												<li><a href="/gosil_ms/cm/cntnts/cntntsView.do?mi=8917&cntntsId=2346"  ><span>4층 단면도</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/gosil_ms/lm/location/locationMapView.do?mi=8920"  ><span>오시는 길</span></a></li>
+								</ul>
+							</div>
+						</li>
+						<li><a href="#check" data-cnnc-mi="8965" ><span>교육활동</span></a>
+							<div class="depth02">
+								<div class="titBox">
+									<strong>교육활동</strong>
+									<p>메뉴를 클릭하시면 <br>해당 페이지로 이동합니다</p>
+								</div>
+								<ul class="group">
+									<li><a href="#check" onclick="menuAccessCheck('8965', 'gosil_ms')" ><span>공지사항</span></a></li>
+									<li><a href="/gosil_ms/cm/cntnts/cntntsView.do?mi=8969&cntntsId=2369"  ><span>교육목표</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('8973', 'gosil_ms')" ><span>학교앨범</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('8977', 'gosil_ms')" ><span>학교교육과정</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('8981', 'gosil_ms')" ><span>학교평가</span></a></li>
+									<li><a href="/gosil_ms/ps/schdul/selectSchdulMainList.do?mi=8984"  ><span>이달의 행사</span></a></li>
+									<li><a id="8985" href="#?mi=8985" data-cnnc-mi="8987" ><span>학사일정</span></a>
+										<div class="depth03">
+											<ul  class="group">
+												<li><a href="/gosil_ms/cm/cntnts/cntntsView.do?mi=8987&cntntsId=2374"  ><span>1학기</span></a></li>
+												<li><a href="/gosil_ms/cm/cntnts/cntntsView.do?mi=8990&cntntsId=2375"  ><span>2학기</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="#check" onclick="menuAccessCheck('8993', 'gosil_ms')" ><span>학교 제규정</span></a></li>
+									<li><a href="/gosil_ms/vv/vote/selectVoteViewList.do?mi=9319"  ><span>전자투표</span></a></li>
+									<li><a href="/gosil_ms/qr/qrspns/selectQrspnsList.do?mi=9320"  ><span>설문조사</span></a></li>
+								</ul>
+							</div>
+						</li>
+						<li><a href="#check" data-cnnc-mi="9007" ><span>선생님마당</span></a>
+							<div class="depth02">
+								<div class="titBox">
+									<strong>선생님마당</strong>
+									<p>메뉴를 클릭하시면 <br>해당 페이지로 이동합니다</p>
+								</div>
+								<ul class="group">
+									<li><a href="#check" onclick="menuAccessCheck('9007', 'gosil_ms')" ><span>선생님공지사항</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('9029', 'gosil_ms')" ><span>주간계획</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('9036', 'gosil_ms')" ><span>연수자료실</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('9039', 'gosil_ms')" ><span>각종양식</span></a></li>
+									<li><a id="9043" href="#?mi=9043" data-cnnc-mi="9046" ><span>교직원회</span></a>
+										<div class="depth03">
+											<ul  class="group">
+												<li><a href="/gosil_ms/cm/cntnts/cntntsView.do?mi=9046&cntntsId=2400"  ><span>규약 및 조직</span></a></li>
+												<li><a href="#check" onclick="menuAccessCheck('9049', 'gosil_ms')" ><span>교직원회 게시판</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="#check" onclick="menuAccessCheck('9053', 'gosil_ms')" ><span>성고충상담신고센터</span></a></li>
+								</ul>
+							</div>
+						</li>
+						<li><a href="#check" data-cnnc-mi="9059" ><span>학생마당</span></a>
+							<div class="depth02">
+								<div class="titBox">
+									<strong>학생마당</strong>
+									<p>메뉴를 클릭하시면 <br>해당 페이지로 이동합니다</p>
+								</div>
+								<ul class="group">
+									<li><a href="#check" onclick="menuAccessCheck('9059', 'gosil_ms')" ><span>체험활동안내</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('9060', 'gosil_ms')" ><span>봉사활동안내</span></a></li>
+									<li><a id="9061" href="#?mi=9061" data-cnnc-mi="9062" ><span>학생회</span></a>
+										<div class="depth03">
+											<ul  class="group">
+												<li><a href="/gosil_ms/cm/cntnts/cntntsView.do?mi=9062&cntntsId=2403"  ><span>소개</span></a></li>
+												<li><a href="#check" onclick="menuAccessCheck('9065', 'gosil_ms')" ><span>게시판</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="#check" onclick="menuAccessCheck('9068', 'gosil_ms')" ><span>동아리활동</span></a></li>
+									<li><a id="9071" href="#?mi=9071" data-cnnc-mi="9075" ><span>보건실</span></a>
+										<div class="depth03">
+											<ul  class="group">
+												<li><a href="#check" onclick="menuAccessCheck('9075', 'gosil_ms')" ><span>건강소식</span></a></li>
+												<li><a href="#check" onclick="menuAccessCheck('9080', 'gosil_ms')" ><span>고민상담실</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a id="9082" href="#?mi=9082" data-cnnc-mi="9093" ><span>진로진학상담실</span></a>
+										<div class="depth03">
+											<ul  class="group">
+												<li><a href="#check" onclick="menuAccessCheck('9093', 'gosil_ms')" ><span>안내</span></a></li>
+												<li><a href="#check" onclick="menuAccessCheck('9097', 'gosil_ms')" ><span>진로진학상담</span></a></li>
+												<li><a href="#check" onclick="menuAccessCheck('9102', 'gosil_ms')" ><span>게시판</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a id="9107" href="#?mi=9107" data-cnnc-mi="9109" ><span>Wee 클래스 상담실</span></a>
+										<div class="depth03">
+											<ul  class="group">
+												<li><a href="/gosil_ms/cm/cntnts/cntntsView.do?mi=9109&cntntsId=2411"  ><span>상담실 소개</span></a></li>
+												<li><a href="#check" onclick="menuAccessCheck('9112', 'gosil_ms')" ><span>게시판</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a id="9115" href="#?mi=9115" data-cnnc-mi="9117" ><span>식생활관</span></a>
+										<div class="depth03">
+											<ul  class="group">
+												<li><a href="/gosil_ms/ad/fm/foodmenu/selectFoodMenuView.do?mi=9117"  ><span>이달의 식단</span></a></li>
+												<li><a href="#check" onclick="menuAccessCheck('9119', 'gosil_ms')" ><span>급식정보</span></a></li>
+												<li><a href="#check" onclick="menuAccessCheck('9121', 'gosil_ms')" ><span>영양상담</span></a></li>
+												<li><a href="#check" onclick="menuAccessCheck('9123', 'gosil_ms')" ><span>묻고답하기</span></a></li>
+												<li><a href="https://www.ekape.or.kr/kapecp/ui/kapecp/trust.jsp?searchKeyword=7538300029"   rel="noopener noreferrer" target="_blank" title="새창열림" ><span>맘편한 서비스</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/gosil_ms/presnatn/selectPresnatnHmpgList.do?mi=9321"  ><span>반배정결과 조회</span></a></li>
+									<li><a href="/gosil_ms/el/exprn/selectExprnView.do?mi=32815"  ><span>교외체험학습</span></a></li>
+									<li><a href="/gosil_ms/af/absc/selectAbscList.do?mi=32816"  ><span>결석계</span></a></li>
+								</ul>
+							</div>
+						</li>
+						<li><a href="#check" data-cnnc-mi="9151" ><span>학습마당</span></a>
+							<div class="depth02">
+								<div class="titBox">
+									<strong>학습마당</strong>
+									<p>메뉴를 클릭하시면 <br>해당 페이지로 이동합니다</p>
+								</div>
+								<ul class="group">
+									<li><a href="#check" onclick="menuAccessCheck('9151', 'gosil_ms')" ><span>평가자료실</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('9199', 'gosil_ms')" ><span>교과자료실</span></a></li>
+									<li><a id="9206" href="#?mi=9206" data-cnnc-mi="9209" ><span>독서교육</span></a>
+										<div class="depth03">
+											<ul  class="group">
+												<li><a href="#check" onclick="menuAccessCheck('9209', 'gosil_ms')" ><span>독서마당</span></a></li>
+												<li><a href="https://read365.edunet.net/PureScreen/SchoolSearch?schoolName=%EA%B3%A0%EC%8B%A4%EC%A4%91%ED%95%99%EA%B5%90&provCode=F10&neisCode=F100001472"   rel="noopener noreferrer" target="_blank" title="새창열림" ><span>학교도서관 자료검색</span></a></li>
+												<li><a href="https://read365.edunet.net/"   rel="noopener noreferrer" target="_blank" title="새창열림" ><span>독서로</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a id="9317" href="#?mi=9317"  ><span>방과후학교</span></a>
+										<div class="depth03">
+											<ul  class="group">
+												<li><a href="#check" onclick="menuAccessCheck('9203', 'gosil_ms')" ><span>방과후학교</span></a></li>
+												<li><a href="/gosil_ms/nb/main/selectNbUsrMain.do?mi=9318"  ><span>방과후학교신청</span></a></li>
+											</ul>
+										</div>
+									</li>
+								</ul>
+							</div>
+						</li>
+						<li><a href="/gosil_ms/cm/cntnts/cntntsView.do?mi=9239&cntntsId=2440" data-cnnc-mi="9239" ><span>행정마당</span></a>
+							<div class="depth02">
+								<div class="titBox">
+									<strong>행정마당</strong>
+									<p>메뉴를 클릭하시면 <br>해당 페이지로 이동합니다</p>
+								</div>
+								<ul class="group">
+									<li><a id="9232" href="#?mi=9232" data-cnnc-mi="9239" ><span>학교운영위원회</span></a>
+										<div class="depth03">
+											<ul  class="group">
+												<li><a href="/gosil_ms/cm/cntnts/cntntsView.do?mi=9239&cntntsId=2440"  ><span>조직</span></a></li>
+												<li><a href="#check" onclick="menuAccessCheck('9240', 'gosil_ms')" ><span>규정</span></a></li>
+												<li><a href="#check" onclick="menuAccessCheck('9242', 'gosil_ms')" ><span>게시판</span></a></li>
+												<li><a href="#check" onclick="menuAccessCheck('9245', 'gosil_ms')" ><span>의견수렴</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="#check" onclick="menuAccessCheck('9248', 'gosil_ms')" ><span>학교회계</span></a></li>
+									<li><a id="32818" href="#?mi=32818"  ><span>행정서비스</span></a>
+										<div class="depth03">
+											<ul  class="group">
+												<li><a href="/gosil_ms/cm/cntnts/cntntsView.do?mi=32819&cntntsId=7415"  ><span>공통</span></a></li>
+												<li><a href="/gosil_ms/cm/cntnts/cntntsView.do?mi=32820&cntntsId=7416"  ><span>민원행정</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a id="9249" href="#?mi=9249" data-cnnc-mi="9252" ><span>고장신고</span></a>
+										<div class="depth03">
+											<ul  class="group">
+												<li><a href="#check" onclick="menuAccessCheck('9252', 'gosil_ms')" ><span>정보화기기 고장신고</span></a></li>
+												<li><a href="#check" onclick="menuAccessCheck('9254', 'gosil_ms')" ><span>시설수리요청</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a id="9256" href="#?mi=9256" data-cnnc-mi="9258" ><span>정보공개</span></a>
+										<div class="depth03">
+											<ul  class="group">
+												<li><a href="/gosil_ms/cm/cntnts/cntntsView.do?mi=9258&cntntsId=2444"  ><span>정보공개제도안내</span></a></li>
+												<li><a href="/gosil_ms/cm/cntnts/cntntsView.do?mi=9260&cntntsId=2445"  ><span>비공개대상정보</span></a></li>
+												<li><a href="https://www.open.go.kr/infOthbc/infOthbc/infOthbcFee.do"   rel="noopener noreferrer" target="_blank" title="새창열림" ><span>수수료기준</span></a></li>
+												<li><a href="https://www.open.go.kr/infOthbc/infOthbc/infOthbcLaword.do"   rel="noopener noreferrer" target="_blank" title="새창열림" ><span>청구서식</span></a></li>
+												<li><a href="/gosil_ms/cm/cntnts/cntntsView.do?mi=9264&cntntsId=2446"  ><span>행정정보사전공표</span></a></li>
+												<li><a href="#check" onclick="menuAccessCheck('9267', 'gosil_ms')" ><span>정보공개목록</span></a></li>
+												<li><a href="https://www.open.go.kr/othicInfo/infoList/orginlInfoList.do"   rel="noopener noreferrer" target="_blank" title="새창열림" ><span>공개대상 정보의 원문공개</span></a></li>
+												<li><a href="https://www.open.go.kr/com/main/mainView.do"   rel="noopener noreferrer" target="_blank" title="새창열림" ><span>인터넷정보공개창구</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="/gosil_ms/ba/banner/selectBannerColl.do?mi=9278"  ><span>배너모음</span></a></li>
+									<li><a href="/gosil_ms/fr/fclty/main.do?mi=32817"  ><span>시설예약</span></a></li>
+								</ul>
+							</div>
+						</li>
+						<li><a href="#check" data-cnnc-mi="9287" ><span>열린마당</span></a>
+							<div class="depth02">
+								<div class="titBox">
+									<strong>열린마당</strong>
+									<p>메뉴를 클릭하시면 <br>해당 페이지로 이동합니다</p>
+								</div>
+								<ul class="group">
+									<li><a href="#check" onclick="menuAccessCheck('9287', 'gosil_ms')" ><span>가정통신문</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('9290', 'gosil_ms')" ><span>학부모 마당</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('9292', 'gosil_ms')" ><span>학부모교육</span></a></li>
+									<li><a id="9293" href="#?mi=9293" data-cnnc-mi="9297" ><span>학교홍보자료</span></a>
+										<div class="depth03">
+											<ul  class="group">
+												<li><a href="#check" onclick="menuAccessCheck('9297', 'gosil_ms')" ><span>학교홍보자료</span></a></li>
+												<li><a href="#check" onclick="menuAccessCheck('9295', 'gosil_ms')" ><span>학교동영상</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="#check" onclick="menuAccessCheck('9301', 'gosil_ms')" ><span>자유게시판</span></a></li>
+									<li><a href="https://hakbumo.jge.go.kr/"   rel="noopener noreferrer" target="_blank" title="새창열림" ><span>광주학부모지원센터</span></a></li>
+									<li><a id="9307" href="#?mi=9307" data-cnnc-mi="9308" ><span>청렴관련신고</span></a>
+										<div class="depth03">
+											<ul  class="group">
+												<li><a href="#check" onclick="menuAccessCheck('9308', 'gosil_ms')" ><span>클린신고센터</span></a></li>
+												<li><a href="#check" onclick="menuAccessCheck('9310', 'gosil_ms')" ><span>불법찬조금신고센터</span></a></li>
+											</ul>
+										</div>
+									</li>
+									<li><a href="#check" onclick="menuAccessCheck('9312', 'gosil_ms')" ><span>청렴게시판</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('9313', 'gosil_ms')" ><span>사이버 건의함</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('9314', 'gosil_ms')" ><span>산업안전·보건게시판</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('9315', 'gosil_ms')" ><span>학교방문 사전예약</span></a></li>
+								</ul>
+							</div>
+						</li>
+					</ul>
+				</div>
+				<!--END-->
+			</div>
+		</div>
+		<!-- //NAV : fullDown / oneDown / oneFull -->
+			
+		<div class="popFullmenu">
+			<div class="fullmenu_wrap">
+				<h2>전체메뉴</h2>
+				<div class="popUntil">
+					<ul class="user"></ul>
+					<ul class="util"></ul>
+				</div>
+				<div class="fullmenu_group"></div>
+				<a href="#" id="fullmenuClose" class="fullmenuClose"><span class="hid">사이트맵 비활성화</span><i class="xi-close" aria-hidden="true"></i></a>
+			</div>
+		</div>
+	</header>
+	<!-- //header -->
+
+
+				
+			
+			<!-- //헤더 -->
+
+			<div class="qfAnchor">
+                <div class="qfWrap">
+                    
+
+
+			<!-- 퀵메뉴 -->
+			
+			
+			<!-- //퀵메뉴 -->
+
+					<!-- 바로가기 (사이트별, 없으면 무시) -->
+                    
+					<!-- //바로가기 -->
+                </div>
+            </div>
+
+			<!-- container -->
+			
+				
+					<script>window.sysId = 'gosil_ms';</script>
+					<script type="module" crossorigin src="/assets/app-CyE2DMXb.js"></script>
+<link rel="modulepreload" crossorigin href="/assets/hostConfig-4L8OtMxX.js">
+<link rel="stylesheet" crossorigin href="/assets/app-B6RlDH9s.css">
+<div id="react-root"></div>
+				
+				
+			
+			<!-- //container -->
+
+			<!-- 배너모음 -->
+			
+
+
+
+<!-- 배너 -->
+<div class="foot-banner">
+	<div class="inner">
+		<div class="header-box">
+			<h3>배너모음</h3>
+			<div class="control">
+				<a href="javascript:void(0);" class="prev" aria-disabled="true"><span class="hid">banner 이전</span><i class="ri-arrow-left-s-line" aria-hidden="true"></i></a>
+				<a href="javascript:void(0);" class="stop"><span class="hid">banner 정지</span><i class="ri-pause-mini-line" aria-hidden="true"></i></a>
+				<a href="javascript:void(0);" class="play"><span class="hid">banner 재생</span><i class="ri-play-mini-fill" aria-hidden="true"></i></a>
+				<a href="javascript:void(0);" class="next" aria-disabled="true"><span class="hid">banner 다음</span><i class="ri-arrow-right-s-line" aria-hidden="true"></i></a>					
+				<a href="javascript:;" class="list dialogAllBannerList" onClick="bannerListAct('gosil_ms')" title="배너 리스트"><i class="ri-add-line" aria-hidden="true"></i></a>			
+			</div>
+		</div>
+		<div class="banner-wrap">
+			<div id="banner">
+					
+						<div class="item">
+							<a href="http://online.bokjiro.go.kr/" target="_blank" title="초중고 학생교육급여,교육비 지원 신">
+								
+									<img src="/upload/gosil_ms/ba/ba_dd5a39b1-bdba-4af2-ad20-e8be7cd8d2e7e9f63d2da5ba99b84e5a.png" alt="초중고 학생교육급여,교육비 지원 신">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="http://www.nise.go.kr/" target="_blank" title="장애학생 온라인 학습방 활용 안내">
+								
+									<img src="/upload/gosil_ms/ba/ba_10e8db0d-8841-4a06-9b46-512d21224004456e24dbd8efddd73c82.jpg" alt="장애학생 온라인 학습방 활용 안내">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="http://safe.gen.go.kr/" target="_blank" title="재난대응 안전한국훈련">
+								
+									<img src="/upload/gosil_ms/ba/ba_d71b3ce7-2171-42d6-b7bf-b2952774b326b08fd6441f9744f25398.gif" alt="재난대응 안전한국훈련">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="http://gibu.gen.go.kr/" target="_blank" title="광주교육기부">
+								
+									<img src="/upload/gosil_ms/ba/ba_5457a37e-b7cd-48af-a71e-790cb500f8bb5f100aba65f6664c634c.gif" alt="광주교육기부">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="https://pf.kakao.com/_CxoBxcC" target="_blank" title="다들어줄게">
+								
+									<img src="/upload/gosil_ms/ba/ba_7260062e-a5f7-4462-b647-d2b352cccfb2eb3cfb63b1abc1929323.png" alt="다들어줄게">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="http://www.daitda.or.kr/" target="_blank" title="청소년활동포털 다잇다">
+								
+									<img src="/upload/gosil_ms/ba/ba_bcd0a9c6-d9e2-4d6b-9973-b9e74e9c5644157a5b1998ead06c5951.gif" alt="청소년활동포털 다잇다">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="http://www.schoolhealth.kr/" target="_blank" title="교육부학생건강정보센터">
+								
+									<img src="/upload/gosil_ms/ba/ba_e780b8be-feaf-4825-9f75-f7755e7c3b474b80556cb8ad6aedc770.png" alt="교육부학생건강정보센터">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="https://www.simpan.go.kr/" target="_blank" title="온라인 행정심판">
+								
+									<img src="/upload/gosil_ms/ba/ba_87a40d87-4a9e-4449-9234-9357b798ca2e2cdda59e0ee8618ede9a.gif" alt="온라인 행정심판">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="https://www.kcgp.or.kr/pcMain.do" target="_blank" title="한국도박문제관리센터">
+								
+									<img src="/upload/gosil_ms/ba/ba_789d42eb-67bc-4afc-9b98-88c70a58257ece866f413cc62defd3de.png" alt="한국도박문제관리센터">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="http://www.hischool.go.kr/" target="_blank" title="고입정보 포털사이트">
+								
+									<img src="/upload/gosil_ms/ba/ba_22e0de85-9ec6-4dd8-ba56-15c14aad3b210386caa7cd8bb8b4552c.gif" alt="고입정보 포털사이트">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="" target="_blank" title="교육급여바우처">
+								
+									<img src="/upload/gosil_ms/ba/ba_66f45cc2-dd9b-4216-9d73-6151579a4b597ef4ba8213d2bff0c10c.gif" alt="교육급여바우처">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="" target="_blank" title="공공데이터배너">
+								
+									<img src="/upload/gosil_ms/ba/ba_17033012-8d3c-40f1-b124-cc59bba66fcfc9b618ac18440da9d444.gif" alt="공공데이터배너">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="http://www.greeninet.or.kr/" target="_blank" title="청소년 인터넷 안전망 그린i켐페인">
+								
+									<img src="/upload/gosil_ms/ba/ba_4d94caf2-3923-45f8-87e9-14a851994116ce036ecd11c9fed9087c.gif" alt="청소년 인터넷 안전망 그린i켐페인">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="http://www.textbook114.com/" target="_blank" title="교과서 민원 바로처리 센터">
+								
+									<img src="/upload/gosil_ms/ba/ba_fbdae9bc-77fa-48cb-a9f9-91edc6bd5419bc0c990dda885e859a47.gif" alt="교과서 민원 바로처리 센터">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="https://www.schoolinfo.go.kr/index.jsp?GS_CD=S050001472" target="_blank" title="학교알리미">
+								
+									<img src="/upload/gosil_ms/ba/ba_6114c9c5-43f2-45aa-bf29-d0f99cf972749154049922cce098ca9e.gif" alt="학교알리미">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="http://clean.gen.go.kr/" target="_blank" title="청렴한 광주교육">
+								
+									<img src="/upload/gosil_ms/ba/ba_04fa09c0-478a-4d5b-a5ba-1fa10ed64eb54f513b240d7ff2b2572c.gif" alt="청렴한 광주교육">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="http://www.gj1388.or.kr/" target="_blank" title="청소년상담복지센터">
+								
+									<img src="/upload/gosil_ms/ba/ba_f9595bef-4c63-4a94-adc5-b461b44d0a197f3ae7e82421b8460c4d.gif" alt="청소년상담복지센터">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="https://www.neti.go.kr/" target="_blank" title="중앙교육연수원">
+								
+									<img src="/upload/gosil_ms/ba/ba_77676227-baa7-4431-9b89-bcd264719565931876d0efed677fe00f.gif" alt="중앙교육연수원">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="https://www.kyci.or.kr/" target="_blank" title="한국청소년상담복지개발원">
+								
+									<img src="/upload/gosil_ms/ba/ba_d7287f03-7215-40ec-8eaa-766f488a2eee6d9a3c1fb6529bf629ab.gif" alt="한국청소년상담복지개발원">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="http://www.edunet.net/" target="_blank" title="에듀넷">
+								
+									<img src="/upload/gosil_ms/ba/ba_e070a5ad-7b97-41e0-a037-9c8ae62f9549251a9d79ae6e5ec8a11d.gif" alt="에듀넷">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="https://www.moe.go.kr/" target="_blank" title="교육부">
+								
+									<img src="/upload/gosil_ms/ba/ba_d5dcd4d3-0564-4f41-a0bc-149e1c3be90343eaed5e647a07122cc5.gif" alt="교육부">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="https://www.iapc.or.kr/" target="_blank" title="스마트쉼센터">
+								
+									<img src="/upload/gosil_ms/ba/ba_362ad52c-259f-4a92-875c-d2bd4f0645afbcec5562d4699ce36dba.gif" alt="스마트쉼센터">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="http://www.gen.go.kr/main/main.php" target="_blank" title="광주광역시교육청">
+								
+									<img src="/upload/gosil_ms/ba/ba_2f3c9002-7bed-47c7-9f9a-111088714c2425e0a7b000387ce55bda.gif" alt="광주광역시교육청">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="http://hakbumo.gen.go.kr/" target="_blank" title="광주학부모지원센터">
+								
+									<img src="/upload/gosil_ms/ba/ba_7190c512-0698-44f5-9c9e-6f5fad0d0bd2d117ef385e23a091da51.jpg" alt="광주학부모지원센터">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="http://book.gen.go.kr/" target="_blank" title="독서교육종합지원시스템">
+								
+									<img src="/upload/gosil_ms/ba/ba_74aca5a7-eb84-40da-a1be-9f1a4c98316bd5c743bdd98eef418499.jpg" alt="독서교육종합지원시스템">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="https://e-voucher.kosaf.go.kr/" target="_blank" title="2024학년도 교육급여 바우처">
+								
+									<img src="/upload/gosil_ms/ba/ba_12e389e9-eb82-40ce-8056-fe11b4206e05e99effbd08b42a85588c.gif" alt="2024학년도 교육급여 바우처">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="https://www.dbdbschool.kr/go/ai/0pr9b7r" target="_blank" title="자유학기 수강신청 배너">
+								
+									<img src="/upload/gosil_ms/ba/ba_dc26d256-34ae-478e-9ea1-7258e58d84aaaadc89e63bacc4a068ff.gif" alt="자유학기 수강신청 배너">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="https://kocsc.or.kr/sec/rnc/iPinCert.do?conText=%2Fmain&amp;joinType=24&amp;explain=true" target="_blank" title="디지털 성범죄 피해 신고">
+								
+									<img src="/upload/gosil_ms/ba/ba_cad55048-e8a7-4ea1-a8bf-5ecf3e7d30243dec5a391879a9140649.jpg" alt="디지털 성범죄 피해 신고">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="https://gjparentswa.glink.kr/" target="_blank" title="학부모통합플랫폼「광주학부모와」안내">
+								
+									<img src="/upload/gosil_ms/ba/ba_82eebcd7-e86d-4d2a-94d6-92ba6f3e7f03f3cf202021b355953071.gif" alt="학부모통합플랫폼「광주학부모와」안내">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="https://naver.me/Gxr9EZjd" target="_blank" title="학부모 교실">
+								
+									<img src="/upload/gosil_ms/ba/ba_9d309c52-7ed9-4978-9440-2147bff992779807d197b22342b8c96a.jpg" alt="학부모 교실">
+								
+								
+							</a>
+						</div>
+					
+						<div class="item">
+							<a href="/upload/gosil_ms/old_ba/savefile/popup/20260610615.jpg" target="_blank" title="2026년 사이버폭력 예방교육주간">
+								
+									<img src="/upload/gosil_ms/ba/ba_ebb4dbad-c2d0-46e3-9969-cfedd198221c84a5e19cd8028f5ff84d.jpg" alt="2026년 사이버폭력 예방교육주간">
+								
+								
+							</a>
+						</div>
+					
+			</div>
+		</div>
+	</div>
+</div>
+<!-- // 배너 -->
+			<!-- footer (사이트별) -->
+			
+
+
+
+			<!-- 퀵메뉴 -->
+			
+			<!-- //퀵메뉴 -->
+
+			<footer id="footer">			
+				<div class="inner">
+					<div class="f-btm">
+						<div class="f-btm-text">
+							<div class="f-menu">
+								<!--LPM_START-->
+						
+						<ul>
+							<li><a href="/gosil_ms/lm/location/locationMapView.do?mi=8920" >찾아오시는 길</a></li>
+							<li><a href="/gosil_ms/iv/indvdlView/selectCpyrhtView.do" >저작권신고</a></li>
+							<li><a href="/gosil_ms/iv/indvdlView/selectIndvdlView.do" ><strong>개인정보처리방침</strong></a></li>
+							<li><a href="/gosil_ms/iv/indvdlView/selectVideoView.do" >고정형 영상정보처리기기 운영ㆍ관리방침</a></li>
+						</ul>
+								<!--LPM_END-->
+								
+								<!-- 방문통계 -->
+								<div class="visitor">
+									
+
+
+<div class="visitant">
+	<a href="#visitantList" onclick="viewVisitCnt('gosil_ms');" class="list hash" title="방문통계 리스트">
+		<span>방문통계 보기</span>
+		<i class="xi-chart-bar" aria-hidden="true"></i>
+	</a>
+</div>
+
+<div class="lyrPop" id="visitantList">
+	<div class="lyrWrap">
+		<div class="tit">
+			<h2>방문자 통계 리스트</h2>
+		</div>
+		<div class="inner">
+			<ul class="visList">
+				<li>오늘 방문객 <strong class="todayVisit">0명</strong></li>
+				<li>전체 방문객 <strong class="totalVisit">0명</strong></li>
+			</ul>
+		</div>
+		<a href="#visitantList" class="btnClose hashClose"><i class="xi-close" aria-hidden="true"></i><em class="hid">방문자 통계 닫기</em></a>
+	</div>
+</div>
+
+<script>
+// 누리집 하단 방문통계 뷰
+function viewVisitCnt(sysId){
+	$.ajax({
+		type : "post",
+		dataType : "json",
+		url : "/" + sysId + "/st/visit/selectVisitTodayToal.do",
+		data : {
+			sysId : sysId
+		},
+		success : function(result){
+			var todayLi = result.todayCount + "명";
+			var totalLi = result.totalCount + "명";
+
+			$("#visitantList ul .todayVisit").html(todayLi);
+			$("#visitantList ul .totalVisit").html(totalLi);
+		},
+		error:function(data){
+			alert("오류가 발생하였습니다.\n관리자에게 문의하세요.");
+		}
+	});
+}
+</script>
+								</div>
+							</div>							
+						</div>			
+					</div>
+										
+					<div class="f-cnt">
+						<div class="f-info">
+							
+							
+								
+									<p class="info-addr">
+										62223 전남광주통합특별시 광산구 풍영로 229번길 30
+									</p>
+								
+								<ul class="info-cs">
+									
+										<li><strong class="strong">TEL</strong> 교무실 : 062-960-5600 Fax : 062-960-5609 / 행정실 : 062-960-5673 Fax : 062-960-5679 / 당직실 : 062-960-5699</li>
+									
+									
+								</ul>
+							
+						</div>				
+						
+						
+						
+							<p class="f-copy">COPYRIGHT © 2026 고실중학교. ALL RIGHTS RESERVED.</p>
+							
+						
+						<!-- 방문자 통계 및 구글번역 -->
+						
+						
+							
+						
+
+
+<div class="gbSchlTrans">
+	<div id="google_translate_element"></div>
+</div>
+<script>
+function googleTranslateElementInit() {
+	  new google.translate.TranslateElement({pageLanguage: 'ko', includedLanguages: 'en,vi,zh-CN,zh-TW,tl,ja,ru,th,mn,uz,ky,kk,km', layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL}, 'google_translate_element');
+	}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script>
+(function () {
+	// transLanguage.jsp의 언어코드-한글명 목록과 1:1매칭 (재정렬 시 텍스트 매칭용)
+	var LNG_ORDER_LIST = {
+		"gl": "갈리시아어", "gn": "과라니어", "gu": "구자라트어", "el": "그리스어", "nl": "네덜란드어",
+		"ne": "네팔어", "no": "노르웨이어", "da": "덴마크어", "doi": "도그리어", "de": "독일어",
+		"dv": "디베히어", "lo": "라오어", "lv": "라트비아어", "la": "라틴어", "ru": "러시아어",
+		"lg": "루간다어", "ro": "루마니아어", "lb": "룩셈부르크어", "lt": "리투아니아어", "ln": "링갈라어",
+		"mr": "마라티어", "mi": "마오리어", "mai": "마이틸어", "mk": "마케도니아어", "mg": "말라가시어",
+		"ml": "말라얄람어", "ms": "말레이어", "mni-Mtei": "메이테이어(마니푸르어)", "mt": "몰타어", "mn": "몽골어",
+		"hmn": "몽어", "my": "미얀마어(버마어)", "lus": "미조어", "eu": "바스크어", "bm": "밤바라어",
+		"vi": "베트남어", "be": "벨라루스어", "bn": "벵골어", "bs": "보스니아어", "bho": "보즈푸리어",
+		"nso": "북소토어", "bg": "불가리아어", "sm": "사모아어", "sa": "산스크리트", "sr": "세르비아어",
+		"ceb": "세부아노어", "st": "세소토어", "so": "소말리아어", "sn": "쇼나어", "su": "순다어",
+		"sw": "스와힐리어", "sv": "스웨덴어", "gd": "스코틀랜드 게일어", "es": "스페인어", "sk": "슬로바키아어",
+		"sl": "슬로베니아어", "sd": "신디어", "si": "싱할라어", "ar": "아랍어", "hy": "아르메니아어",
+		"as": "아삼어", "ay": "아이마라어", "is": "아이슬란드어", "ht": "아이티 크리올어", "ga": "아일랜드어",
+		"az": "아제르바이잔어", "af": "아프리칸스어", "sq": "알바니아어", "am": "암하라어", "et": "에스토니아어",
+		"eo": "에스페란토어", "ee": "에웨어", "en": "영어", "om": "오로모어", "or": "오리야어",
+		"yo": "요루바어", "ur": "우르두어", "uz": "우즈베크어", "uk": "우크라이나어", "cy": "웨일즈어",
+		"ug": "위구르어", "ig": "이그보어", "yi": "이디시어", "it": "이탈리아어", "id": "인도네시아어",
+		"ilo": "일로카노어", "ja": "일본어", "jw": "자바어", "ka": "조지아어", "zu": "줄루어",
+		"zh-CN": "중국어(간체)", "zh-TW": "중국어(번체)", "ny": "체와어", "cs": "체코어", "ts": "총가어",
+		"kk": "카자흐어", "ca": "카탈로니아어", "kn": "칸나다어", "qu": "케추아어", "co": "코르시카어",
+		"xh": "코사어", "gom": "콘칸어", "ckb": "쿠르드어(소라니)", "ku": "쿠르드어(쿠르만지)", "hr": "크로아티아어",
+		"kri": "크리오어", "km": "크메르어", "rw": "키냐르완다어", "ky": "키르기스어", "ta": "타밀어",
+		"tg": "타지크어", "tt": "타타르어", "th": "태국어", "tr": "터키어", "te": "텔루구어",
+		"tk": "투르크멘어", "ak": "트위어", "ti": "티그리냐어", "ps": "파슈토어", "pa": "펀자브어",
+		"fa": "페르시아어", "pt": "포르투갈어", "pl": "폴란드어", "fr": "프랑스어", "fy": "프리지아어",
+		"fi": "핀란드어", "tl": "필리핀어", "haw": "하와이어", "ha": "하우사어", "ko": "한국어",
+		"hu": "헝가리어", "iw": "히브리어", "hi": "힌디어"
+	};
+
+	// 관리자가 설정한 순서 (transLanguage.jsp에서 sortable로 정한 순서 그대로)
+	var desiredOrder = 'en,vi,zh-CN,zh-TW,tl,ja,ru,th,mn,uz,ky,kk,km'.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+
+	function reorderGoogleMenu(doc) {
+		var container = doc.querySelector('table tbody tr td') || doc.querySelector('table tr td');
+		if (!container) return false;
+
+		var items = Array.prototype.slice.call(container.querySelectorAll('a'));
+		if (!items.length) return false;
+
+		var nameToCode = {};
+		Object.keys(LNG_ORDER_LIST).forEach(function (code) { nameToCode[LNG_ORDER_LIST[code]] = code; });
+
+		var fixedItems = [];
+		var langItems = {};
+		items.forEach(function (a) {
+			var span = a.querySelector('.text');
+			var text = span ? span.textContent.trim() : '';
+			var code = nameToCode[text];
+			if (code) {
+				langItems[code] = a;
+			} else {
+				fixedItems.push(a); // 원문보기 등 언어 목록이 아닌 고정 항목
+			}
+		});
+
+		var ordered = [];
+		desiredOrder.forEach(function (code) {
+			if (langItems[code]) ordered.push(langItems[code]);
+		});
+		Object.keys(langItems).forEach(function (code) {
+			if (ordered.indexOf(langItems[code]) === -1) ordered.push(langItems[code]); // 누락 방지
+		});
+
+		if (!ordered.length) return false;
+
+		fixedItems.concat(ordered).forEach(function (el) { container.appendChild(el); });
+		return true;
+	}
+
+	function watchAndReorder() {
+		var tries = 0;
+		var timer = setInterval(function () {
+			tries++;
+			var frames = document.querySelectorAll('iframe.skiptranslate');
+			for (var i = 0; i < frames.length; i++) {
+				var f = frames[i];
+				if ((f.title || '').indexOf('번역') === -1) continue;
+				var doc = f.contentDocument;
+				if (doc && doc.querySelector('table')) {
+					if (reorderGoogleMenu(doc)) {
+						clearInterval(timer);
+						return;
+					}
+				}
+			}
+			if (tries > 40) clearInterval(timer);
+		}, 100);
+	}
+
+	document.addEventListener('click', function (e) {
+		if (e.target.closest && e.target.closest('.goog-te-gadget-simple')) {
+			watchAndReorder();
+		}
+	}, true);
+})();
+</script>
+
+
+<script src="/js/common/lngFlag.js"></script>
+<script>
+(function () {
+	var wrap = document.querySelector('.gbSchlTrans');
+	var order = 'en,vi,zh-CN,zh-TW,tl,ja,ru,th,mn,uz,ky,kk,km'.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+	if (!wrap || !order.length || !window.LNG_FLAG) return;
+
+	var KO_LABEL = '한국어 (원문)';
+	var slot = document.querySelector('#header [data-gt-slot]');
+
+	function readLang() {
+		var m = document.cookie.match(/(?:^|;\s*)googtrans=\/[^\/;]*\/([^;]+)/);
+		return m ? decodeURIComponent(m[1]) : 'ko';
+	}
+
+	// 번역 해제: googtrans 쿠키를 가능한 도메인 범위에서 모두 지우고 새로고침
+	function clearTranslation() {
+		var host = location.hostname.split('.');
+		var domains = ['', location.hostname];
+		for (var i = 1; i < host.length - 1; i++) domains.push('.' + host.slice(i).join('.'));
+		domains.forEach(function (d) {
+			document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+		});
+		location.reload();
+	}
+
+	function flagEl(code) {
+		var img = window.flagImg ? window.flagImg(code) : null;
+		if (!img) return null;
+		img.className = 'gt-flag';
+		return img;
+	}
+
+	function build(combo) {
+		var names = {};
+		Array.prototype.forEach.call(combo.options, function (o) {
+			if (o.value) names[o.value] = o.textContent.trim();
+		});
+		var codes = order.filter(function (c) { return names[c]; });
+		if (!codes.length) return false;
+
+		var menu = document.createElement('div');
+		menu.className = slot ? 'gt-menu gt-menu--header' : 'gt-menu';
+
+		var trigger = document.createElement('button');
+		trigger.type = 'button';
+		trigger.className = 'gt-trigger';
+		trigger.setAttribute('aria-haspopup', 'listbox');
+		trigger.setAttribute('aria-expanded', 'false');
+
+		var list = document.createElement('div');
+		list.className = 'gt-list gt-list--split';
+		list.setAttribute('role', 'listbox');
+		list.setAttribute('aria-label', '언어 선택');
+		list.id = 'gtList';
+		list.hidden = true;
+		trigger.setAttribute('aria-controls', list.id);
+
+		var FEAT_COUNT = 6;
+		function group(cls, label) {
+			var ul = document.createElement('ul');
+			ul.className = cls;
+			ul.setAttribute('role', 'group');
+			ul.setAttribute('aria-label', label);
+			return ul;
+		}
+		var featUl = group('gt-feat', '주요 언어');
+		var moreUl = group('gt-more', '그 밖의 언어');
+
+		var optEls = [];
+		function addItem(code, label, target, withFlag) {
+			var li = document.createElement('li');
+			li.setAttribute('role', 'option');
+			li.setAttribute('data-lang', code);
+			li.tabIndex = -1;
+			var f = withFlag ? flagEl(code) : null;
+			if (f) li.appendChild(f);
+			var t = document.createElement('span');
+			t.className = 'gt-name';
+			t.textContent = label;
+			li.appendChild(t);
+			target.appendChild(li);
+			optEls.push(li);
+		}
+		codes.slice(0, FEAT_COUNT).forEach(function (c) { addItem(c, names[c], featUl, true); });
+		addItem('ko', KO_LABEL, moreUl, false);
+		codes.slice(FEAT_COUNT).forEach(function (c) { addItem(c, names[c], moreUl, false); });
+		list.appendChild(featUl);
+		list.appendChild(moreUl);
+
+		function showCurrent() {
+			var cur = readLang();
+			if (!names[cur]) cur = 'ko';
+			trigger.textContent = '';
+			optEls.forEach(function (li) {
+				li.setAttribute('aria-selected', li.getAttribute('data-lang') === cur ? 'true' : 'false');
+			});
+			if (slot) {
+				var gi = document.createElement('i');
+				gi.className = 'ri-global-line gt-globe';
+				gi.setAttribute('aria-hidden', 'true');
+				var gt = document.createElement('span');
+				gt.className = 'gt-current notranslate';
+				gt.setAttribute('translate', 'no');
+				gt.textContent = 'Language';
+				var gc = document.createElement('i');
+				gc.className = 'ri-arrow-down-s-line gt-caret';
+				gc.setAttribute('aria-hidden', 'true');
+				trigger.appendChild(gi);
+				trigger.appendChild(gt);
+				trigger.appendChild(gc);
+				trigger.setAttribute('aria-label', 'Language 언어 선택 (현재: ' + (cur === 'ko' ? KO_LABEL : names[cur]) + ')');
+				return;
+			}
+			var f = cur === 'ko' ? null : flagEl(cur); // 번역 전(원문)에는 국기 없이 안내 문구만
+			if (f) trigger.appendChild(f);
+				else { var ic = document.createElement('img'); ic.className = 'gt-icon'; ic.src = '/images/common/google_g.svg'; ic.alt = ''; trigger.appendChild(ic); }
+			var t = document.createElement('span');
+			t.className = 'gt-current';
+			t.textContent = cur === 'ko' ? '언어선택' : names[cur];
+			trigger.appendChild(t);
+		}
+
+		function open() {
+			list.hidden = false;
+			trigger.setAttribute('aria-expanded', 'true');
+			var sel = list.querySelector('[aria-selected="true"]') || optEls[0];
+			sel.focus();
+		}
+		function close(refocus) {
+			list.hidden = true;
+			trigger.setAttribute('aria-expanded', 'false');
+			if (refocus) trigger.focus();
+		}
+
+		function choose(code) {
+			close(true);
+			if (code === readLang()) return;
+			if (code === 'ko') { clearTranslation(); return; }
+			combo.value = code;
+			combo.dispatchEvent(new Event('change'));
+			// 번역이 실제로 걸리지 않았으면(Google 내부 구조 변경 등) 원래 위젯으로 되돌린다
+			setTimeout(function () {
+				if (readLang() !== code) fallback();
+				else showCurrent();
+			}, 2500);
+		}
+
+		var bar = null;
+		var mq = window.matchMedia ? window.matchMedia('(max-width:480px)') : null;
+		function place() {
+			if (!slot || !menu.parentNode) return;
+			close(false);
+			var top = document.querySelector('.popFullmenu .popUntilTop');
+			if (mq && mq.matches && top) {
+				if (top.querySelector(':scope > :not(.popUntilTop-bar):not(.gt-menu)')) {
+					if (!bar) {
+						bar = document.createElement('span');
+						bar.className = 'popUntilTop-bar';
+						bar.setAttribute('aria-hidden', 'true');
+					}
+					top.appendChild(bar);
+				}
+				top.appendChild(menu);
+			} else {
+				if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
+				slot.appendChild(menu);
+			}
+		}
+
+		function fallback() {
+			if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
+			if (menu.parentNode) menu.parentNode.removeChild(menu);
+			wrap.classList.remove('gt-ready', 'gt-moved');
+			var eng = document.getElementById('google_translate_element');
+			if (eng) eng.removeAttribute('inert');
+		}
+
+		trigger.addEventListener('click', function () { list.hidden ? open() : close(false); });
+		list.addEventListener('click', function (e) {
+			var li = e.target.closest('li[data-lang]');
+			if (li) choose(li.getAttribute('data-lang'));
+		});
+		list.addEventListener('keydown', function (e) {
+			var i = optEls.indexOf(document.activeElement);
+			if (e.key === 'Escape') { e.preventDefault(); close(true); }
+			else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); optEls[Math.min(i + 1, optEls.length - 1)].focus(); }
+			else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); optEls[Math.max(i - 1, 0)].focus(); }
+			else if (e.key === 'Home') { e.preventDefault(); optEls[0].focus(); }
+			else if (e.key === 'End') { e.preventDefault(); optEls[optEls.length - 1].focus(); }
+			else if (e.key === 'Enter' || e.key === ' ') {
+				e.preventDefault();
+				if (i > -1) choose(optEls[i].getAttribute('data-lang'));
+			}
+			else if (e.key === 'Tab') close(false);
+		});
+		document.addEventListener('click', function (e) {
+			if (!menu.contains(e.target)) close(false);
+		});
+
+		menu.appendChild(trigger);
+		menu.appendChild(list);
+		(slot || wrap).appendChild(menu);
+		if (slot) {
+			wrap.classList.add('gt-moved');
+			place();
+			if (mq) {
+				if (mq.addEventListener) mq.addEventListener('change', place);
+				else if (mq.addListener) mq.addListener(place);
+			}
+		}
+		showCurrent();
+
+		var engine = document.getElementById('google_translate_element');
+		if (engine) engine.setAttribute('inert', '');
+		wrap.classList.add('gt-ready');
+		return true;
+	}
+
+	var tries = 0;
+	var timer = setInterval(function () {
+		tries++;
+		var combo = wrap.querySelector('select.goog-te-combo');
+		if (combo && combo.options.length > 1) {
+			clearInterval(timer);
+			try { build(combo); } catch (err) {
+				var m = document.querySelector('.gt-menu');
+				if (m && m.parentNode) m.parentNode.removeChild(m);
+				wrap.classList.remove('gt-ready', 'gt-moved');
+			}
+		} else if (tries > 100) {
+			clearInterval(timer);
+		}
+	}, 100);
+})();
+</script>
+
+						<!-- 구글 번역 스크립트 -->	
+					</div>
+					<a href="#" class="btn_top"><i class="ri-skip-up-line" aria-hidden="true"></i><em class="hid">상단이동</em></a>
+				</div>
+			</footer>
+
+			<script>
+			(function(){
+				var $visitor = $('#footer .f-btm .f-menu .visitor');
+				var $trans = $('#footer .f-cnt .gbSchlTrans');
+				if (!$visitor.length || !$trans.length) return;
+
+				var $transHome = $trans.parent();
+				var $familySite = $('#familySiteOpen');
+				var $familySiteHome = $familySite.length ? $familySite.parent() : null;
+				var mq = window.matchMedia('(max-width:1024px)');
+
+				function layout(matches){
+					if (matches) {
+						$trans.insertAfter($visitor);
+						if ($familySite.length) $familySite.insertAfter($trans);
+					} else {
+						$trans.appendTo($transHome);
+						if ($familySite.length && $familySiteHome) $familySite.appendTo($familySiteHome);
+					}
+				}
+
+				mq.addEventListener('change', function(e){ layout(e.matches); });
+				layout(mq.matches);
+			})();
+			</script>
+			
+			
+
+			<!-- //footer -->
+		</div>
+
+		<!-- 위젯 001 -->
+		
+
+
+
+
+
+
+
+		<!-- //위젯 001 -->
+		
+
+
+
+
+
+
+
+	</body>
+</html>

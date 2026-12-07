@@ -1,0 +1,1722 @@
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=2, user-scalable=yes">
+<script src="/v4/www/js/jquery-3.7.1.min.js"></script>
+<script src="/v4/www/js/jquery.bxslider.min.js"></script>
+<link rel="apple-touch-icon" href="/v4/www/favicon_JBE.ico">
+<link rel="shortcut icon" href="/v4/www/favicon_JBE.ico">
+<script src="/v4/www/js/jquery.bpopup-0.11.0.min.js"></script>
+<script src="/v4/www/js/jquery-ui-1.14.1.usim.min.js"></script>
+<script src="/v4/www/js/default.js"></script>
+ 
+<link rel="stylesheet" type="text/css" href="/v4/www/css/jquery-ui-1.14.1.css">
+<link rel="stylesheet" type="text/css" href="/v4/www/css/style2.css">
+<link rel="stylesheet" type="text/css" href="/v4/www/css/error.css">
+
+
+<link rel="stylesheet" type="text/css" href="/v4/www/css/mobile_menu.css">
+<link rel="stylesheet" type="text/css" href="/v4/www/tpl/skin001/css/default.css">
+<link rel="stylesheet" type="text/css" href="/v4/hosts/kacheon/M01/skin001/css/main.css">
+<script src="/v4/www/js/menu2.js" nonce="43239f97-72d8-4a2f-a1c5-3d3d00c02ec4"></script>
+<meta name="title" content="가천초등학교">
+<meta name="description" content="가천초등학교 홈페이지입니다. 주소:전북특별자치도 완주군 경천면 경가천길 148-9 , 전화:교무실:262-9175">
+
+<meta property="og:url" content="https://school.jbedu.kr/kacheon/index.do">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="가천초등학교">
+<meta property="og:title" content="가천초등학교">
+<meta property="og:description" content="가천초등학교 홈페이지입니다. 주소:전북특별자치도 완주군 경천면 경가천길 148-9 , 전화:교무실:262-9175">
+<meta property="og:image" content="https://school.jbedu.kr/v4/hosts/kacheon/M01/logo.png">
+<title>가천초등학교</title>
+
+<script nonce="43239f97-72d8-4a2f-a1c5-3d3d00c02ec4">
+$j(document).ready(function(a){
+	$j.ajax({
+		type:"GET",
+		url:"/_cmm/counter/visit/kacheon.do",
+		dataType:"text",
+		success:function(t){
+		},error:function(request,status,error){
+		}
+	});
+});
+</script>
+</head>
+<body><script nonce="43239f97-72d8-4a2f-a1c5-3d3d00c02ec4">
+$j(document).ready(function () {
+
+  function setQuickMenuState() {
+    if ($j(window).width() >= 1700) {
+      $j('#quickMenuToggle').addClass('active').attr('aria-expanded', 'true');
+      $j('#quickMenuContent').removeClass('hidden');
+    } else {
+      $j('#quickMenuToggle').removeClass('active').attr('aria-expanded', 'false');
+      $j('#quickMenuContent').addClass('hidden');
+    }
+  }
+
+  // 최초 실행
+  setQuickMenuState();
+
+  // 화면 리사이즈 대응
+  $j(window).on('resize', function () {
+    setQuickMenuState();
+  });
+
+  // 클릭 이벤트
+  $j('#quickMenuToggle').on('click', function () {
+    $j('#quickMenuContent').toggleClass('hidden');
+    $j(this).toggleClass('active');
+
+    if ($j(this).hasClass("active")) {
+      $j(this).attr('aria-expanded', 'true');
+    } else {
+      $j(this).attr('aria-expanded', 'false');
+    }
+  });
+
+});
+</script>
+
+
+<link rel="stylesheet" href="/v4/www/css/swiper-bundle.min.11.2.4.css">
+<script src="/v4/www/js/swiper-bundle.min.11.2.4.js" nonce="43239f97-72d8-4a2f-a1c5-3d3d00c02ec4"></script>
+<script nonce="43239f97-72d8-4a2f-a1c5-3d3d00c02ec4">
+$j(function() {
+	$j("#usm-main-brd1-id").tabs();
+	/* 앨범 탭 사용 시 주석 제거
+	$j("#usm-main-alb1-id").tabs();
+	*/
+})
+</script>
+
+<ul id="usm-access">
+	<li><a href="#usm-menu-wrap-id" title="메인 메뉴로 이동합니다.">메인메뉴 바로가기</a></li>
+	<li><a href="#usm-middle-id" title="본문으로 이동합니다.">본문내용 바로가기</a></li>
+</ul>
+
+<div id="usm-quickMenuWrap-id">
+		<button type="button" id="quickMenuToggle" class="usm-quick-icon" aria-controls="quickMenuContent" aria-expanded="false">퀵메뉴</button>
+		<ul id="quickMenuContent" class="usm-quickMenu hidden">
+						<li><a href="/kacheon/MABACBD"><span data-color="#000000" data-over="#000000">학부모 민원상담 예약신청</span></a></li>
+						<li><a href="https://www.jbe.go.kr/finance/index.jbe?menuCd=DOM_000002306000000000" target="_blank" rel="noopener noreferrer" title="새 창 열림">학교재정공개</a></li>
+				
+		</ul>
+<script nonce="43239f97-72d8-4a2f-a1c5-3d3d00c02ec4">
+$j(function() {
+	$j('#quickMenuContent li span[data-color]').each(function() {
+        var color = $j(this).data('color');
+        $j(this).css('color', color);
+    });
+    
+    $j('#quickMenuContent li span[data-over]').on({
+        mouseover: function() {
+            var overColor = $j(this).data('over');
+            $j(this).css('color', overColor);
+        },
+        mouseout: function() {
+            var originColor = $j(this).data('color');
+            $j(this).css('color', originColor || '#000000');
+        }
+    });
+});
+</script>
+</div>
+
+<div id="usm-wrap-id"> <!-- usm-wrap-id S-->
+	<header id="usm-top-id" > <!-- usm-top-id S--> 
+<div class="top-wrap">
+	<h1 id="usm-logo-wrap-id">
+		<a href="/kacheon/M01/index.do"><img src="/v4/hosts/kacheon/M01/logo.png" alt="가천초등학교"></a>
+	</h1>
+	<div class="usm-util-menu">
+		<div id="usm-util-wrap-id">
+<script>
+$j(document).ready(function() {
+	$j(".usm-top-logout a").click(function(){
+		if( confirm("로그아웃 하시겠습니까?")) {
+			return true;
+		}
+		return false;
+	});
+	
+	$j('.usm-fabtn').click(function(event){
+	    event.stopPropagation();
+	    $j('.usm-favorite').toggle();
+	});
+	
+	$j(".usm-fa-close").click(function(){
+		$j(".usm-favorite").hide();
+	});
+});
+</script>
+
+<ul>
+		<li class="usm-top-login"><a href="/passni5/login.do?homeCd=kacheon">로그인</a></li>
+	<li><a href="/kacheon/M010102/index.do">사이트맵</a></li>
+	<li><a href="/kacheon/search.do">통합검색</a></li>
+</ul>
+		</div>
+		<div class="spinner-master">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+		</div>
+	</div>
+</div>
+<div class="menu-wrap">
+	<nav id="usm-menu-wrap-id">
+ <ul>
+ 	<li class="">
+ 		<a href="/kacheon/M0102/index.do">학교소개</a>
+ 			<div class="depth2"><div class="depth2-nme">학교소개</div>
+ <ul>
+ 	<li class="">
+ 		<a href="/kacheon/MABACBE/index.do">학교장 인사말</a>
+ 			
+			
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/M010209/index.do">학교연혁</a>
+ 			
+			
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/M010203/index.do">학교상징</a>
+ 			
+			
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/MABACBF/index.do">학교현황</a>
+ 			
+			
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/M010205/index.do">가천교육 추진방향</a>
+ 			
+			
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/M010210/index.do">교직원소개</a>
+ 			
+			
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/M010207/index.do">오시는길</a>
+ 			
+			
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/M010208/index.do">학교알리미</a>
+ 			
+			
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/MABACBB/index.do">학교시설예약</a>
+ 			
+			
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/MABACBD/index.do">학부모 민원상담 예약신청</a>
+ 			
+			
+	</li>
+</ul>
+			</div>
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/M0104/index.do">소식마당</a>
+ 			<div class="depth2"><div class="depth2-nme">소식마당</div>
+ <ul>
+ 	<li class="">
+ 		<a href="/kacheon/M010401/index.do">공지사항</a>
+ 			
+			
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/M010402/index.do">월중행사</a>
+ 			
+			
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/M010403/index.do">학교앨범</a>
+ 			
+			
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/MABAEBC/index.do">가정통신문</a>
+ 			
+			
+	</li>
+ 	<li class=" pc_hide M010411">
+ 		<a href="/kacheon/M010411/index.do">석면관련정보</a>
+ 			
+			
+	</li>
+</ul>
+			</div>
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/M0103/index.do">학생마당</a>
+ 			<div class="depth2"><div class="depth2-nme">학생마당</div>
+ <ul>
+ 	<li class="">
+ 		<a href="/kacheon/M010301/index.do">우리반홈페이지</a>
+ 			
+			
+	</li>
+ 	<li class=" pc_hide M010302">
+ 		<a href="/kacheon/M010302/index.do">다모임과 두레활동</a>
+ 			
+			
+	</li>
+ 	<li class=" pc_hide M010305">
+ 		<a href="/kacheon/M010305/index.do">방과후학교</a>
+ 			
+ <ul>
+ 	<li class=" pc_hide M01030504">
+ 		<a href="/kacheon/M01030504/index.do">2008 방과후학교</a>
+ 			
+			
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/M01030502/index.do">방과후모임방</a>
+ 			
+			
+	</li>
+</ul>
+			
+	</li>
+ 	<li class=" pc_hide M010306">
+ 		<a href="/kacheon/M010306/index.do">꿈샘 생각샘</a>
+ 			
+			
+	</li>
+ 	<li class=" pc_hide M010313">
+ 		<a href="/kacheon/M010313/index.do">추천도서</a>
+ 			
+			
+	</li>
+ 	<li class=" pc_hide M010314">
+ 		<a href="/kacheon/M010314/index.do">도란도란 상담실</a>
+ 			
+ <ul>
+ 	<li class="">
+ 		<a href="/kacheon/M01030802/index.do">상담실</a>
+ 			
+			
+	</li>
+</ul>
+			
+	</li>
+</ul>
+			</div>
+	</li>
+ 	<li class=" pc_hide M0105">
+ 		<a href="/kacheon/M0105/index.do">선생님마당</a>
+ 			<div class="depth2"><div class="depth2-nme">선생님마당</div>
+ <ul>
+ 	<li class="">
+ 		<a href="/kacheon/M010506/index.do">업무자료실</a>
+ 			
+			
+	</li>
+ 	<li class=" pc_hide M010503">
+ 		<a href="/kacheon/M010503/index.do">e-학습관리</a>
+ 			
+			
+	</li>
+</ul>
+			</div>
+	</li>
+ 	<li class=" pc_hide M0106">
+ 		<a href="/kacheon/M0106/index.do">공부마당</a>
+ 			<div class="depth2"><div class="depth2-nme">공부마당</div>
+ <ul>
+ 	<li class=" pc_hide M010603">
+ 		<a href="/kacheon/M010603/index.do">정보통신윤리교육</a>
+ 			
+			
+	</li>
+ 	<li class=" pc_hide M010606">
+ 		<a href="/kacheon/M010606/index.do">UCC 세상</a>
+ 			
+ <ul>
+ 	<li class="">
+ 		<a href="/kacheon/M01060601/index.do">UCC 세상(동영상)</a>
+ 			
+			
+	</li>
+</ul>
+			
+	</li>
+</ul>
+			</div>
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/M0107/index.do">열린마당</a>
+ 			<div class="depth2"><div class="depth2-nme">열린마당</div>
+ <ul>
+ 	<li class="">
+ 		<a href="http://110.go.kr/ic.do?pi=chatCamIndicate2" target="_blank" rel="noopener noreferrer" title="새 창 열림">110화상수화통역</a>
+ 			
+			
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/M010706/index.do">예산참여방</a>
+ 			
+			
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/M010702/index.do">묻고 답하기</a>
+ 			
+			
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/MABAHAH/index.do">학교상담신청</a>
+ 			
+			
+	</li>
+</ul>
+			</div>
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/M0108/index.do">행정마당</a>
+ 			<div class="depth2"><div class="depth2-nme">행정마당</div>
+ <ul>
+ 	<li class="">
+ 		<a href="/kacheon/M010801/index.do">학교회계</a>
+ 			
+			
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/M010802/index.do">학교운영위원회</a>
+ 			
+ <ul>
+ 	<li class="">
+ 		<a href="/kacheon/M01080201/index.do">학교운영위원회소개</a>
+ 			
+			
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/M01080202/index.do">학교운영위원회게시판</a>
+ 			
+			
+	</li>
+</ul>
+			
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/M010803/index.do">이달의 식단</a>
+ 			
+			
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/M010806/index.do">급식게시판</a>
+ 			
+			
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/M010807/index.do">오늘의 급식</a>
+ 			
+			
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/MABAIAJ/index.do">영양상담실</a>
+ 			
+			
+	</li>
+</ul>
+			</div>
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/M0109/index.do">정보공개</a>
+ 			<div class="depth2"><div class="depth2-nme">정보공개</div>
+ <ul>
+ 	<li class="">
+ 		<a href="/kacheon/M010901/index.do">정보공개제도안내</a>
+ 			
+			
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/M010903/index.do">행정정보공표</a>
+ 			
+			
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/M010904/index.do">정보목록</a>
+ 			
+			
+	</li>
+ 	<li class="">
+ 		<a href="https://www.open.go.kr/" target="_blank" rel="noopener noreferrer" title="새 창 열림">열린정부바로가기</a>
+ 			
+			
+	</li>
+ 	<li class="">
+ 		<a href="https://www.data.go.kr/#/L21haW4=" target="_blank" rel="noopener noreferrer" title="새 창 열림">공공데이터개방</a>
+ 			
+			
+	</li>
+</ul>
+			</div>
+	</li>
+ 	<li class=" pc_hide M0111">
+ 		<a href="/kacheon/M0111/index.do">지역과함께하는학교</a>
+ 			<div class="depth2"><div class="depth2-nme">지역과함께하는학교</div>
+ <ul>
+ 	<li class=" pc_hide M011101">
+ 		<a href="/kacheon/M011101/index.do">선언문</a>
+ 			
+			
+	</li>
+ 	<li class=" pc_hide M011102">
+ 		<a href="/kacheon/M011102/index.do">지역현황</a>
+ 			
+			
+	</li>
+ 	<li class=" pc_hide M011103">
+ 		<a href="/kacheon/M011103/index.do">추진방향</a>
+ 			
+			
+	</li>
+ 	<li class=" pc_hide M011104">
+ 		<a href="/kacheon/M011104/index.do">경천평생愛인 지원단 구성·운영</a>
+ 			
+			
+	</li>
+ 	<li class=" pc_hide M011105">
+ 		<a href="/kacheon/M011105/index.do">세부프로그램</a>
+ 			
+			
+	</li>
+ 	<li class=" pc_hide M011108">
+ 		<a href="/kacheon/M011108/index.do">경천평생愛인사진자료실</a>
+ 			
+ <ul>
+ 	<li class="">
+ 		<a href="/kacheon/M01110803/index.do">경천노인교실</a>
+ 			
+			
+	</li>
+</ul>
+			
+	</li>
+</ul>
+			</div>
+	</li>
+ 	<li class=" pc_hide M0114">
+ 		<a href="/kacheon/M0114/index.do">환경체험사랑교육</a>
+ 			<div class="depth2"><div class="depth2-nme">환경체험사랑교육</div>
+ <ul>
+ 	<li class="">
+ 		<a href="/kacheon/M011401/index.do">운영개요</a>
+ 			
+			
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/M011402/index.do">운영조직</a>
+ 			
+			
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/M011403/index.do">운영일정</a>
+ 			
+			
+	</li>
+</ul>
+			</div>
+	</li>
+ 	<li class=" pc_hide M0117">
+ 		<a href="/kacheon/M0117/index.do">이용안내</a>
+ 			<div class="depth2"><div class="depth2-nme">이용안내</div>
+ <ul>
+ 	<li class="">
+ 		<a href="/kacheon/M011701/index.do">개인정보처리방침</a>
+ 			
+			
+	</li>
+</ul>
+			</div>
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/MABBI/index.do">늘봄학교</a>
+ 			<div class="depth2"><div class="depth2-nme">늘봄학교</div>
+ <ul>
+ 	<li class="">
+ 		<a href="/kacheon/MABBIAB/index.do">선택형 돌봄 프로그램</a>
+ 			
+			
+	</li>
+ 	<li class="">
+ 		<a href="/kacheon/M010701/index.do">늘봄프로그램(맞춤형, 선택형 교육)</a>
+ 			
+			
+	</li>
+</ul>
+			</div>
+	</li>
+</ul>
+	</nav>
+</div>	</header> <!--usm-top-id E-->
+
+<section id="usm-middle-id"> <!-- usm-middle-id S-->
+
+<h2 class="hidden">메인 컨텐츠</h2>
+
+		<div class="content01-wrap">
+
+			<div class="usm-main-bg swiper" aria-label="전북교육 연수 슬라이드 이미지" role="region">
+				<div class="swiper-wrapper">
+					<div class="swiper-slide" role="group">
+						<img src="/v4/hosts/kacheon/M01/skin001/images/main_img.webp" alt="푸른 꿈을 키워가는 즐거운 가천초등학교">
+					</div>
+			  	</div>
+				<div class="swiper-controls" role="group" aria-label="슬라이드 제어 버튼">
+					<button id="swiper-prev" class="swiper-button prev" type="button" aria-label="이전 슬라이드">이전</button>
+					<button id="swiper-toggle" class="swiper-button playing" type="button" aria-label="일시정지" data-pressed="true">일시정지</button>
+					<button id="swiper-next" class="swiper-button next" type="button" aria-label="다음 슬라이드">다음</button>
+					
+					<div id="swiper-status" class="swiper-status">1 / 3</div>
+				</div>
+			</div>
+			<script nonce="43239f97-72d8-4a2f-a1c5-3d3d00c02ec4">
+				document.addEventListener("DOMContentLoaded", function () {
+					const statusEl = document.getElementById('swiper-status');
+				    const toggleBtn = document.getElementById('swiper-toggle');
+				    const realSlides = document.querySelectorAll('.swiper .swiper-slide:not(.swiper-slide-duplicate)').length;
+	
+					const swiper = new Swiper('.swiper', {
+						loop: true,
+						autoplay: {
+							delay: 3000,
+							disableOnInteraction: false
+						},
+						speed: 1000,
+						effect: 'fade',
+						fadeEffect: {
+							crossFade: true
+						},
+						navigation: {
+							nextEl: '#swiper-next',
+							prevEl: '#swiper-prev'
+						},
+						a11y: {
+							enabled: false,
+							prevSlideMessage: '이전 슬라이드',
+							nextSlideMessage: '다음 슬라이드',
+							slideLabelMessage: '{{index}} / {{slidesLength}}'
+						},
+						keyboard: {
+							enabled: true,
+							onlyInViewport: true
+						},
+						on: {
+							init: function () {
+								updateStatus(this.realIndex, this.slides.length - 2);
+							},
+							slideChange: function () {
+								updateStatus(this.realIndex, this.slides.length - 2);
+							}
+						}
+					});
+	
+					function updateStatus(currentIndex, totalSlides) {
+					  statusEl.textContent = (currentIndex + 1) + ' / ' + realSlides;
+					}
+	
+					// 토글 버튼 (재생/일시정지)
+					toggleBtn.addEventListener('click', function () {
+					const isPlaying = this.getAttribute('data-pressed') === 'true';
+	
+					if (isPlaying) {
+						swiper.autoplay.stop();
+						this.setAttribute('data-pressed', 'false');
+						this.setAttribute('aria-label', '재생');
+						this.classList.remove('playing');
+						this.classList.add('paused');
+						this.textContent = '재생';
+					} else {
+						swiper.autoplay.start();
+						this.setAttribute('data-pressed', 'true');
+						this.setAttribute('aria-label', '일시정지');
+						this.classList.remove('paused');
+						this.classList.add('playing');
+						this.textContent = '일시정지';
+					}
+				});
+			});
+			</script>
+
+			<div class="content01">
+
+				<div class="usm-class" >
+					<h3>학급홈페이지</h3>
+					<div class="usm-class-cont">
+	
+	
+	<form id="classForm" action="/_class/kacheon/2025/">
+		<dl>
+		<dt><label for="classYear">학년</label></dt>
+		<dd>
+			<select id="classYear" name="classYear" onchange="changeBan(this.value)">
+			<option value="G020201">1학년</option>
+			<option value="G020202">2학년</option>
+			<option value="G020203">3학년</option>
+			<option value="G020204">4학년</option>
+			<option value="G020205">5학년</option>
+			<option value="G020206">6학년</option>
+			</select>
+		</dd>
+		</dl>
+	
+		<dl>
+		<dt><label for="classBan">반</label></dt>
+		<dd>
+			<select id="classBan" name="classBan">
+			</select>
+		</dd>
+		</dl>
+		<div class="usm-btn cls-btn"><input type="submit" value="이동"></div>
+	</form>
+	<script>
+	function goBan() {
+		
+	} 
+	var yearList={G020201:[{code:"G02020101",name:"1반"}],G020202:[{code:"G02020201",name:"1반"}],G020203:[{code:"G02020301",name:"1반"}],G020204:[{code:"G02020401",name:"1반"}],G020205:[{code:"G02020501",name:"1반"}],G020206:[{code:"G02020601",name:"1반"}]}
+	function changeBan(val) {
+		var banList = eval("yearList."+val);
+		$j("#classBan").empty();
+		if( banList ) {
+			if(banList.length == 0 ) {
+				$j("#classBan").append("<option value=\"" +val + "\">반없음</option>");
+			} else {
+				for(var i=0;i<banList.length;i++) {
+					$j("#classBan").append("<option value=\"" +banList[i].code + "\">" +banList[i].name+"</option>");
+				}
+			}
+		}
+	}
+	$j(document).ready(function(){
+		changeBan($j("#classYear option:selected").val());
+		$j("#classForm").submit(function(){
+			var action="/_class/kacheon/2025/";
+			$j("#classForm").attr("action",action+$j("#classBan option:selected").val()+".do");
+			$j("#classForm").attr("target","_blank");
+			return true;
+		});
+	})
+	</script>
+					</div>
+				</div>
+	
+<div class="usm-popup">
+	<div class="usm-popup-top">
+		<h3>알림판</h3>
+				<div class="popup-btns">
+			<div class="pbtns">
+				<button class="swiper-button usm-popup-prev" type="button" aria-label="이전 팝업 슬라이드">이전</button>
+				<button class="swiper-button play-pause-btn playing" type="button" aria-label="일시정지">일시정지</button>
+				<button class="swiper-button usm-popup-next" type="button" aria-label="다음 팝업 슬라이드">다음</button>
+		    </div>
+		    <div class="popup-pagination"></div>
+		</div>
+	</div>
+	<div class="popup-con2">
+		<div class="popup-container">
+			<div class="con swiper-wrapper">
+				<div class="swiper-slide">
+					<a href="/_mdl/popupAll/kacheon/41980.do" target="_blank" title="새 창 열림" class="open_popup_view" data-id="41980" data-width="600" data-height="770" data-top="0" data-left="0" data-scrollbars="no" data-status="no">
+					<img src="/files/2026/11/support/8dd65ac3d24d478ab74e990bf8636fbe.jpg" alt="2026년
+만 4~5세 무상교육&middot;보육 지원
+학부모 만족도 조사
+만 4~5세
+유아 학부모
+2026.12.7.(월)
+~12.21.(월)" >
+					</a>
+				</div>
+				<div class="swiper-slide">
+					<a href="/_mdl/popupAll/kacheon/41894.do" target="_blank" title="새 창 열림" class="open_popup_view" data-id="41894" data-width="480" data-height="1200" data-top="0" data-left="0" data-scrollbars="no" data-status="no">
+					<img src="/files/2026/11/support/602a1c35e1364e2987085f41d00c5bd6.jpg" alt="살아가는 힘을 키우는 전북교육
+전북 아이들의 배움과 미래를
+함께 지켜주세요
+-안정적인 교육환경을 위한 학부모님께 드리는 말씀 -
+존경하는 학부모님께.
+우리 아이들이 건강하고 행복하게 성장할 수 있도록 학교 교육에 늘 관심과 사랑을 보내주시는 학부모님께 깊이 감사 드립니다.
+최근 정부가 지방교육재정 제도 개편을 추진하고 있습니다. 전국 16개 시&middot;도교육감은 이번 제도 개편이 아이들의 교육 환경에 어떤 영향을 미칠 수 있는지 학부모님께 말씀드리고자 합니다." >
+					</a>
+				</div>
+				<div class="swiper-slide">
+					<a href="/_mdl/popupAll/kacheon/41889.do" target="_blank" title="새 창 열림" class="open_popup_view" data-id="41889" data-width="900" data-height="720" data-top="0" data-left="0" data-scrollbars="no" data-status="no">
+					<img src="/files/2026/11/support/2bd94eea375e4ae3b26355506f83e59e.jpg" alt="2026년 학교 및 기관 홈페이지 운영 만족도 조사 
+
+ 
+
+전북특별자치도교육청미래교육연구원에서 통합관리중인 「학교 및 기관 홈페이지」시스템에 대해
+
+홈페이지 운영자들의 만족도를 파악하여 향후 운영 방향 등에 활용하고자 다음과 같이 설문조사를 실시하오니,
+
+많은 관심과 참여 부탁드립니다.
+
+ 
+
+가. 조사목적: 통합 홈페이지시스템에 대한 운영자 만족도 및 개선점 조사&middot;분석
+
+나. 조사기간: 2026. 11. 30.(월) ~ 12. 11.(금) 10일간
+
+다. 조사대상: 학교 및 기관 홈페이지 운영자(관리자)
+
+라. 조사방법: 유레카를 활용한 온라인 설문조사(모바일, PC 모두 참여 가능)
+ https://ksurv.kr/akM3PTw4Nzc
+
+QR코드 만족도 조사 바로가기" >
+					</a>
+				</div>
+				<div class="swiper-slide">
+					<a href="/_mdl/popupAll/kacheon/41886.do" target="_blank" title="새 창 열림" class="open_popup_view" data-id="41886" data-width="850" data-height="658" data-top="0" data-left="0" data-scrollbars="no" data-status="no">
+					<img src="/files/2026/11/support/67134f51cd8548598157b4e16e167973.jpg" alt="2026 특별기획전
+빛, 사진 그리고 AI
+2026.12. 10.(목) - 2027. 2. 11.(목)
+전시체험관 2층 특별전시실
+전북특별자치도교육청과학교육원" >
+					</a>
+				</div>
+				<div class="swiper-slide">
+					<a href="/_mdl/popupAll/kacheon/41233.do" target="_blank" title="새 창 열림" class="open_popup_view" data-id="41233" data-width="820" data-height="1300" data-top="0" data-left="0" data-scrollbars="no" data-status="no">
+					<img src="/files/2026/10/support/c3f7527ed19d413bb2b095162941eb43.jpg" alt="전북특별자치도교육청
+모두가 빛나게, 다함께 새롭게   학부모 아카데미   강연 장소 전북특별자치도교육청
+강연 대상 학부모, 교직원, 학생, 지역주민 등 (강연별 선착순 400명)
+신청 기간 각 강의일 기준 1주일 전부터 강의일 전일까지 ※ 사전접수 우선
+신청 방법 아래 강연신청 바로가기 QR코드 이용
+문 의 처 교육협력과 (☎ 063-239-3151) (상황에 따라 일정 및 장소는 변경될 수 있음)  
+자세히보기" >
+					</a>
+				</div>
+				<div class="swiper-slide">
+					<a href="/_mdl/popupAll/kacheon/40847.do" target="_blank" title="새 창 열림" class="open_popup_view" data-id="40847" data-width="940" data-height="1450" data-top="0" data-left="0" data-scrollbars="no" data-status="no">
+					<img src="/files/2026/08/support/d82e102a6f2143c9b44509bcc9764f35.jpg" alt="학부모&middot;교직원 안내
+
+학교 구글 계정 정지 및 
+AIEP 계정 전환 안내
+
+기존 계정 정지 예정&middot;자료 이전 필수
+
+@g.jbedu.kr    ▶      @ai.jbedu.kr
+
+전북특별자치도교육청&middot;미래교육과 AI디지털팀" >
+					</a>
+				</div>
+				<div class="swiper-slide">
+					<a href="/_mdl/popupAll/kacheon/39698.do" target="_blank" title="새 창 열림" class="open_popup_view" data-id="39698" data-width="830" data-height="1280" data-top="0" data-left="0" data-scrollbars="no" data-status="no">
+					<img src="/files/2026/05/support/f2968f4fea2d4676996b79ad715bcbc4.jpg" alt="실력과 바른 인성을 키우는 완주교육
+「더 청렴한 완주교육」 행복한 동행!
+평소 완주교육발전을 위해 깊은 애정과 관심을 가지고 노력해 주신 교육가족 모두에게 진심으로 감사의 마음을 전하며, 학부모님들의 가정에 늘 희망과 행복이 가득하기를 기원합니다.
+학교교육에서 가장 중요한 것은 인성교육과 학력신장, 그리고 부패 없는 청렴문화를 조성하는 일일 것입니다." >
+					</a>
+				</div>
+				<div class="swiper-slide">
+					<a href="/_mdl/popupAll/kacheon/39449.do" target="_blank" title="새 창 열림" class="open_popup_view" data-id="39449" data-width="920" data-height="1100" data-top="0" data-left="0" data-scrollbars="no" data-status="no">
+					<img src="/files/2026/05/support/942cab3276e7488cb1f960179334c31e.jpg" alt="전북특별자치도교육청               사행산업통합갑독위원회                                                한국도박문제예방치유원
+                                                  National Gambling Control Commission                 Korea Problem Gambling Agency
+
+청소년 도박문제 SOS
+
+STOP 멈추고,
+도박문제
+자가점검  
+모바일 웹 QR코드
+https://www.kcgp.or.kr/portal/pp/selfDgnss/cagiDgnss.do?menuNo=200032
+
+OPEN 상담받자                   
+☎1336으로
+상담받자!
+
+도박문제 없는 START 일상시작
+
+전화상담 1336 | 채팅상담 넷라인" >
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<script nonce="43239f97-72d8-4a2f-a1c5-3d3d00c02ec4">
+    const swiper = new Swiper('.popup-container', {
+        loop: true,
+        autoplay: {
+            delay: 3000,
+            disableOnInteraction: false,
+            enabled: true,
+        },
+        pagination: {
+            el: '.popup-pagination',
+            type: 'custom',
+            renderCustom: function (swiper, current, total) {
+                return current + '/' + total;
+            }
+        },
+        slidesPerView: 1,
+        centeredSlides: false,
+        navigation: {
+            nextEl: '.usm-popup-next',
+            prevEl: '.usm-popup-prev',
+        },
+	    a11y: {
+	        prevSlideMessage: '이전 팝업 슬라이드',
+	        nextSlideMessage: '다음 팝업 슬라이드',
+	        slideLabelMessage: '총 {{slidesLength}}장의 팝업 슬라이드 중 {{index}}번 팝업 슬라이드 입니다.',
+	    },
+	    on: {
+	    	slideChange: function(swiper) {
+	    		$j(swiper.wrapperEl).removeAttr("aria-live");
+	    	}
+	    }
+    });
+    swiper.on("init", function() {
+    	console.log("aaa");
+    });
+    const swiperWrapper = document.querySelector('.usm-popup .swiper-wrapper');
+	const playPauseBtn = document.querySelector('.usm-popup .play-pause-btn');
+	let isPlaying = true; // 현재 상태 (재생 중)
+
+	function togglePlayPause() {
+        if (isPlaying) {
+            swiper.autoplay.stop();  // 자동 재생 정지
+            playPauseBtn.classList.remove('playing');
+			playPauseBtn.classList.add('paused');
+			playPauseBtn.setAttribute('data-aria-label', '재생');
+			playPauseBtn.setAttribute('aria-label', '재생');
+			playPauseBtn.setAttribute('title', '재생');
+			playPauseBtn.textContent = '재생';
+        } else {
+            swiper.autoplay.start();  //  자동 재생 시작
+            playPauseBtn.classList.remove('paused');
+			playPauseBtn.classList.add('playing');
+			playPauseBtn.setAttribute('data-aria-label', '일시정지');
+			playPauseBtn.setAttribute('aria-label', '일시정지');
+			playPauseBtn.setAttribute('title', '일시정지');
+			playPauseBtn.textContent = '일시정지';
+        }
+        isPlaying = !isPlaying; // 상태 반전
+    }
+
+    // 마우스로 클릭했을 때 동작
+	playPauseBtn.addEventListener('click', togglePlayPause);
+
+	// 키보드 Enter 키 또는 Space 키를 눌렀을 때 동작
+    playPauseBtn.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault(); // 기본 동작 방지 (버튼 클릭 중복 실행 방지)
+            togglePlayPause();
+        }
+    });
+    
+    // 페이지 로드 후 자동 재생 보장
+    setTimeout(() => {
+        swiper.autoplay.start();
+    }, 500);
+	$j('.open_popup_view').on('click', function(e) {
+		e.preventDefault();
+		const url = $j(this).attr('href');
+		const did = $j(this).data('id');
+		const width = $j(this).data('width');
+		const height = $j(this).data('height');
+		const top = $j(this).data('top');
+		const left = $j(this).data('left');
+		const scrollbars = $j(this).data('scrollbars');
+		const status = $j(this).data('status');
+		const resizable = 'yes';
+		
+		openPopupView( url, did, width, height, top, left, scrollbars, status, resizable );
+    });
+</script>
+	
+			</div>
+
+		<div class="usm-imgBannerWrap">
+<script>
+
+function toggleMenu(id)	{
+ 	var obj1 = document.getElementById(id);
+	var obj2 = document.getElementsByClassName(obj1.className);
+	if ( obj2 != undefined ) {
+		if ( obj2.length != undefined ) {
+			for(i=0;i<obj2.length;i++){						
+				if ( obj1 != obj2[i] ) {
+					obj2[i].style.display = "none";
+				}
+			}
+		}
+	}
+
+ 	if ( obj1 != undefined ) {
+	  if (obj1.style.display=="block") { 
+	  		obj1.style.display = "none"; 
+	  } else { 
+	  		obj1.style.display = "block"; 
+	  }
+	}
+}
+
+</script>
+<div class="usm-cmenuWrap">
+	<h3>바로가기</h3>
+</div>
+<div class="usm-quickLink-cont">
+	<ul class="usm-qlist">
+		<li><a href="/kacheon/M010706/index.do" >예산참여방</a></li>
+		<li><a href="/kacheon/M010701/" >늘봄학교</a></li>
+		<li><a href="/kacheon/M010901/" >정보공개</a></li>
+		<li><a href="/kacheon/M010806/" >급식게시판</a></li>
+		<li><a href="https://www.schoolinfo.go.kr/index.jsp?GS_CD=S130001058" target="_blank" rel="noopener noreferrer" title="새 창 열림">학교알리미</a></li>
+		<li><a href="/kacheon/M010207/index.do" >오시는 길</a></li>
+	</ul>
+</div>		</div>
+
+		</div>
+
+		<div id="usm-main-brd1-id" class="usm-main-brd">
+
+
+<ul role="tablist">
+	<li><a role="tab" href="#tabs-brd1-1">공지사항</a></li>
+	<li><a role="tab" href="#tabs-brd1-2">가정통신문</a></li>
+</ul>
+
+
+<div id="tabs-brd1-1"  role="tabpanel">
+	<h3 class="hidden">공지사항</h3>
+	<div>
+		<div class="usm-cthumbnail">
+				<a href="/kacheon/M010401/view/6997693.do"><img src="/v4/www/images/noimg.gif" alt="NO IMAGE" ></a>
+		</div>
+	
+		<div>
+				<a href="/kacheon/M010401/view/6997693.do">지방교육재정교부금 개정 관련 가정통신문 안내</a>
+		</div>
+		<div>
+			
+
+
+
+
+안정적인 지방교육재정 확보의 필요성에 대한 교육공동체의 공감대를 형성하고, 지방교육재정교부금 내국세 연동제 유지 및 「교육재정 상생안」의 취지를 널리 알리고자 붙임과 같이 가정통신문을 안내하고자 합니다.&nbsp;&nbsp;
+&nbsp;
+붙임 교육재정 상생안 공감확산 가정통신문 1부. 끝.
+&nbsp; 
+
+
+
+ 
+
+
+
+		</div>
+		<ul class="usm-img-inf">
+			<li><time datetime="2026-11-27">2026<span>11.27</span></time></li>
+			<li>조회수 : 80</li>
+		</ul>
+	</div>
+	
+	<div>
+		<div class="usm-cthumbnail">
+				<a href="/kacheon/M010401/view/6997171.do"><img src="/v4/www/images/noimg.gif" alt="NO IMAGE" ></a>
+		</div>
+	
+		<div>
+				<a href="/kacheon/M010401/view/6997171.do">가천초-봉서초, 가천초-삼례동초 공동통학구형 어울림학교 지정 안내</a>
+		</div>
+		<div>
+			전라북도교육청에서 소규모학교 활성화와 안전하고 쾌적한 교육환경을 제공하고자 추진하는 '공동통학구형 어울림학교'에 본교와 봉서초등학교 및 삼례동초등학교가 지정되어 2027.3.1~2029.2.28(2년간) 운영하게 되었습니다.
+신입생 입학과 어울림학교 안내사항 및 본교 교육활동 내용은 붙임자료에 있는 학교 홍보자료와 학교앨범에 홍보영상자료를 참고하여주시기 바랍니다.
+		</div>
+		<ul class="usm-img-inf">
+			<li><time datetime="2026-11-27">2026<span>11.27</span></time></li>
+			<li>조회수 : 150</li>
+		</ul>
+	</div>
+	
+	<div>
+		<div class="usm-cthumbnail">
+				<a href="/kacheon/M010401/view/6979138.do"><img src="/files/2026/11/kacheon/d31ac6434b534fd9b47d49e1d445b78c.jpg" alt="★2026 가천초등학교 홍보 동영상★" ></a>
+		</div>
+	
+		<div>
+				<a href="/kacheon/M010401/view/6979138.do">★2026 가천초등학교 홍보 동영상★</a>
+		</div>
+		<div>
+			GMEDIA://88294-->
+  &nbsp;
+		</div>
+		<ul class="usm-img-inf">
+			<li><time datetime="2026-11-11">2026<span>11.11</span></time></li>
+			<li>조회수 : 255</li>
+		</ul>
+	</div>
+	
+	<div>
+		<div class="usm-cthumbnail">
+				<a href="/kacheon/M010401/view/6955311.do"><img src="/v4/www/images/noimg.gif" alt="NO IMAGE" ></a>
+		</div>
+	
+		<div>
+				<a href="/kacheon/M010401/view/6955311.do">2027학년도 완주군 초등학교 통학구역 조정에 대한 의견 수렴</a>
+		</div>
+		<div>
+			1. 관련
+ 가.「초·중등교육법 시행령」제16조(입학기일 등의 통보)
+ 나.「행정절차법」제46조(행정예고)
+ 다. 행정지원과-20443(2026. 10. 21.)「2027학년도 초등학교 통학구역 조정 계획(안)」
+2. 2027학년도 완주군 초등학교 통학구역 조정에 대한 학부모 및 지역주민의 의견을 수렴하고자 행정예고를 실시하오자 합니다.&nbsp;
+ 가. 행정예고 기간: 2026. 10. 23.(금) ~ 11. 13.(금)
+ 나. 행정예고 방법: 완주교육지원청 홈페이지(공지사항)에 게시
+ 다. 관련 학교 및 기관
+ - 학교: 가천초, 구이초, 소양서초, 태봉초
+  - 기관: 완주군(삼례읍, 소양면, 구이면, 경천면, 봉동읍)
+ 전주시(인후3동, 평화2동, 효자4동, 삼천3동)
+ 라. 홍보 대상: 학부모 및 지역주민
+？ 
+&nbsp;
+붙임 1. 2027학년도 초등학교 통학구역 조정(안) 행정예고문 1부.
+
+
+ 
+
+
+ 2. 2027학년도 초등학교 통학구역 및 신구대비표 1부. 끝.
+		</div>
+		<ul class="usm-img-inf">
+			<li><time datetime="2026-10-23">2026<span>10.23</span></time></li>
+			<li>조회수 : 185</li>
+		</ul>
+	</div>
+	<div class="tab-more"><a href="/kacheon/M010401/index.do"><span class="hidden">공지사항 더보기</span></a></div>
+</div>
+<div id="tabs-brd1-2"  role="tabpanel">
+	<h3 class="hidden">가정통신문</h3>
+	<div>
+		<div class="usm-cthumbnail">
+				<a href="/kacheon/MABAEBC/view/7007809.do"><img src="/files/2026/12/home_alimi/f0ea4ab39a9b428e98c9fe40578d1aaa_thumb.jpg" alt="지방교육재정 개편 결과와 향후 대응 방향" ></a>
+		</div>
+	
+		<div>
+				<a href="/kacheon/MABAEBC/view/7007809.do">지방교육재정 개편 결과와 향후 대응 방향</a>
+		</div>
+		<div>
+			&nbsp;
+&nbsp;&nbsp;
+  &nbsp;
+		</div>
+		<ul class="usm-img-inf">
+			<li><time datetime="2026-12-06">2026<span>12.06</span></time></li>
+			<li>조회수 : 5320</li>
+		</ul>
+	</div>
+	
+	<div>
+		<div class="usm-cthumbnail">
+				<a href="/kacheon/MABAEBC/view/7006393.do"><img src="/v4/www/images/noimg.gif" alt="NO IMAGE" ></a>
+		</div>
+	
+		<div>
+				<a href="/kacheon/MABAEBC/view/7006393.do">2026년 특별기획「빛, 사진 그리고 AI」전시체험전 안내</a>
+		</div>
+		<div>
+			
+
+-&nbsp;전북특별자치도교육청과학교육원 누리집 [전시체험 예약]-[특별기획전 예약]에서 개별 신청
+- 개인 관람 예약은 12월 7일(월)부터 가능함
+ - 평일&nbsp;개인 관람은 현장 접수함
+ - 주말 개인 관람은 온라인 사전 예약과 현장 접수를 동시 운영함
+  &nbsp;
+
+		</div>
+		<ul class="usm-img-inf">
+			<li><time datetime="2026-12-04">2026<span>12.04</span></time></li>
+			<li>조회수 : 18</li>
+		</ul>
+	</div>
+	
+	<div>
+		<div class="usm-cthumbnail">
+				<a href="/kacheon/MABAEBC/view/7004159.do"><img src="/v4/www/images/noimg.gif" alt="NO IMAGE" ></a>
+		</div>
+	
+		<div>
+				<a href="/kacheon/MABAEBC/view/7004159.do">2027년 겨울방학중 수영교실, 상반기 토요 수영교실,  상반기 방과후 수영교실 신청 안내</a>
+		</div>
+		<div>
+			
+
+
+
+ 
+  
+   
+    &nbsp; 
+   
+    &nbsp; 
+   
+    &nbsp; 
+  
+  
+   
+    2027년 겨울방학중 수영교실, 상반기 토요 수영교실, 
+    상반기 방과후 수영교실 신청 안내
+  
+  
+   
+    &nbsp; 
+   
+    &nbsp; 
+   
+    &nbsp; 
+  
+ 
+
+
+
+
+ 
+  
+   
+    1
+   
+    &nbsp; 
+   
+     신청 안내
+  
+ 
+
+
+  ○ 신청 기간: 2026. 12. 14. (월) 19:00 ~ 12. 20. (일) 24:00 (신청순 모집) 
+ ○ 수강자 확정·통보 : 2026. 12. 24. (목) 이후 · 개별문자통보
+ ○ 신청 방법: (https://lib.jbe.go.kr/jec/index.do)에서 메인화면 → 수영 프로그램 신청 → 
+ 희망하는 과정을 선택하여 개별 신청(신청란은 신청기간에 생성됨)
+ ※ 개인정보 및 법정대리인 동의 여부: 동의 필요, 비회원도 신청은 가능하나 회원가입 권장
+
+
+ 
+  
+   
+    2
+   
+    &nbsp; 
+   
+     운영 안내
+  
+ 
+
+
+&nbsp; 
+  ○ 대상 
+   - 겨울방학중 수영교실: 전주·완주 관내 초3-6학년 및 중학생 (2026학년도 초등학교 3학년 기준)
+  - 토요 수영교실, 방과후 수영교실: 전주·완주 관내 초3-6학년 및 중학생 (2027학년도 초등학교 3학년 기준)
+ ○ 개인 준비물: 수영복(래시가드 착용 불가), 수영모자, 물안경, 세면도구, 수건, 텀블러 등
+ ○ 운영 장소: 전주학생교육문화관 수영장(전주중앙중학교 앞 - 전주전일초등학교 옆)
+ ○ 운영 방침: 수강 및 입장료 무료, 개별 이동 원칙
+ ※ 자세한 내용은 (https://lib.jbe.go.kr/jec/index.do)에서 확인하세요.
+
+
+ 
+  
+   
+    3
+   
+    &nbsp; 
+   
+     운영반 및 정원
+  
+ 
+
+
+
+
+ 
+  
+   
+    과정명
+   
+    운영 기간 및 요일 
+   
+    수영반 구분
+   
+    시간
+   
+    정원
+  
+  
+   
+    겨울방학중 수영
+   
+    2027. 1. 11. ~ 2. 5. (월~금 / 20회)
+   
+    자유형~배영 (2반)
+   
+    10:00 ~ 10:40
+    11:00 ~ 11:40
+    14:00 ~ 14:40
+    15:00 ~ 15:40
+   
+    반별
+    20명
+  
+  
+   
+    토요 수영
+   
+    2027. 1. 9. ~ 6. 26. (토 / 21회)
+   
+    자유형~배영 (3반)
+    평영~접영 (1반)
+   
+    09:00 ~ 09:40
+    10:00 ~ 10:40
+    11:00 ~ 11:40
+   
+    반별
+    15명
+  
+  
+   
+    방과후 수영
+    (월/수)
+   
+    2027. 3. 8. ~ 7. 21. (월, 수 / 37회)
+   
+    평영~접영 (1반)
+    자유형~배영 (2반)
+   
+    16:00 ~ 16:40
+    17:00 ~ 17:40
+   
+    반별
+    20명
+  
+  
+   
+    방과후
+    수영
+    (화/목)
+   
+    2027. 3. 9. ~ 7. 22. (화, 목 / 39회)
+   
+    자유형~배영 (2반)
+    평영~접영 (1반)
+   
+    16:00 ~ 16:40
+    17:00 ~ 17:40
+   
+    반별
+    20명
+  
+  
+   
+     - 강습 과정별 중복 신청 가능
+    ※평영~접영반은 자유형 및 배영 25m 완주 가능 학생만 신청
+  
+ 
+
+
+ ※ 문의: 전주학생교육문화관 수영장 270-1684, 270-1689
+&nbsp; 
+&nbsp; 
+전북특별자치도교육청전주학생교육문화관장
+
+ 
+
+
+
+		</div>
+		<ul class="usm-img-inf">
+			<li><time datetime="2026-12-02">2026<span>12.02</span></time></li>
+			<li>조회수 : 27</li>
+		</ul>
+	</div>
+	
+	<div>
+		<div class="usm-cthumbnail">
+				<a href="/kacheon/MABAEBC/view/7001410.do"><img src="/files/2026/12/home_alimi/2af7daf75f6245d3a808daaed067998e_thumb.png" alt="전주학생교육문화관 온책도서관 성장프로젝트 운영 안내" ></a>
+		</div>
+	
+		<div>
+				<a href="/kacheon/MABAEBC/view/7001410.do">전주학생교육문화관 온책도서관 성장프로젝트 운영 안내</a>
+		</div>
+		<div>
+			독서 300 프로젝트와 함께하는 「온책도서관 성장 프로젝트」안내
+
+- 운영기간: 2026. 12. 1.(화) ~ 12. 19.(토)
+- 운영대상: 유아, 학생, 학부모 및 지역주민
+- 체험/강연 모집기간: 2026. 12. 1.(화) 10:00 ~ 모집 완료시 까지
+- 수강신청 바로가기: 전북특별자치도교육청전주학생교육문화관 &gt; 독서문화진흥 &gt; 수강신청 &gt;
+
+ 
+
+		</div>
+		<ul class="usm-img-inf">
+			<li><time datetime="2026-12-01">2026<span>12.01</span></time></li>
+			<li>조회수 : 2493</li>
+		</ul>
+	</div>
+	<div class="tab-more"><a href="/kacheon/MABAEBC/index.do"><span class="hidden">가정통신문 더보기</span></a></div>
+</div>
+
+
+		</div>
+
+		<div class="usm-lunch" >
+	
+	
+<div class="usm-cmenuWrap">
+	<h3><a href="/kacheon/M010803/list.do">이달의 식단</a></h3>
+	<span class="usm-main-more"><a href="/kacheon/M010803/list.do"><span class="hidden">더보기</span></a></span>
+</div>
+
+<div class="usm-lunch-cont">
+		<ul>
+			<li>
+				<dl>
+					<dt class="usm-lunch-tit" style="display:none;">중식</dt>
+					<dd>
+						<ul>
+							<li>친환경수수밥 </li>
+							<li>꽃게국* (5.6.8)</li>
+							<li>폭찹 (5.6.10.12.13.16)</li>
+							<li>콜라비생채 </li>
+							<li>우동볶음 (5.6.13)</li>
+							<li>배추김치 (9)</li>
+							<li>쵸코칩 쿠키-1 (1.2.5.6)</li>
+							<li>공통양념-1 (5.6.13.18)</li>
+						</ul>
+					</dd>
+					<dd>
+					</dd>
+				</dl>
+			</li>
+			<li class="usm-originc">
+				<dl>
+					<dt class="usm-origin">원산지</dt>
+					<dd>쇠고기(종류) : 국내산(한우)
+쇠고기 식육가공품 : 국내산
+돼지고기 : 국내산
+돼지고기 식육가공품 : 국내산
+닭고기 : 국내산
+닭고기 식육가공품 : 국내산
+오리고기 : 국내산
+오리고기 가공품 : 국내산
+쌀 : 국내산
+배추 : 국내산
+고춧가루 : 국내산
+콩 : 국내산
+콩 가공품 : 국내산
+미꾸라지 : 국내산
+미꾸라지 수산가공품 : 중국산
+낙지 : 중국산
+낙지 수산가공품 : 중국산또는베트남
+명태 : 러시아
+명태 수산가공품 : 러시아
+고등어 : 국내산
+고등어 수산가공품 : 노르웨이
+갈치 : 국내산
+갈치 수산가공품 : 세네갈
+오징어 : 국내산
+오징어 수산가공품 : 페루
+꽃게 수산가공품 : 중국산
+꽃게 : 국내산
+참조기 : 국내산
+참조기 수산가공품 : 중국산
+아귀 : 국내산
+아귀 수산가공품 : 중국산
+주꾸미 : 중국또는베트남
+주꾸미 수산가공품 : 중국또는베트남
+전복 : 국내산
+비고 : </dd>
+				</dl>
+			</li>
+			<li class="usm-infc">
+				<dl>
+					<dt class="usm-lunch-inf">참고사항</dt>
+					<dd>칼로리(중식):676.4 Kcal
+탄수화물(g) : 106.5
+단백질(g) : 37.7
+지방(g) : 9.7
+비타민A(R.E) : 82.3
+티아민(mg) : 1.5
+리보플라빈(mg) : 0.7
+비타민C(mg) : 15.9
+칼슘(mg) : 101.5
+철분(mg) : 2.7</dd>
+				</dl>
+			</li>
+		</ul>
+</div>
+
+		</div>
+
+		<div class="content02">
+
+			<div id="usm-main-alb1-id" class="usm-main-alb">
+
+
+<ul role="tablist">
+	<li><h3>학교앨범</h3></li>
+</ul>
+
+
+<div id="tabs-alb1-1" class="no-tab" role="tabpanel">
+	
+	<div>
+		<div class="usm-cthumbnail">
+				<a href="/kacheon/M010403/view/6993203.do"><img src="/files/2026/11/kacheon/8c1bafd2b0b0471f8f765ec7fe152cae_thumb.jpg" alt="텃밭 작물 음식 체험" ></a>
+		</div>
+	
+		<div>
+				<a href="/kacheon/M010403/view/6993203.do">텃밭 작물 음식 체험</a>
+		</div>
+		<div>
+			일시: 2026.11.20(금)
+텃밭에서 수확한 무, 팥으로 붕어빵과 어묵 파티를 하였습니다.
+
+  &nbsp;
+		</div>
+		<ul class="usm-img-inf">
+			<li><time datetime="2026-11-24">2026<span>11.24</span></time></li>
+			<li>조회수 : 42</li>
+		</ul>
+	</div>
+	
+	<div>
+		<div class="usm-cthumbnail">
+				<a href="/kacheon/M010403/view/6993167.do"><img src="/files/2026/11/kacheon/9f844ae512d740e9a831554a65e5e37d_thumb.jpg" alt="2학기 현장체험학습(선샤인랜드)" ></a>
+		</div>
+	
+		<div>
+				<a href="/kacheon/M010403/view/6993167.do">2학기 현장체험학습(선샤인랜드)</a>
+		</div>
+		<div>
+			일시: 2026.10.30.(금)&nbsp;
+
+ &nbsp;
+		</div>
+		<ul class="usm-img-inf">
+			<li><time datetime="2026-11-24">2026<span>11.24</span></time></li>
+			<li>조회수 : 40</li>
+		</ul>
+	</div>
+	
+	<div>
+		<div class="usm-cthumbnail">
+				<a href="/kacheon/M010403/view/6993155.do"><img src="/files/2026/11/kacheon/f42e90bfb3b14b518e08e33376f14d8e_thumb.jpg" alt="수학여행" ></a>
+		</div>
+	
+		<div>
+				<a href="/kacheon/M010403/view/6993155.do">수학여행</a>
+		</div>
+		<div>
+			일시: 2026. 10.29(목)
+
+		</div>
+		<ul class="usm-img-inf">
+			<li><time datetime="2026-11-24">2026<span>11.24</span></time></li>
+			<li>조회수 : 36</li>
+		</ul>
+	</div>
+	<div class="tab-more"><a href="/kacheon/M010403/index.do"><span class="hidden">학교앨범 더보기</span></a></div>
+</div>
+
+
+			</div>
+
+			<div class="usm-schedule" >
+
+<div class="usm-cmenuWrap">
+	<h3><a href="/kacheon/M010402/list.do">월중행사</a></h3>
+	<span class="usm-main-more"><a href="/kacheon/M010402/list.do"><span class="hidden">월중행사 더보기</span></a></span>
+</div>
+
+<div class="usm-schedule-cont">
+
+<div class="usm-cheader"><a href="/kacheon/M010402/index.do">2026년 <strong>12월</strong></a></div>
+<div class="usm-ccalendarWrap">
+<table class="usm-ccalendar">
+<caption>월중행사 - 2026년 12월</caption>
+<tr>
+	<th class='week sun' scope="col">일</th>
+	<th class='week' scope="col">월</th>
+	<th class='week' scope="col">화</th>
+	<th class='week' scope="col">수</th>
+	<th class='week' scope="col">목</th>
+	<th class='week' scope="col">금</th>
+	<th class='week sat' scope="col">토</th>
+</tr>
+<tr>
+	<td></td>
+	<td></td>
+
+	<td class=" " id="scp20261201">1
+	</td>
+
+	<td class=" " id="scp20261202">2
+	</td>
+
+	<td class=" " id="scp20261203">3
+	</td>
+
+	<td class=" has " id="scp20261204" title="행사있음">4
+	<div class="sc_cont" id="sc20261204">
+		<ul>
+			<li>2학기 총괄평가</li>
+		</ul>
+	</div>
+	</td>
+
+	<td class="sat " id="scp20261205">5
+	</td>
+</tr>
+<tr>
+		<td class="sun " id="scp20261206">6
+		</td>
+		<td class="  tch-cur" id="scp20261207" title="오늘날짜">7
+		</td>
+		<td class=" " id="scp20261208">8
+		</td>
+		<td class=" " id="scp20261209">9
+		</td>
+		<td class=" " id="scp20261210">10
+		</td>
+		<td class=" " id="scp20261211">11
+		</td>
+		<td class="sat " id="scp20261212">12
+		</td>
+</tr>
+<tr>
+		<td class="sun " id="scp20261213">13
+		</td>
+		<td class=" " id="scp20261214">14
+		</td>
+		<td class=" " id="scp20261215">15
+		</td>
+		<td class=" " id="scp20261216">16
+		</td>
+		<td class=" " id="scp20261217">17
+		</td>
+		<td class=" " id="scp20261218">18
+		</td>
+		<td class="sat " id="scp20261219">19
+		</td>
+</tr>
+<tr>
+		<td class="sun " id="scp20261220">20
+		</td>
+		<td class=" " id="scp20261221">21
+		</td>
+		<td class=" " id="scp20261222">22
+		</td>
+		<td class=" " id="scp20261223">23
+		</td>
+		<td class=" " id="scp20261224">24
+		</td>
+		<td class=" has " id="scp20261225" title="행사있음">25
+	<div class="sc_cont" id="sc20261225">
+		<ul>
+			<li>성탄절</li>
+		</ul>
+	</div>
+		</td>
+		<td class="sat " id="scp20261226">26
+		</td>
+</tr>
+<tr>
+		<td class="sun " id="scp20261227">27
+		</td>
+		<td class=" " id="scp20261228">28
+		</td>
+		<td class=" " id="scp20261229">29
+		</td>
+		<td class=" " id="scp20261230">30
+		</td>
+		<td class=" has " id="scp20261231" title="행사있음">31
+	<div class="sc_cont" id="sc20261231">
+		<ul>
+			<li>종업식 / 졸업식</li>
+		</ul>
+	</div>
+		</td>
+	<td class="h">&nbsp;</td>
+	<td class="h">&nbsp;</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="usm-day">
+	<ul>
+				<li><span>4</span><span>2학기 총괄평가</span></li>
+				<li><span>25</span><span>성탄절</span></li>
+				<li><span>31</span><span>종업식 / 졸업식</span></li>
+	</ul>
+</div>
+<script nonce="43239f97-72d8-4a2f-a1c5-3d3d00c02ec4">
+$j(document).ready(function() {
+	const $container = $j('.usm-day ul');
+	if ($container.length > 0) {
+		if ($container[0].scrollHeight > $container[0].clientHeight) {
+			$container.attr('tabindex', '0');
+		} else {
+			$container.removeAttr('tabindex');
+		}
+	}
+});
+</script>
+			</div>
+
+		</div>
+
+<div class="banner-wrap">
+	<div class="usm-banner">
+		<div class="usm-banner-top">
+			<h3>배너광장</h3>
+			<div class="banner-btns">
+				<button class="swiper-button usm-banner-prev" type="button" aria-label="이전 배너 슬라이드">이전</button>
+				<button class="swiper-button play-pause-btn2 playing" type="button" aria-label="일시정지" aria-pressed="true">일시정지</button>
+				<button class="swiper-button usm-banner-next" type="button" aria-label="다음 배너 슬라이드">다음</button>
+				<button class="swiper-button usm-banner-all" aria-label="배너 전체보기" type="button" onclick="openNewWindow('/_cmm/widget/bannerList/kacheon.do', 's_banner', 720, 450, scrollbars=1)" title="새 창 열림">배너 전체보기</button>
+			</div>
+		</div>
+		<div class="banner-container">
+			<div class="con swiper-wrapper">
+				<div class="swiper-slide"><a href="https://school.jbedu.kr/kacheon/MABACBD/" target="_blank" rel="noopener noreferrer" title="새 창 열림"><img src="/files/2023/09/kacheon/2ae791e9b3b94e89ad5fbd772d4a2932.png" alt="학부모 민원상담 예약신청" ></a></div>
+				<div class="swiper-slide"><a href="https://www.jbe.go.kr" target="_blank" rel="noopener noreferrer" title="새 창 열림"><img src="/files/2025/06/support/9f5f475201d2404790f28fc3bf894ce0.jpg" alt="전북특별자치도교육청" ></a></div>
+				<div class="swiper-slide"><a href="https://www.1388.go.kr/" target="_blank" rel="noopener noreferrer" title="새 창 열림"><img src="/files/2025/06/support/3055bfb1c9644657b1715278684bc886.jpg" alt="청소년 1388" ></a></div>
+				<div class="swiper-slide"><a href="http://www.ebs.co.kr" target="_blank" rel="noopener noreferrer" title="새 창 열림"><img src="/files/2025/06/support/5ff67d4af5784ca3a6adad8b257edcf6.jpg" alt="EBSi" ></a></div>
+				<div class="swiper-slide"><a href="http://www.edunet.net/" target="_blank" rel="noopener noreferrer" title="새 창 열림"><img src="/files/2026/07/support/097c2f408c474904abd191b7fa02be3f.jpg" alt="또 하나의 학교 에듀넷" ></a></div>
+				<div class="swiper-slide"><a href="https://www.jeonbuk.go.kr/newsroom/board/view.jeonbuk?boardId=BBS_0000094&amp;menuCd=DOM_000001105000000000&amp;orderBy=REGISTER_DATE:DESC&amp;paging=ok&amp;startPage=1&amp;dataSid=651070" target="_blank" rel="noopener noreferrer" title="새 창 열림"><img src="/files/2026/07/support/9a0da63422774b49a4dd657e3ece85b7.jpg" alt="전북특별자치도 출범 2주년" ></a></div>
+			</div>
+		</div>
+	</div>
+</div>
+</section> <!-- usm-middle-id E-->
+
+<div id="usm-top-btn"><button type="button" id="top-button">TOP</button></div>
+
+</div> <!-- usm-wrap-id E-->
+
+<!-- width 100% 사용 -->
+<footer id="usm-bottomWrap-id"> <!-- usm-bottomWrap-id S-->
+	<h2 class="hidden">하단 컨텐츠</h2>
+	<div><div id="usm-bottom-id">
+	<div id="usm-copyright-id" class="usm-editor-view"><p style="text-align: center;"><a class="privacy" href="/kacheon/M01010202"><span style="color: rgb(166, 207, 0); font-size: 14pt;"><b>[개인정보처리방침]</b></span></a><span style="color: rgb(255, 255, 255);"> </span><a href="/kacheon/M01010204"><span style="color: rgb(255, 255, 255);">[저작권보호정책]</span></a><span style="color: rgb(255, 255, 255);"> </span><a href="/kacheon/M01010205"><span style="color: rgb(255, 255, 255);">[이메일무단수집거부]</span></a><span style="color: rgb(255, 255, 255);"> </span></p>
+<p><span style="color: rgb(255, 255, 255);">&nbsp;</span></p>
+<p style="text-align: center;"><span style="color: rgb(255, 255, 255);">Copyrightⓒ 가천초등학교. All rights reserved</span></p>
+<address style="text-align: center;"><span style="color: rgb(255, 255, 255);">주소: (우:55302) 전북특별자치도 완주군 경천면 경가천길 148-9</span></address>
+<address style="text-align: center;"><span style="color: rgb(255, 255, 255);">전화: 교무실:262-9175 행정실:262-9176 FAX:262-1441 </span></address></div>
+</div></div>
+</footer> <!-- usm-bottomWrap-id E-->
+
+</body>
+</html>

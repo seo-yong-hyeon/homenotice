@@ -1,0 +1,3002 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="ko">
+
+	
+	 
+
+
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+	<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0"/>
+	
+	<meta name="keywords" content="구지중학교">
+	<meta name="description" content="구지중학교 누리집에 오신 것을 환영합니다.">
+	<meta name="referrer" content="no-referrer-when-downgrade" />
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="구지중학교">
+	<meta property="og:description" content="구지중학교 누리집에 오신 것을 환영합니다.">
+	<meta property="og:image" content="https://guji.dge.ms.kr/images/schl/template/T0066/main/logo.png">
+	<meta property="og:url" content="https://guji.dge.ms.kr/gujim/">
+	<link rel="canonical" href="https://guji.dge.ms.kr/gujim/">
+	
+	
+	<title>
+		
+        	
+	        
+	            구지중학교
+	        
+	    
+	
+	</title>
+	
+	<link rel="shortcut icon" href="/images/schl/web/gujim/common/favicon.ico">
+	<link rel="icon" href="/images/schl/web/gujim/common/favicon.ico">
+	<!-- 레이아웃 CSS -->
+	<link rel="stylesheet" href="/css/schl/template/T0066/T0066_layout.css" media="all">
+	<link rel="stylesheet" href="/resource/css/schl/quickmenu.css" media="all">
+	<link rel="stylesheet" href="/resource/css/schl/layout.css" media="all">
+
+
+	<!-- [P] 메인 관련 CSS -->
+	<link rel="stylesheet" href="/css/schl/template/T0066/T0066.css" media="all">
+	<link rel="stylesheet" href="/css/schl/template/T0066/T0066_widget.css" media="all">
+	<!-- 메인 커스텀 CSS -->
+	<link rel="stylesheet" href="/css/schl/web/gujim/main_cnt.css" media="all">
+
+	<!-- 레이아웃 커스텀 CSS -->
+	<link rel="stylesheet" href="/css/schl/web/gujim/layout_cnt.css" media="all">
+	<!-- 커스텀 폰트 추가 260619 -->
+	<link rel="stylesheet" href="/editor/kEditor/css/custom-fonts.css" media="all">
+	
+	
+	<!--[if lt IE 9]>
+	<script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+	<script src="https://oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
+	<![endif]-->
+		
+	<!-- 공통파일 js -->
+	<script src="/resource/js/jquery.min.js"></script>
+	<script src="/resource/js/slick.min.js"></script>
+	<script src="/resource/js/modernizr-2.6.2.min.js"></script>
+	<script src="/resource/js/schl/common.js"></script>
+   	<script src="/resource/js/schl/sessionout/sessionout.js"></script>
+   	
+	<script src="/resource/js/common.js"></script> <!-- 학교,행정,포털 공통 js (ex 메뉴접근권한 , 쿠키설정 등등) -->
+    
+	<link rel="stylesheet" href="/css/com/jquery/jquery-ui.min.css"/> <!-- 팝업  -->
+	<script type="text/javascript" src="/js/jquery-ui.min.js"></script> <!-- 팝업  -->
+	<script type="text/javascript" src="/js/jquery.form.min.js"></script><!-- ajaxSubmit function 사용-->
+	<script type="text/javascript" src="/js/jquery.form.js"></script> <!-- ajax -->
+	
+	<script type="text/javascript" src="/js/jquery.bpopup.min.js"></script><!-- .bPopup({}) function 사용 -->
+	
+	
+	
+	
+	<!-- [P] 메인 관련 js -->
+	<script src="/resource/js/schl/up_pop.js"></script>
+		<script src="/00_common/js/jquery.bxslider.js"></script>  <!-- 메인슬라이더 -->
+	
+	
+	
+	
+	<!-- 레이아웃 js -->
+	<script src="/js/schl/template/T0066/main.js"></script>
+	<script type="text/javascript" src="/js/co/js_developer.js"></script><!-- 개발자 js -->	
+	
+	<!-- 웹로그 -->
+	<script type="text/javascript" src="/js/xtractor/UserScriptConf.js"></script>
+	
+<!-- 	<link rel="stylesheet" href="/00_common/css/con_com2.css" media="all">  -->
+	<link rel="stylesheet" href="/00_common/js/mCustomScrollbar/jquery.mCustomScrollbar.min.css" media="all">  <!-- 우측 슬라이더 css -->
+	<script src="/00_common/js/mCustomScrollbar/jquery.mCustomScrollbar.js"></script> <!-- 우측 슬라이더 js -->
+	<script src="/00_common/js/ScrollMagic.min.js"></script> <!-- 스크롤 움직임 제어 -->
+	<script src="/00_common/js/con_com2.js"></script> 
+	
+	
+	
+	<script>
+	// 임시로 교육포털 및 교육청 누리집 이동 관련하여 신규누리집로 이동되록 적용
+	// www.edunavi.kr -> new.edunavi.kr, www.dge.go.kr -> new.dge.go.kr
+	// 추후 다른 url로 이동되는 부분에 대해서는 변경 필요
+	$(function(){
+		
+/*  		var edunaviUrl = $("a[href*='www.edunavi.kr']").attr("href");
+		if(edunaviUrl != null){
+			$("a[href*='www.edunavi.kr']").attr("target","_self");
+  			$("a[href*='www.edunavi.kr']").attr("href","javascript:edunaviChgAction();");
+  			
+		}
+		
+		var dgeUrl = $("a[href*='www.dge.go.kr']").attr("href");
+		if(dgeUrl != null){
+			$("a[href*='www.dge.go.kr']").attr("target","_self");
+  			$("a[href*='www.dge.go.kr']").attr("href","javascript:dgeChgAction();");
+		} */
+		
+		
+		// 추후 도메인정보만 변경하도록 개선 필요
+//  		$("a[href*='www.edunavi.kr']").each(function(){
+// 			var url = $(this).attr('href');
+// 			url = url.replace('www.edunavi.kr','new.edunavi.kr');
+// 			$(this).attr('href',url);
+// 		});
+		
+//  		$("a[href*='www.dge.go.kr']").each(function(){
+// 			var url = $(this).attr('href');
+// 			url = url.replace('www.dge.go.kr','new.dge.go.kr');
+// 			$(this).attr('href',url);
+// 		});
+		
+		
+	})
+	
+	
+// 	function edunaviChgAction (){
+// 		alert("신규 대구교육포털 누리집로 이동됩니다.");
+// 		var url = "https://new.edunavi.kr";
+// 		window.open(url);
+// 	}
+	
+// 	function dgeChgAction (){
+		
+// 		alert("신규 대구광역시교육청 누리집로 이동됩니다.");
+// 		var url = "https://new.dge.go.kr";
+// 		window.open(url);
+// 	}
+	
+	
+	</script>
+	<script type="text/javascript" src="/js/schl/netfunnel.js"></script>
+	<script type="text/javascript" src="/js/schl/dge_skin.js"></script>
+	
+	
+</head>
+
+
+<input type="hidden" id="seoutSysId" value="gujim">
+
+ 
+
+
+
+	<body>
+		<!-- 바로가기 -->
+		<div id="skipArea"> 
+			<a href="#container">본문으로 바로가기</a>
+			<a href="#gnb">메인메뉴 바로가기</a>
+		</div>
+		<!-- //바로가기 -->
+		
+		<!-- 팝업 자세히보기 [위젯 004] -->
+		
+
+
+
+
+
+	
+	
+		
+			<link rel="stylesheet" href="/resource/css/schl/con_com.css" media="all">
+		
+	
+
+
+<script>
+$(document).ready(function() {
+	//팝업 사이즈 조정(모바일시)
+	var width = $(window).width();
+	var height = $(window).height();
+	
+	
+	
+			var popupInsttSn = '943059';
+			var usePopYN = getCookie("popCookie943059");
+			
+			if(usePopYN != "hide") {
+		
+				var popupWidth = '700';
+				var popHeight = '1500';
+				
+				if(width < popupWidth){
+					popupWidth = width-35;
+					
+				}else{
+					//$(".closeBtn943059").css("height","40px");
+					//$(".popupBtnS943059").css("float","right");
+					//$(".popupBtnS943059").css("text-align","right");
+					//$(".popupBtnO943059").css("float","right");
+					//$(".popupBtnO943059").css("text-align","right");
+				}
+				
+				/* if(height < popHeight){
+					popHeight = height;
+				} */
+				
+				// 스크롤 존재 여부 체크, 모바일 환경 체크 후 width 재설정
+				var scrollWidth = popupWidth;
+				
+				if(parseInt(popupWidth) < 335){
+					
+					//$(".closeBtn943059").css("height","40px");
+					//$(".popupBtnS943059").css("float","right");
+					//$(".popupBtnS943059").css("text-align","right");
+					//$(".popupBtnO943059").css("float","right");
+					//$(".popupBtnO943059").css("text-align","right");
+					
+					scrollWidth = popupWidth-5;
+				}else{
+					//$(".closeBtn943059").css("height","20px");
+					//$(".popupBtnS943059").css("float","left");
+					//$(".popupBtnS943059").css("text-align","left");
+				}
+				
+				
+				
+				
+				
+				
+					$("#popupNormalImg943059").attr("width", popupWidth);
+					var popupSn = "39650";
+					
+					// 첨부 이미지 height
+					if($("#popupNormalImg943059").length > 0){
+						var imgNaturalHeight = $("#popupNormalImg943059").get(0).naturalHeight;
+						// 스크롤 사용시, 첨부 이미지 height 값으로 고정
+						
+						
+							$("#popupNormalImg943059").attr("height", popHeight);
+						
+						
+						if($("#popupNormal943059").get(0).scrollHeight - $("#popupNormal943059").innerHeight() > 0){
+							
+							$("#popupNormalImg943059").attr("width", scrollWidth);
+						}
+						
+						//$(".closeBtn943059").css("width", scrollWidth);
+					}
+					
+				
+			}
+		
+		
+		//팝업리스트
+		var widthPopUpList = $(window).width();
+		var heightPopUpList = $(window).height();
+		
+		
+		
+			var usePopYN = getCookie("popCookie924562");
+		
+			if(usePopYN != "hide") {
+
+				var popupWidth = '500';
+				var popHeight = '700';
+				
+				if(widthPopUpList < popupWidth){
+					popupWidth = width-35;
+					
+				}
+				
+				if(heightPopUpList < popHeight){
+					popHeight = height;
+				}
+				
+				// 스크롤 존재 여부 체크, 모바일 환경 체크 후 width 재설정
+				var scrollWidth = popupWidth;
+				
+				if(parseInt(popupWidth) < 335){
+					scrollWidth = popupWidth-5;
+				}
+				
+				
+				
+				
+				
+				
+					$("#popupNormalImg924562").attr("width", popupWidth);
+					var popupSn = "39481";
+					
+					// 첨부 이미지 height
+					if($("#popupNormalImg924562").length > 0){
+						var imgNaturalHeight = $("#popupNormalImg924562").get(0).naturalHeight;
+						// 스크롤 사용시, 첨부 이미지 height 값으로 고정
+						
+						
+							$("#popupNormalImg924562").attr("height", popHeight);
+						
+						
+						if($("#popupNormal924562").get(0).scrollHeight - $("#popupNormal924562").innerHeight() > 0){
+							
+							$("#popupNormalImg924562").attr("width", scrollWidth);
+						}	
+					}
+					
+				
+
+				$("#popupNormal924562").attr("style","display:none; width: auto; height: auto; min-height: 0px; max-height: none;");
+			}
+			
+		
+			var usePopYN = getCookie("popCookie933652");
+		
+			if(usePopYN != "hide") {
+
+				var popupWidth = '800';
+				var popHeight = '1000';
+				
+				if(widthPopUpList < popupWidth){
+					popupWidth = width-35;
+					
+				}
+				
+				if(heightPopUpList < popHeight){
+					popHeight = height;
+				}
+				
+				// 스크롤 존재 여부 체크, 모바일 환경 체크 후 width 재설정
+				var scrollWidth = popupWidth;
+				
+				if(parseInt(popupWidth) < 335){
+					scrollWidth = popupWidth-5;
+				}
+				
+				
+				
+				
+				
+				
+					$("#popupNormalImg933652").attr("width", popupWidth);
+					var popupSn = "39514";
+					
+					// 첨부 이미지 height
+					if($("#popupNormalImg933652").length > 0){
+						var imgNaturalHeight = $("#popupNormalImg933652").get(0).naturalHeight;
+						// 스크롤 사용시, 첨부 이미지 height 값으로 고정
+						
+						
+							$("#popupNormalImg933652").attr("height", popHeight);
+						
+						
+						if($("#popupNormal933652").get(0).scrollHeight - $("#popupNormal933652").innerHeight() > 0){
+							
+							$("#popupNormalImg933652").attr("width", scrollWidth);
+						}	
+					}
+					
+				
+
+				$("#popupNormal933652").attr("style","display:none; width: auto; height: auto; min-height: 0px; max-height: none;");
+			}
+			
+		
+			var usePopYN = getCookie("popCookie940844");
+		
+			if(usePopYN != "hide") {
+
+				var popupWidth = '1000';
+				var popHeight = '4242';
+				
+				if(widthPopUpList < popupWidth){
+					popupWidth = width-35;
+					
+				}
+				
+				if(heightPopUpList < popHeight){
+					popHeight = height;
+				}
+				
+				// 스크롤 존재 여부 체크, 모바일 환경 체크 후 width 재설정
+				var scrollWidth = popupWidth;
+				
+				if(parseInt(popupWidth) < 335){
+					scrollWidth = popupWidth-5;
+				}
+				
+				
+				
+				
+				
+				
+					$("#popupNormalImg940844").attr("width", popupWidth);
+					var popupSn = "39515";
+					
+					// 첨부 이미지 height
+					if($("#popupNormalImg940844").length > 0){
+						var imgNaturalHeight = $("#popupNormalImg940844").get(0).naturalHeight;
+						// 스크롤 사용시, 첨부 이미지 height 값으로 고정
+						
+						
+							$("#popupNormalImg940844").attr("height", popHeight);
+						
+						
+						if($("#popupNormal940844").get(0).scrollHeight - $("#popupNormal940844").innerHeight() > 0){
+							
+							$("#popupNormalImg940844").attr("width", scrollWidth);
+						}	
+					}
+					
+				
+
+				$("#popupNormal940844").attr("style","display:none; width: auto; height: auto; min-height: 0px; max-height: none;");
+			}
+			
+		
+			var usePopYN = getCookie("popCookie932128");
+		
+			if(usePopYN != "hide") {
+
+				var popupWidth = '1000';
+				var popHeight = '558';
+				
+				if(widthPopUpList < popupWidth){
+					popupWidth = width-35;
+					
+				}
+				
+				if(heightPopUpList < popHeight){
+					popHeight = height;
+				}
+				
+				// 스크롤 존재 여부 체크, 모바일 환경 체크 후 width 재설정
+				var scrollWidth = popupWidth;
+				
+				if(parseInt(popupWidth) < 335){
+					scrollWidth = popupWidth-5;
+				}
+				
+				
+				
+				
+				
+				
+					$("#popupNormalImg932128").attr("width", popupWidth);
+					var popupSn = "39563";
+					
+					// 첨부 이미지 height
+					if($("#popupNormalImg932128").length > 0){
+						var imgNaturalHeight = $("#popupNormalImg932128").get(0).naturalHeight;
+						// 스크롤 사용시, 첨부 이미지 height 값으로 고정
+						
+						
+							$("#popupNormalImg932128").attr("height", popHeight);
+						
+						
+						if($("#popupNormal932128").get(0).scrollHeight - $("#popupNormal932128").innerHeight() > 0){
+							
+							$("#popupNormalImg932128").attr("width", scrollWidth);
+						}	
+					}
+					
+				
+
+				$("#popupNormal932128").attr("style","display:none; width: auto; height: auto; min-height: 0px; max-height: none;");
+			}
+			
+		
+			var usePopYN = getCookie("popCookie940130");
+		
+			if(usePopYN != "hide") {
+
+				var popupWidth = '580';
+				var popHeight = '820';
+				
+				if(widthPopUpList < popupWidth){
+					popupWidth = width-35;
+					
+				}
+				
+				if(heightPopUpList < popHeight){
+					popHeight = height;
+				}
+				
+				// 스크롤 존재 여부 체크, 모바일 환경 체크 후 width 재설정
+				var scrollWidth = popupWidth;
+				
+				if(parseInt(popupWidth) < 335){
+					scrollWidth = popupWidth-5;
+				}
+				
+				
+				
+				
+				
+				
+					$("#popupNormalImg940130").attr("width", popupWidth);
+					var popupSn = "39620";
+					
+					// 첨부 이미지 height
+					if($("#popupNormalImg940130").length > 0){
+						var imgNaturalHeight = $("#popupNormalImg940130").get(0).naturalHeight;
+						// 스크롤 사용시, 첨부 이미지 height 값으로 고정
+						
+						
+							$("#popupNormalImg940130").attr("height", popHeight);
+						
+						
+						if($("#popupNormal940130").get(0).scrollHeight - $("#popupNormal940130").innerHeight() > 0){
+							
+							$("#popupNormalImg940130").attr("width", scrollWidth);
+						}	
+					}
+					
+				
+
+				$("#popupNormal940130").attr("style","display:none; width: auto; height: auto; min-height: 0px; max-height: none;");
+			}
+			
+		
+			var usePopYN = getCookie("popCookie942147");
+		
+			if(usePopYN != "hide") {
+
+				var popupWidth = '1000';
+				var popHeight = '1414';
+				
+				if(widthPopUpList < popupWidth){
+					popupWidth = width-35;
+					
+				}
+				
+				if(heightPopUpList < popHeight){
+					popHeight = height;
+				}
+				
+				// 스크롤 존재 여부 체크, 모바일 환경 체크 후 width 재설정
+				var scrollWidth = popupWidth;
+				
+				if(parseInt(popupWidth) < 335){
+					scrollWidth = popupWidth-5;
+				}
+				
+				
+				
+				
+				
+				
+					$("#popupNormalImg942147").attr("width", popupWidth);
+					var popupSn = "39638";
+					
+					// 첨부 이미지 height
+					if($("#popupNormalImg942147").length > 0){
+						var imgNaturalHeight = $("#popupNormalImg942147").get(0).naturalHeight;
+						// 스크롤 사용시, 첨부 이미지 height 값으로 고정
+						
+						
+							$("#popupNormalImg942147").attr("height", popHeight);
+						
+						
+						if($("#popupNormal942147").get(0).scrollHeight - $("#popupNormal942147").innerHeight() > 0){
+							
+							$("#popupNormalImg942147").attr("width", scrollWidth);
+						}	
+					}
+					
+				
+
+				$("#popupNormal942147").attr("style","display:none; width: auto; height: auto; min-height: 0px; max-height: none;");
+			}
+			
+		
+			var usePopYN = getCookie("popCookie942769");
+		
+			if(usePopYN != "hide") {
+
+				var popupWidth = '520';
+				var popHeight = '736';
+				
+				if(widthPopUpList < popupWidth){
+					popupWidth = width-35;
+					
+				}
+				
+				if(heightPopUpList < popHeight){
+					popHeight = height;
+				}
+				
+				// 스크롤 존재 여부 체크, 모바일 환경 체크 후 width 재설정
+				var scrollWidth = popupWidth;
+				
+				if(parseInt(popupWidth) < 335){
+					scrollWidth = popupWidth-5;
+				}
+				
+				
+				
+				
+					//$("#popupBg942769").attr("style", "background:url('') no-repeat; background-size:"+popupWidth+"px "+popHeight+"px; width:"+popupWidth+"px; height:"+popHeight+"px;");
+					$("#popupBg942769").attr("style", "background:url('') no-repeat; background-size:"+popupWidth+"px "+popHeight+"px;");
+				
+				
+				
+
+				$("#popupNormal942769").attr("style","display:none; width: auto; height: auto; min-height: 0px; max-height: none;");
+			}
+			
+		
+		
+		//팝업리스트 창 버튼 조정
+		if(widthPopUpList < 500){
+			$(".popupListBtnS").css("float","right");
+			$(".popupListBtnO").css("float","right");
+			//$(".closeListBtn").css("height","40px");
+		}
+});
+
+</script>
+
+<!-- 위젯제어 설정 호출 -->
+
+
+
+
+
+<!-- MAINIMG 슬라이드 컨트롤 -->
+
+
+
+<!-- GALBBS 슬라이드 컨트롤 -->
+
+
+
+
+
+<input type="hidden" name="mainAutoAt" id="mainAutoAt"  value="Y"/>
+<input type="hidden" name="mainAutoSpd" id="mainAutoSpd"  value="5"/>
+
+<input type="hidden" name="galBbsAutoAt" id="galBbsAutoAt"  value="Y"/>
+<input type="hidden" name="galBbsAutoSpd" id="galBbsAutoSpd"  value="5"/>
+
+<!-- 일반팝업 -->
+
+
+	<div id="popupNormal943059" style="display:none;" data='지방교육재정교부금 개편 관련 교육감 서한문'>
+		
+		
+		
+			<a href="#"   title="지방교육재정교부금 개편 관련 교육감 서한문 새창열림">
+				<img id="popupNormalImg943059" src="/upload/common/pm/img_0180v3bbd=d7v93=40vf1=bfv92=1ae6vd4bdv99de_v3620.png" width="700" height="1500" alt=""/>
+			</a>
+		
+		
+		<!-- <div style="background-color:#3b568f; height:20px; text-align:right; width:100%"> -->
+		<!--  style="background-color:#3b568f; height:20px; text-align:right; width:700px" -->
+		<div class="closeBtn closeBtn943059">
+			<div class="popClick">
+				<a href="javascript:" class="popupCookieSet popupBtnS943059" data-seq="943059" data-closepd="7">일주일간 열지 않음 <i class="xi-close-circle-o" aria-hidden="true"></i></a>
+				<a href="javascript:" class="popupCookieSet popupBtnO943059" data-seq="943059" data-closepd="1">하루동안 열지 않음 <i class="xi-close-circle-o" aria-hidden="true"></i></a>
+			</div>
+		</div>
+	</div>
+
+<!-- //팝업 자세히 보기 -->
+
+<!-- 팝업 리스트 -->
+<div id="lPopList" style="display:none;">
+	<div class="inner lPopListArea">
+		<div class="tbl_st">
+			<table>
+				<caption>펍업리스트</caption>
+				<colgroup>
+				</colgroup>
+		        <tbody>
+					
+						<tr>
+							<th scope="row" >
+								
+									
+									
+										<a href="javascript:"  onclick="javascript:popListCall('gujim','39639','L')" target="_self" title="2026. 원어민 영어보조교사 활용 사업 성과분석을 위한 설문 조사" class="al popLink39639"><p class="popup_bu">
+										
+											
+												<span class="popupL_com">공통</span>
+											
+											
+										
+										2026. 원어민 영어보조교사 활용 사업 성과분석을 위한 설문 조사</p></a>
+									
+								
+							</th>
+						</tr>
+					
+						<tr>
+							<th scope="row" >
+								
+									
+									
+										<a href="javascript:"  onclick="javascript:popListCall('gujim','39638','L')" target="_self" title="2026 과학탐구페스티벌 포스터" class="al popLink39638"><p class="popup_bu">
+										
+											
+												<span class="popupL_com">공통</span>
+											
+											
+										
+										2026 과학탐구페스티벌 포스터</p></a>
+									
+								
+							</th>
+						</tr>
+					
+						<tr>
+							<th scope="row" >
+								
+									
+									
+										<a href="javascript:"  onclick="javascript:popListCall('gujim','39620','L')" target="_self" title="화재 조치 사항 안내 「불이 났을 때 행동요령」" class="al popLink39620"><p class="popup_bu">
+										
+											
+												<span class="popupL_com">공통</span>
+											
+											
+										
+										화재 조치 사항 안내 「불이 났을 때 행동요령」</p></a>
+									
+								
+							</th>
+						</tr>
+					
+						<tr>
+							<th scope="row" >
+								
+									
+									
+										<a href="javascript:"  onclick="javascript:popListCall('gujim','39563','L')" target="_self" title="2026 교육감배 학교스포츠클럽대회 만족도 설문조사" class="al popLink39563"><p class="popup_bu">
+										
+											
+												<span class="popupL_com">공통</span>
+											
+											
+										
+										2026 교육감배 학교스포츠클럽대회 만족도 설문조사</p></a>
+									
+								
+							</th>
+						</tr>
+					
+						<tr>
+							<th scope="row" >
+								
+									
+									
+										<a href="javascript:"  onclick="javascript:popListCall('gujim','39515','L')" target="_self" title="2026 대구학생예술창작터 겨울방학 프로그램 안내장" class="al popLink39515"><p class="popup_bu">
+										
+											
+												<span class="popupL_com">공통</span>
+											
+											
+										
+										2026 대구학생예술창작터 겨울방학 프로그램 안내장</p></a>
+									
+								
+							</th>
+						</tr>
+					
+						<tr>
+							<th scope="row" >
+								
+									
+									
+										<a href="javascript:"  onclick="javascript:popListCall('gujim','39514','L')" target="_self" title="청소년 중독성 범죄 자진신고 기간" class="al popLink39514"><p class="popup_bu">
+										
+											
+												<span class="popupL_com">공통</span>
+											
+											
+										
+										청소년 중독성 범죄 자진신고 기간</p></a>
+									
+								
+							</th>
+						</tr>
+					
+						<tr>
+							<th scope="row" >
+								
+									
+									
+										<a href="javascript:"  onclick="javascript:popListCall('gujim','39481','L')" target="_self" title="공중협박죄 예방 홍보" class="al popLink39481"><p class="popup_bu">
+										
+											
+												<span class="popupL_com">공통</span>
+											
+											
+										
+										공중협박죄 예방 홍보</p></a>
+									
+								
+							</th>
+						</tr>
+					
+				</tbody>
+			</table>
+		</div>
+	</div>
+	<div class="closeBtn closeListBtn">
+		<div class="popClick">
+			<a href="javascript:" class="popupCookieSet popupBtnS" data-seq="popCookiePopUpList_gujim" data-closepd="7">일주일간 열지 않음  <i class="xi-close-circle-o" aria-hidden="true"></i></a>
+			<a href="javascript:" class="popupCookieSet popupBtnO" data-seq="popCookiePopUpList_gujim" data-closepd="1">하루동안 열지 않음  <i class="xi-close-circle-o" aria-hidden="true"></i></a>
+		</div>
+	</div>
+</div>
+<!-- //팝업 리스트 -->
+
+<!-- 팝업 리스트 상세보기 -->
+
+
+	<div id="popupNormal924562" style="display:none;">
+		<div class="inner">
+			
+			
+			
+				<a href="#"   title="공중협박죄 예방 홍보">
+					<img id="popupNormalImg924562" src="/upload/common/pm/img_ddd2v4be6=0fv63=46v1f=90v77=c8e4v0b91vb6ad_v8693.jpg" width="500" height="700" alt=""/>
+						<span class="hid">공중협박죄 예방 홍보</span>
+				</a>
+			
+			
+			<div class="closeBtn"><a href="javascript:" class="popListClose" data-seq="924562"  data="39481" >닫기 <i class="xi-close-circle-o" aria-hidden="true"></i></a></div>
+		</div>
+	</div>
+
+	<div id="popupNormal933652" style="display:none;">
+		<div class="inner">
+			
+			
+			
+				<a href="#"   title="청소년 중독성 범죄 자진신고 기간">
+					<img id="popupNormalImg933652" src="/upload/common/pm/img_6ad7v5e5e=3cv7f=4av15=97v6d=17dfv8d7av152f_v8404.jpg" width="800" height="1000" alt=""/>
+						<span class="hid">청소년 중독성 범죄 자진신고 기간</span>
+				</a>
+			
+			
+			<div class="closeBtn"><a href="javascript:" class="popListClose" data-seq="933652"  data="39514" >닫기 <i class="xi-close-circle-o" aria-hidden="true"></i></a></div>
+		</div>
+	</div>
+
+	<div id="popupNormal940844" style="display:none;">
+		<div class="inner">
+			
+			
+			
+				<a href="https://www.dge.go.kr/yeyak/main.do" rel="noopener noreferrer" target="_blank" title="2026 대구학생예술창작터 겨울방학 프로그램 안내장">
+					<img id="popupNormalImg940844" src="/upload/common/pm/img_f4c8vb092=41v8e=48v71=a8v96=13aav7f66vba94_v4545.png" width="1000" height="4242" alt="2026 대구학생예술창작터 겨울방학 프로그램 안내장"/>
+						<span class="hid">2026 대구학생예술창작터 겨울방학 프로그램 안내장</span>
+				</a>
+			
+			
+			<div class="closeBtn"><a href="javascript:" class="popListClose" data-seq="940844"  data="39515" >닫기 <i class="xi-close-circle-o" aria-hidden="true"></i></a></div>
+		</div>
+	</div>
+
+	<div id="popupNormal932128" style="display:none;">
+		<div class="inner">
+			
+			
+			
+				<a href="#"   title="2026 교육감배 학교스포츠클럽대회 만족도 설문조사">
+					<img id="popupNormalImg932128" src="/upload/common/pm/img_df35v779b=13v97=49v41=8av29=6e37va894v3780_v2466.png" width="1000" height="558" alt="2026 교육감배 학교스포츠클럽대회 만족도 설문조사 포스터"/>
+						<span class="hid">2026 교육감배 학교스포츠클럽대회 만족도 설문조사</span>
+				</a>
+			
+			
+			<div class="closeBtn"><a href="javascript:" class="popListClose" data-seq="932128"  data="39563" >닫기 <i class="xi-close-circle-o" aria-hidden="true"></i></a></div>
+		</div>
+	</div>
+
+	<div id="popupNormal940130" style="display:none;">
+		<div class="inner">
+			
+			
+			
+				<a href="#"   title="화재 조치 사항 안내 「불이 났을 때 행동요령」">
+					<img id="popupNormalImg940130" src="/upload/common/pm/img_0287v2907=2bv37=4ava2=a6ve8=accev38d1v5c54_v8046.jpg" width="580" height="820" alt="화재 조치 사항 안내 「불이 났을 때 행동요령」"/>
+						<span class="hid">화재 조치 사항 안내 「불이 났을 때 행동요령」</span>
+				</a>
+			
+			
+			<div class="closeBtn"><a href="javascript:" class="popListClose" data-seq="940130"  data="39620" >닫기 <i class="xi-close-circle-o" aria-hidden="true"></i></a></div>
+		</div>
+	</div>
+
+	<div id="popupNormal942147" style="display:none;">
+		<div class="inner">
+			
+			
+			
+				<a href="https://claude.ai/artifact/RfCFaAPghrvNJe85ULUe3Q#inquiry" rel="noopener noreferrer" target="_blank" title="2026 과학탐구페스티벌 포스터">
+					<img id="popupNormalImg942147" src="/upload/common/pm/img_386avd166=d4v96=42v62=beve9=ffffv7f53v758d_v3648.png" width="1000" height="1414" alt="2026 과학탐구페스티벌 포스터"/>
+						<span class="hid">2026 과학탐구페스티벌 포스터</span>
+				</a>
+			
+			
+			<div class="closeBtn"><a href="javascript:" class="popListClose" data-seq="942147"  data="39638" >닫기 <i class="xi-close-circle-o" aria-hidden="true"></i></a></div>
+		</div>
+	</div>
+
+	<div id="popupNormal942769" style="display:none;">
+		<div class="inner">
+			
+			
+	
+					<div id="lPopListpopupBg942769" style="background:url('') no-repeat; background-size:520px 736px; width:510px; height:736px">
+	<!-- 					<div class="lPopListpopupContent" style="margin:0 auto; width:88%; height:90%; padding-top:5%; overflow-y:auto;"> -->
+						<div class="lPopListpopupContent">
+							<img src="/common/nttEditorImgView.do?imgKey=bb8a05f151032acb08784bb49e9c6714/img_1d1ev1f31=43v4a=40vbd=96v8d=fc4fv7ec1vba22_v2779.png" usemap="#nt-Map" border="0"><map name="nt-Map" id="nt-Map">
+  <area shape="rect" coords="90,230,498,299" href="https://survey.statschool.net/survey/researchSurveyM.do?suId=178176&amp;startIp=&amp;cp=d567078f" target="_blank" title="학생용 설문 새창열림">
+  <area shape="rect" coords="99,584,491,666" href="https://survey.statschool.net/survey/researchSurveyM.do?suId=178175&amp;startIp=&amp;cp=4c6e5635" target="_blank" title="학부형용 설문 새창열림"></map>
+						</div>
+					</div>
+					<span class="hid">2026. 원어민 영어보조교사 활용 사업 성과분석을 위한 설문 조사</span>
+	<!-- 			</a> -->
+			
+			
+			
+			<div class="closeBtn"><a href="javascript:" class="popListClose" data-seq="942769"  data="39639" >닫기 <i class="xi-close-circle-o" aria-hidden="true"></i></a></div>
+		</div>
+	</div>
+
+<!-- //팝업 리스트 상세보기 -->
+
+<!-- 슬라이드팝업 리스트 -->
+<div id="SPopList" style="display:none;">
+	<div class="slideZone">
+		
+	</div>
+	<div class="control">
+		<a href="javascript:" class="prev"><span class="hid">비주얼 이전</span><i class="xi-angle-left" aria-hidden="true"></i></a>
+		<a href="javascript:" class="stop"><span class="hid">비주얼 정지</span><i class="xi-pause" aria-hidden="true"></i></a>
+		<a href="javascript:" class="play" style="display: none"><span class="hid">비주얼 재생</span><i class="xi-play" aria-hidden="true"></i></a>
+		<a href="javascript:" class="next"><span class="hid">비주얼 다음</span><i class="xi-angle-right" aria-hidden="true"></i></a>
+	</div>
+	<div class="closeListBtn" style="background-color:#3b568f; height:20px; text-align:right;">
+		<div class="popClick">
+			<a href="javascript:" class="popupCookieSet popupBtnS" style="color:#fff" data-seq="popCookiePopUpSlide_gujim" data-closepd="7">일주일간 열지 않음 <i class="xi-close-circle-o" aria-hidden="true"></i></a>
+			<a href="javascript:" class="popupCookieSet popupBtnO" style="color:#fff" data-seq="popCookiePopUpSlide_gujim" data-closepd="1">하루동안 열지 않음 <i class="xi-close-circle-o" aria-hidden="true"></i></a>
+		</div>
+	</div>
+</div>
+<!-- //슬라이드팝업 리스트 -->
+<!-- 슬라이드팝업 상세보기 -->
+
+
+<!-- //슬라이드팝업 상세보기 -->
+
+
+
+<!-- 20230212 회원가입안내 팝업 예외처리 추후 삭제 필요 -->
+<!-- 
+<div id="popupNormal10" style="display:none;" data='회원가입 안내"'>
+	<a href="https://www.edunavi.kr/portal/cm/cntnts/cntntsView.do?mi=7701&cntntsId=5817" rel="noopener noreferrer" target="_blank" title="회원가입 안내">
+				<img id="popupNormalImg10" src="/upload/apple/na/bbs_18483/ntt_40006022/img_e6d7vcbae=3dv66=4dv92=a5ve8=9fcfve89fvb0df_v4475.jpg" width="400" height="340" alt="대구교육포털 회원가입방법을 확인해 주세요!!"/>
+				<span class="hid">대구교육포털 회원가입방법을 확인해 주세요!!</span>
+			</a>
+	<div class="closeBtn closeBtn10">
+		<div class="popClick">
+			<a href="javascript:" class="popupCookieSet popupBtnS10" data-seq="10" data-closepd="7">일주일간 열지 않음 <i class="xi-close-circle-o" aria-hidden="true"></i></a>
+			<a href="javascript:" class="popupCookieSet popupBtnO10" data-seq="10" data-closepd="1">하루동안 열지 않음 <i class="xi-close-circle-o" aria-hidden="true"></i></a>
+		</div>
+	</div>
+</div> -->
+
+
+
+
+
+<script>
+
+
+// 팝업 창 타입 띄우기
+$(document).ready(function() {
+	
+	var width = $(window).width();
+	var height = $(window).height();
+
+	
+	
+	
+
+		
+		
+		
+		
+		//팝업 사이즈 조정(모바일시)
+		var popWidth = '740';
+		var popHeight = '1600';
+		
+		if(width < popWidth){
+			popWidth = width;
+		}
+		
+		if(height < popHeight){
+			popHeight = height;
+		} 
+		
+		var popupWidthLc = parseInt(1200);
+		var popupheightLc = parseInt(0);
+		
+		var popupTitle = $("#"+"popupNormal943059").attr("data");
+		 
+		var usePopYN = getCookie("popCookie943059");
+		if(usePopYN != "hide") {
+			$("#"+"popupNormal943059").dialog({
+			    autoOpen: true,
+			    modal: false,
+			    resizeable : false,
+			    title: popupTitle,
+			    width: popWidth,
+			    height: popHeight,
+			    dialogClass : "popupDialog schl_mPop",
+			    show:{
+			  		effect:"blind",
+			  		duration: 100
+			    },
+			    hide:{
+			   	 	effect:"blind",
+			   	 	duration: 100
+			    },
+			    /*240307 웹접근성수정*/
+ 			    close: function( event, ui ) {
+ 			    	$(this).parent("div").addClass("popupClose");
+			    	if($(document).find(".popupDialog:not(.popupClose) button").length==0){
+ 			    		//$("#skipArea a:eq(0)").focus();
+ 			    	}else{
+ 			    		$(document).find(".popupDialog button").focus();
+ 			    	}
+ 			    },
+			    position: {my:'left+'+popupWidthLc+' top+'+popupheightLc+'', at: 'left top' }   
+			}).dialog('open');		
+		}
+	
+	
+	//팝업리스트 호출
+	
+		popUpListViewCall();
+	
+	
+
+	<!-- 20230212 회원가입안내 팝업 예외처리 추후 삭제 필요 -->
+	/* var usePopYN = getCookie("popCookie10");
+	var popWidth = '440';
+	var popHeight = '440';
+		
+		//팝업 사이즈 조정(모바일시)
+		
+		if(width < popWidth){
+			popWidth = width;
+		}
+		
+		if(height < popHeight){
+			popHeight = height;
+		} 
+	
+	if(usePopYN != "hide") {
+		$("#popupNormal10").dialog({
+		    autoOpen: true,
+		    modal: false,
+		    resizeable : false,
+		    title: '회원가입안내',
+		    width: popWidth,
+		    height: popHeight,
+		    dialogClass : "popupDialog schl_mPop",
+		    show:{
+		  		effect:"blind",
+		  		duration: 100
+		    },
+		    hide:{
+		   	 	effect:"blind",
+		   	 	duration: 100
+		    },						  
+		    close: function( event, ui ) {
+		    	$(this).parent("div").addClass("popupClose");
+		    	if($(document).find(".popupDialog:not(.popupClose) button").length==0){
+		    		$("#skipArea a:eq(0)").focus();
+		    	}else{
+		    		$(document).find(".popupDialog button").focus();
+		    	}
+		    },
+		    position: {my:'left+0 top+0', at: 'left top' }   
+		}).dialog('open');		
+	} */
+	
+	
+	
+	//슬라이드팝업리스트 호출
+	
+});
+
+//팝업리스트
+function popUpListViewCall(){
+	var width = $(window).width();
+	var height = $(window).height();
+	
+	  
+	
+	
+	//팝업 사이즈 조정(모바일시)
+	var popWidth = '600';
+	var popHeight = 'auto';
+	
+	if(width < popWidth){
+		popWidth = width;
+	}
+	
+	if(height < popHeight){
+		popHeight = height;
+	}
+	
+	var popupWidthLc = 0;
+	var popupheightLc = 0;
+	
+	var usePopYN = getCookie("popCookiePopUpList_gujim");
+	if(usePopYN != "hide") {
+		$("#lPopList").dialog({
+		    autoOpen: true,
+		    modal: false,
+		    resizeable : false,
+		    title: "팝업리스트",
+		    width: popWidth,
+		    dialogClass : "popupDialog schl_mPop",
+		    height: 600,
+		    show:{
+		  		effect:"blind",
+		  		duration: 100
+		    },
+		    hide:{
+		   	 	effect:"blind",
+		   	 	duration: 100
+		    },
+		    /*240307 웹접근성수정*/
+ 		    close: function( event, ui ) {
+ 		    	$(this).parent("div").addClass("popupClose");
+ 		    	if($(document).find(".popupDialog:not(.popupClose) button").length==0){
+ 		    		//$("#skipArea a:eq(0)").focus();
+ 		    	}else{
+ 		    		$(document).find(".popupDialog button").focus();
+ 		    	}
+		    },
+		    position: {my:'left+'+popupWidthLc+' top+'+popupheightLc+'', at: 'left top' }
+		}).dialog('open');
+		
+	    /*250327 웹접근성수정*/    
+	    // span 태그를 h3 태그로 변경
+	    $(".ui-dialog-title").replaceWith(function () {
+	        return $("<h8>", {
+	            id: this.id,
+	            class: this.className,
+	            text: $(this).text()
+	        });
+	    });
+	    // 버튼에 포커스 설정
+	    $(".ui-dialog-titlebar-close").focus();
+	}
+}
+
+//팝업리스트, 슬라이드팝업리스트 상세보기
+function popListCall(sysId, popupSn, popupTy){
+	$.ajax({
+		type : "POST",
+		datatype : "json",
+		data : {
+			sysId : sysId,
+			popupSn : popupSn,
+			popupTy : popupTy,
+			"popPreviewAt" : "N"
+		},
+		url : "/"+sysId+"/ap/pm/popup/selectPopUpListInfo.do",
+		success : function(result){
+			var result = JSON.parse(result);
+			//조회된 기관 리스트 추가		 		
+			if ( result.resultAt == 'Y'){
+				var popUpListInfo = result.popUpListInfo
+				var width = $(window).width();
+				var height = $(window).height();
+				
+				
+				var popWidth = parseInt(popUpListInfo.popupWidth) + 30;
+				var popHeight = parseInt(popUpListInfo.popupHeight) + 100;
+				if(popUpListInfo.atchmnflId != null && popUpListInfo.atchFileList != null){
+					var fileCnt = popUpListInfo.atchFileList.length;
+					var fileHeight = fileCnt*20;
+					popHeight = popHeight + fileHeight;
+				}
+				
+				//팝업 사이즈 조정(모바일시)
+				if(width < popWidth){
+					popWidth = width;
+				}
+				
+				if(height < popHeight){
+					popHeight = height;
+				}
+				
+				var popupWidthLc = parseInt(popUpListInfo.widthLc);
+				var popupheightLc = parseInt(popUpListInfo.heightLc);
+				popHeight = "auto";
+				$("#popupNormal"+popUpListInfo.popupInsttSn).dialog({
+				    autoOpen: true,
+				    modal: false,
+				    resizeable : false,
+				    title: popUpListInfo.popupTitle,
+				    width: popWidth,
+				    height: popHeight,
+				    dialogClass : "popupDialog schl_mPop listPopup",
+				    show:{
+				  		effect:"blind",
+				  		duration: 100
+				    },
+				    hide:{
+				   	 	effect:"blind",
+				   	 	duration: 100
+				    },					
+				    close: function( event, ui ) {
+				    	$(".popLink"+popupSn).focus();
+				    },
+				    position: {my:'left+'+popupWidthLc+' top+'+popupheightLc+'', at: 'left top' }
+				}).dialog('open');		
+					
+			} else {
+				alert("오류가 발생하였습니다.\n관리자에게 문의하세요.");	
+			}
+		},
+		error : function(data) {   
+			alert("오류가 발생하였습니다.\n관리자에게 문의하세요.");
+		}
+	});
+	
+}
+
+//팝업리스트 상세보기, 슬라이드팝업 상세보기 닫기
+$(document).on("click",".popListClose, .SPopListClose", function(){
+	var popValue = $(this).attr("data-seq");
+	var popSn = $(this).attr("data");
+	$("#popupNormal"+popValue).parent().remove();
+	$(".popLink"+popSn).focus();
+});
+
+//팝업리스트, 슬라이드팝업창 닫기
+/*240307 웹접근성수정*/
+var lPopListWeekClose = $('#lPopList .popClick a').eq(0);
+var lPopListDayClose = $('#lPopList .popClick a').eq(1);
+var SPopListWeekClose = $('#SlPopList .popClick a').eq(0);
+var SPopListDayClose = $('#SlPopList .popClick a').eq(1);
+
+$(document).on("click",lPopListWeekClose.add(lPopListDayClose).add(SPopListWeekClose).add(SPopListDayClose), function(event){
+    $(this).parent("div").addClass("popupClose");
+    if(!$(document).find(".popupDialog:not(.popupClose) button").length==0){
+    	$(document).find(".popupDialog button").focus();
+    }
+});
+
+
+
+//슬라이드팝업리스트창호출
+function popUpSListViewCall(){
+	var width = $(window).width();
+	var height = $(window).height();
+	
+	  
+	
+	
+	//팝업 사이즈 조정(모바일시)
+	var popWidth = '600';
+	var popHeight = 'auto';
+		
+	if(width < popWidth){
+		popWidth = width;
+	}
+	
+	if(height < popHeight){
+		popHeight = height;
+	}
+	
+	var popupWidthLc = 800;
+	var popupheightLc = 150;
+	
+	var usePopYN = getCookie("popCookiePopUpSlide_gujim");
+	if(usePopYN != "hide") {
+		$("#SPopList").dialog({
+		    autoOpen: true,
+		    modal: false,
+		    resizeable : false,
+		    title: "슬라이드팝업리스트",
+		    width: popWidth,
+		    height: popHeight,
+		    dialogClass: "schl_mPop",
+		    show:{
+		  		effect:"blind",
+		  		duration: 100
+		    },
+		    hide:{
+		   	 	effect:"blind",
+		   	 	duration: 100
+		    },
+		    /*240307 웹접근성수정*/
+		    close: function( event, ui ) {
+		    	$(this).parent("div").addClass("popupClose");
+			    	if($(document).find(".popupDialog:not(.popupClose) button").length==0){
+				//$("#skipArea a:eq(0)").focus();
+				} else {
+				$(document).find(".popupDialog button").focus();
+		    	}
+		    },
+		    position: {my:'left+'+popupWidthLc+' top+'+popupheightLc+'', at: 'left top' }
+		    ,open : function(){
+		    	setScroll();
+		    }
+		}).dialog('open');		
+	}
+}
+
+function setScroll(){
+	
+	var visualPrev = '#SPopList .prev';
+	var visualNext = '#SPopList .next';
+	var visualStop = '#SPopList .stop';
+	var visualPlay = '#SPopList .play';
+	
+	$("#SPopList .slideZone").slick({
+		slider: '.slideImgZone',
+		infinite: true,
+		autoplaySpeed: 4000,
+		speed : 500,
+		autoplay: true,
+		prevArrow: visualPrev,
+		nextArrow: visualNext
+	});
+	$('#SPopList .control a').click(function(e){
+		slickPopSControl($(this), '.slideZone', visualStop, visualPlay);
+		e.preventDefault();
+	});
+}
+ 
+function slickPopSControl($this, slick, stop, play){
+	var $slick = $(slick); //slider wrap
+	var $stop = $(stop); //Stop Button
+	var $play = $(play); //Play Button
+	var display = $this.css("display"); // button's display
+
+	if($this.is(stop)){
+		$stop.css('display','none');
+		$play.delay(100).css('display', display);
+		$slick.slick('slickPause');
+	}
+	if($this.is(play)){
+		$play.css('display','none');
+		$stop.delay(100).css('display', display);
+		$slick.slick('slickPlay');
+	}
+}
+//엔터로 팝업창 끌때만 본문바로가기 포커스로 가도록 수정 
+$(document).on("keydown",".ui-dialog-titlebar-close", function(key){
+	if(key.keyCode=='13' && $(document).find(".popupDialog:not(.popupClose) button").length==1){
+		$(this).closest('.ui-dialog').remove();
+		$("#skipArea a:eq(0)").focus();
+	}
+});
+</script>
+		<!-- //팝업 자세히보기 [위젯 004]  -->
+		
+		<div id="wrap" class="openPop"> <!--[D] 팝업이 있을때 #wrap에 클래스 openPop 추가-->
+				<!-- 상단팝업 -->
+				
+				<!-- [위젯 003] -->
+				
+
+
+
+<script>
+$(document).ready(function() {
+	var usePopYN = getCookie("popCookiePopUpTop_gujim");
+	if(usePopYN == "hide") {
+		$(".popup_wrap").remove();
+	}
+});
+
+</script>
+
+<input type="hidden" id="tPopLength" value="0"/>
+
+	<!-- 템플릿-메인 미리보기 외 홈페이지  -->
+	
+			<section class="upPopClose" id="topPop">
+				 
+				<!-- 국경일 표시 추가  -->
+				
+			</section>
+		
+	
+			
+	<!-- 템플릿-메인 미리보기  -->
+	
+
+				<!-- [위젯 003] -->
+				<!-- //상단팝업 -->
+				
+			<!-- 헤더-->
+			
+				
+			
+
+
+
+
+
+
+
+			<header id="header">
+				<div class="header_wrap container">
+					<h1>
+						<a href="/gujim/main.do">
+							<!--LST-->
+							<img src="/images/schl/web/gujim/common/logo.png" alt="구지중학교 로고">
+							<!--LED-->
+						</a>
+					</h1>
+					<div class="topUtil">	
+						
+
+
+
+
+					<ul class="util">
+						<li><a href="/gujim/main.do">홈</a></li>
+						
+							
+								<li><a href="javascript:totalLogin('gujim', 'schl');"  title="로그인">로그인</a></li>
+								<li><a href="javascript:mberSbscrb('mberSbscrb', 'gujim', 'schl');" title="회원가입">회원가입</a></li>
+							
+							
+						
+						<li><a href="/gujim/sitemap.do">사이트맵</a></li>
+					</ul>	
+					<form name="sbscrbForm" method="post" id="sbscrbForm">
+					<input type="hidden" name="sbscrbCtx" value="gujim"/>
+					</form>
+					<!-- 회원구분변경 창 -->
+					<div class="mberTyChange"  style="display: none;">
+						<div class="tbl_st scroll_gr">
+							<table>
+							<caption>로그인 정보- 아이디, 성명, 회원구분으로 구성</caption>
+								<thead>
+									<tr>
+							    		<th>아이디</th>
+							    		<th>성명</th>
+							          	<th>회원구분</th>
+							          	<th></th>
+							      	</tr>
+							    </thead>
+							    <tbody class="selMberTy">
+							    </tbody>
+							</table>
+						</div>
+					</div>
+	
+ <!--					<div class="hd_weather">
+					<ul>
+						<li>
+							//  [p] 맑음 : sun / 비 : rain / 눈 : snow / 흐림 : cloudy / 구름많음 : suncloudy / 바람 : windy / 안개 : fog 
+							<p class="ico sun"><span class="hid">맑음</span></p>
+							<p><strong>21</strong>℃</p>						
+							// [p] 좋음 : colGreen / 보통 : colBlue / 관심 : colOrg / 나쁨,주의 : colRed 
+							<p>미세먼지 <span class="colGreen">좋음</span></p>
+						</li>
+						<li class="fsn">
+							<p>식중독 <span class="colOrg">관심</span></p>
+						</li>
+					</ul>
+					</div> -->
+					<div class="totalSearch">
+						<form name="searchForm" id="searchForm"  method="post" action="/search/front/Search.jsp" class="clearfix" target="_blank" onSubmit="return searchGo(this);">
+							<div class="wrap">
+								<p class="mob logo"></p>
+								<div class="inner">
+									<input type="search" name="qt" id="total_search" value="" title="검색어를 입력하세요" placeholder="검색어를 입력하세요">
+									<input type="hidden" name="sysId" value="gujim">
+								 	<input type="hidden" name="sysName" value="구지중학교">
+									<button title="통합검색 버튼" onclick="searchGo2();"><i class="xi-search" aria-hidden="true"></i></button>
+								</div>
+								
+							</div>
+						</form>
+					</div>
+					</div>
+					
+					<!-- moblie button-->
+					<a href="" class="mBtn mNav" id="mNavOpen" title="모바일메뉴 열기"><i class="xi-bars" aria-hidden="true"></i></a>
+					<a href="" class="mBtn mSearch" id="mSearchOpen" title="모바일검색 열기"><i class="xi-search" aria-hidden="true"></i></a>
+					<!-- //moblie button-->
+				</div>
+
+				<!-- NAV : fullDown / oneDown / oneFull -->
+				<div id="nav" class="fullDown">
+					<div id="gnb">
+						<!--START-->
+			
+			
+			<div class="depth01 depWidth">
+				<ul>
+					<li><a href="/gujim/cm/cntnts/cntntsView.do?mi=10049014&cntntsId=10049014"    title="학교소개"><span>학교소개</span></a>
+						<div class="depth02">
+						<ul>
+							<li><a href="/gujim/cm/cntnts/cntntsView.do?mi=10049014&cntntsId=10049014"   title="교직원인사"><span>교직원인사</span></a></li>
+							<li><a href="javascript:;"   title="학교연혁/학교상징"><span>학교연혁/학교상징</span></a>
+								<div class="depth03">
+								<ul>
+									<li><a href="/gujim/hm/hist/selectHistList.do?mi=10049016"    title="학교연혁"><span>학교연혁</span></a></li>
+									<li><a href="/gujim/ss/schulSymbol/selectSongSymbolInfo.do?mi=10049018"    title="학교상징"><span>학교상징</span></a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="javascript:;"   title="경영방침/학교현황"><span>경영방침/학교현황</span></a>
+								<div class="depth03">
+								<ul>
+									<li><a href="/gujim/cm/cntnts/cntntsView.do?mi=10049020&cntntsId=10049020"    title="경영방침"><span>경영방침</span></a></li>
+									<li><a href="/gujim/cm/cntnts/cntntsView.do?mi=10049021&cntntsId=10049021"    title="학교현황"><span>학교현황</span></a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="https://www.schoolinfo.go.kr/index.jsp?GS_CD=S030000556"   rel="noopener noreferrer" target="_blank"  title="학교알리미(새창열림)"><span>학교알리미</span></a></li>
+							<li><a href="/gujim/schl/jobshare/selectJobShareView.do?mi=10049022"   title="교직원소개"><span>교직원소개</span></a></li>
+							<li><a href="/gujim/lm/location/locationMapView.do?mi=10049023"   title="오시는길"><span>오시는길</span></a></li>
+							<li><a href="#check" onclick="menuAccessCheck('10049024', 'gujim')"  title="학교장 핫라인"><span>학교장 핫라인</span></a></li>
+						</ul>
+						</div>
+					</li>
+					<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049026&bbsId=10049026"    title="알림마당"><span>알림마당</span></a>
+						<div class="depth02">
+						<ul>
+							<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049026&bbsId=10049026"   title="공지사항"><span>공지사항</span></a></li>
+							<li><a href="/gujim/schl/sv/schdulView/schdulCalendarView.do?mi=10049027"   title="학사일정"><span>학사일정</span></a></li>
+							<li><a href="javascript:;"   title="식생활관"><span>식생활관</span></a>
+								<div class="depth03">
+								<ul>
+									<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049029&bbsId=10049029"    title="급식 사진"><span>급식 사진</span></a></li>
+									<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049030&bbsId=10049030"    title="급식게시판"><span>급식게시판</span></a></li>
+									<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049031&bbsId=10049031"    title="영양 상담"><span>영양 상담</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('10049032', 'gujim')"   title="축산물이력번호 게시"><span>축산물이력번호 게시</span></a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="javascript:;"   title="행사사진"><span>행사사진</span></a>
+								<div class="depth03">
+								<ul>
+									<li><a href="#check" onclick="menuAccessCheck('10049044', 'gujim')"   title="행사사진"><span>행사사진</span></a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="javascript:;"   title="정보공개"><span>정보공개</span></a>
+								<div class="depth03">
+								<ul>
+									<li><a href="https://www.open.go.kr/infOthbc/infOthbc/infOthbcCont.do"   rel="noopener noreferrer" target="_blank"   title="정보공개제도 안내(새창열림)"><span>정보공개제도 안내</span></a></li>
+									<li><a href="/gujim/cm/cntnts/cntntsView.do?mi=10049058&cntntsId=10049058"    title="사전정보공개"><span>사전정보공개</span></a></li>
+									<li><a href="https://www.open.go.kr/rqestMlrd/rqestReg/rqestRegWritingForm.do"   rel="noopener noreferrer" target="_blank"   title="정보공개청구(새창열림)"><span>정보공개청구</span></a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049060&bbsId=10049060"   title="방과후학교"><span>방과후학교</span></a></li>
+							<li><a href="javascript:;"   title="사이버 도서관"><span>사이버 도서관</span></a>
+								<div class="depth03">
+								<ul>
+									<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049066&bbsId=10049065"    title="신간·권장도서"><span>신간·권장도서</span></a></li>
+									<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049067&bbsId=10049067"    title="도서관 소식"><span>도서관 소식</span></a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="javascript:;"   title="시설개방 및 이용"><span>시설개방 및 이용</span></a>
+								<div class="depth03">
+								<ul>
+									<li><a href="http://www.dge.go.kr/facility"    title="학교시설물 예약시스템"><span>학교시설물 예약시스템</span></a></li>
+								</ul>
+								</div>
+							</li>
+						</ul>
+						</div>
+					</li>
+					<li><a href="/gujim/cm/cntnts/cntntsView.do?mi=10049034&cntntsId=10049034"    title="학교정보공개"><span>학교정보공개</span></a>
+						<div class="depth02">
+						<ul>
+							<li><a href="/gujim/cm/cntnts/cntntsView.do?mi=10049034&cntntsId=10049034"   title="행정서비스헌장"><span>행정서비스헌장</span></a></li>
+							<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049035&bbsId=10049035"   title="학교규칙게시판"><span>학교규칙게시판</span></a></li>
+							<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049036&bbsId=10049036"   title="재정공개"><span>재정공개</span></a></li>
+							<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049037&bbsId=10049037"   title="학.운.위게시판"><span>학.운.위게시판</span></a></li>
+							<li><a href="javascript:;"   title="성적평가게시판"><span>성적평가게시판</span></a>
+								<div class="depth03">
+								<ul>
+									<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049040&bbsId=10049040"    title="교과진도운영계획"><span>교과진도운영계획</span></a></li>
+									<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049041&bbsId=10049041"    title="성적평가계획"><span>성적평가계획</span></a></li>
+									<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049042&bbsId=10049042"    title="수업공개계획"><span>수업공개계획</span></a></li>
+								</ul>
+								</div>
+							</li>
+						</ul>
+						</div>
+					</li>
+					<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049101&bbsId=10049101"    title="선생님마당"><span>선생님마당</span></a>
+						<div class="depth02">
+						<ul>
+							<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049101&bbsId=10049101"   title="교사자료실"><span>교사자료실</span></a></li>
+						</ul>
+						</div>
+					</li>
+					<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049105&bbsId=10049105"    title="청렴홍보방"><span>청렴홍보방</span></a>
+						<div class="depth02">
+						<ul>
+							<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049105&bbsId=10049105"   title="자료실"><span>자료실</span></a></li>
+							<li><a href="https://edu.acrc.go.kr/"   rel="noopener noreferrer" target="_blank"  title="청렴교육센터(새창열림)"><span>청렴교육센터</span></a></li>
+							<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049108&bbsId=10201588"   title="제도개선 제안방"><span>제도개선 제안방</span></a></li>
+							<li><a href="https://ncp.clean.go.kr/cmn/secCtfcKMC.do?menuCode=acs&amp;mapAcs=Y&amp;insttCd=7240000"   title="이의신청"><span>이의신청</span></a></li>
+						</ul>
+						</div>
+					</li>
+					<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049115&bbsId=10049115"    title="학생마당"><span>학생마당</span></a>
+						<div class="depth02">
+						<ul>
+							<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049115&bbsId=10049115"   title="동아리"><span>동아리</span></a></li>
+							<li><a href="javascript:;"   title="온라인상담실"><span>온라인상담실</span></a>
+								<div class="depth03">
+								<ul>
+									<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049124&bbsId=10049124"    title="공개상담실"><span>공개상담실</span></a></li>
+									<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049125&bbsId=10049125"    title="비공개상담실"><span>비공개상담실</span></a></li>
+									<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049126&bbsId=10049126"    title="성고충 상담 및 성폭력 신고센터"><span>성고충 상담 및 성폭력 신고센터</span></a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049131&bbsId=10049131"   title="자유게시판"><span>자유게시판</span></a></li>
+						</ul>
+						</div>
+					</li>
+					<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049144&bbsId=10049144"   rel="noopener noreferrer" target="_blank"   title="학부모마당(새창열림)"><span>학부모마당</span></a>
+						<div class="depth02">
+						<ul>
+							<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049144&bbsId=10049144"   rel="noopener noreferrer" target="_blank"  title="가정통신문(새창열림)"><span>가정통신문</span></a></li>
+							<li><a href="javascript:;"   title="민원안내"><span>민원안내</span></a>
+								<div class="depth03">
+								<ul>
+									<li><a href="/gujim/cm/cntnts/cntntsView.do?mi=10049148&cntntsId=10049148"    title="민원안내"><span>민원안내</span></a></li>
+									<li><a href="#check" onclick="menuAccessCheck('10204252', 'gujim')"   title="민원(사전예약)"><span>민원(사전예약)</span></a></li>
+									<li><a href="/gujim/cm/cntnts/cntntsView.do?mi=10049149&cntntsId=10049149"    title="공사업무처리 흐름도"><span>공사업무처리 흐름도</span></a></li>
+									<li><a href="/gujim/cm/cntnts/cntntsView.do?mi=10049150&cntntsId=10049150"    title="급식실 업무처리 흐름도"><span>급식실 업무처리 흐름도</span></a></li>
+									<li><a href="/gujim/cm/cntnts/cntntsView.do?mi=10049151&cntntsId=10049151"    title="현장체험학습 업무처리 흐름도"><span>현장체험학습 업무처리 흐름도</span></a></li>
+									<li><a href="/gujim/cm/cntnts/cntntsView.do?mi=10049152&cntntsId=10049152"    title="운동부관련 업무처리 흐름도"><span>운동부관련 업무처리 흐름도</span></a></li>
+								</ul>
+								</div>
+							</li>
+							<li><a href="https://www.career.go.kr/cnet/front/web/courseEdu/dreamLetter/dreamLetterList.do"   rel="noopener noreferrer" target="_blank"  title="학부모 진로소식지(새창열림)"><span>학부모 진로소식지</span></a></li>
+						</ul>
+						</div>
+					</li>
+					<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049168&bbsId=10049168"    title="자유학기제"><span>자유학기제</span></a>
+						<div class="depth02">
+						<ul>
+							<li><a href="/gujim/na/ntt/selectNttList.do?mi=10049168&bbsId=10049168"   title="자유학기제"><span>자유학기제</span></a></li>
+						</ul>
+						</div>
+					</li>
+				</ul>
+			</div>
+						<!--END-->
+					</div>
+				</div>
+				<!-- //NAV : fullDown / oneDown / oneFull -->
+				
+				<!-- moblie Search-->
+				<div id="mSearch">
+					<form name="mobileSearchForm" id="mobileSearchForm"  method="post" action="/search/front/Search.jsp" class="clearfix" target="_blank" onSubmit="return searchGo(this);">
+						<div class="con">
+						<p>
+							<input type="search" name="qt" id="total_search_mobile" value="" title="검색어를 입력하세요" placeholder="검색어를 입력하세요">
+							<input type="hidden" name="sysId" value="gujim">
+						 	<input type="hidden" name="sysName" value="구지중학교">
+							<button type="button" class="btnSearch" id="searchTextBtn" title="모바일 통합검색 버튼"><i class="xi-search" aria-hidden="true"></i></button>
+						</p>
+							<button type="button" class="btnSearchClose">모바일 통합검색 닫기</button>
+						</div>
+					</form>
+				</div>
+				<!-- //moblie Search-->
+				
+				<!-- moblie NAV -->
+				<div id="mNav">
+					<h4>전체메뉴</h4>
+					<div class="snb"></div>
+					<nav id="mgnb"></nav>
+					<p><a href="" id="mNavClose" title="모바일 메뉴 닫기"><i class="xi-close" aria-hidden="true"></i></a></p>
+				</div>
+				<!-- //moblie NAV-->
+					
+				
+			</header>
+
+			<!-- //헤더 -->
+			
+			<!-- container -->
+			<div id="container">
+				
+					
+				
+
+
+
+
+	<div class="MC_box1 widgEdit" data-id="10" data-ty="MAINIMG">
+               <!-- 메인비주얼 -->
+               <div class="MVisual0066 visual">
+                   <div class="slider" id="visualSlide">
+                       
+						
+						
+							
+								<p class="item"><img src="/upload/gujim/widg/img_6c0ev1c8f=fav49=42v20=b5v4b=df38v062cvc590_v5078.jpg" alt="메인이미지1"></p>
+							
+						
+					
+                   </div>
+                   <div class="control">
+                       <a href="" class="prev"><span class="hid">비주얼 이전</span><i class="xi-angle-left" aria-hidden="true"></i></a>
+                       <a href="" class="stop"><span class="hid">비주얼 정지</span><i class="xi-pause" aria-hidden="true"></i></a>
+                       <a href="" class="play"><span class="hid">비주얼 재생</span><i class="xi-play" aria-hidden="true"></i></a>
+                       <a href="" class="next"><span class="hid">비주얼 다음</span><i class="xi-angle-right" aria-hidden="true"></i></a>
+                   </div>
+               </div>
+               <!-- //메인비주얼 -->
+           </div>
+           
+            <div class="MC_wrap1">
+               <div class="container">
+                   <div class="MC_box2 widgEdit" data-id="20" data-ty="BANNER" data-tab="8">
+                       <!-- 바로가기1 -->
+                       <div class="M_link0066">
+                       <ul>
+                       	   
+								
+								
+									
+										<li>
+											<a href="/gujim/cm/cntnts/cntntsView.do?mi=10049020&cntntsId=10049020" target="_self">
+												<p class="ico"><img src="/upload/gujim/widg/img_53c9vae47=d9v38=49v68=83ve6=acd0v2dd1ve2bf_v6095.png" alt=""></p>
+												<span>경영방침</span>
+											</a>
+										</li>
+									
+										<li>
+											<a href="/gujim/cm/cntnts/cntntsView.do?mi=10049021&cntntsId=10049021" target="_self">
+												<p class="ico"><img src="/upload/gujim/widg/img_8415v1957=f8v53=4av25=b7vb2=b620v5a51v84e1_v337.png" alt=""></p>
+												<span>학교현황</span>
+											</a>
+										</li>
+									
+										<li>
+											<a href="/gujim/na/ntt/selectNttList.do?mi=10049036&bbsId=10049036" target="_self">
+												<p class="ico"><img src="/upload/gujim/widg/img_139bv3918=a8vc9=4ev74=a2v85=af9cv6702v562b_v924.png" alt=""></p>
+												<span>재정공개</span>
+											</a>
+										</li>
+									
+										<li>
+											<a href="https://guji.dge.ms.kr/gujim/na/ntt/selectNttList.do?mi=10049101&bbsId=10049101" target="_self">
+												<p class="ico"><img src="/upload/gujim/widg/img_a899ved51=7bv6d=4evf0=85v30=8ef9v0c03v32cb_v3677.png" alt=""></p>
+												<span>교사자료실</span>
+											</a>
+										</li>
+									
+										<li>
+											<a href="/gujim/lm/location/locationMapView.do?mi=10049023" target="_self">
+												<p class="ico"><img src="/upload/gujim/widg/img_20dev07eb=c5v8f=43v00=96v96=470cv82e0v0d32_v6726.png" alt=""></p>
+												<span>오시는길</span>
+											</a>
+										</li>
+									
+										<li>
+											<a href="https://read365.edunet.net/PureScreen/SchoolSearch?schoolName=%EA%B5%AC%EC%A7%80%EC%A4%91%ED%95%99%EA%B5%90&provCode=D10&neisCode=D100000556" target="_self">
+												<p class="ico"><img src="/upload/gujim/widg/img_1769vcc54=00v88=4evfe=a0v8a=b534v7c85vbf69_v3683.png" alt=""></p>
+												<span>사이버도서관</span>
+											</a>
+										</li>
+									
+										<li>
+											<a href="/gujim/cm/cntnts/cntntsView.do?mi=10049014&cntntsId=10049014" target="_self">
+												<p class="ico"><img src="/upload/gujim/widg/img_02bavd8de=76vbe=43v7f=bcvfc=3abev3a44vbe52_v8774.png" alt=""></p>
+												<span>학교장인사</span>
+											</a>
+										</li>
+									
+								
+							
+                           </ul>
+                       </div>
+                       <!-- //바로가기1 -->
+				</div>
+			</div>
+		</div>
+		
+		<div class="MC_wrap2">
+			<div class="container">
+				<div class="MC_box3 widgEdit" data-id="30" data-ty="BBS" data-tab="3" data-ntt="6">
+                       <!-- 게시판 -->
+                       <div class="notice0066">
+                           
+							
+								
+						<div class="titTab">
+							<ul>
+								
+								 	
+				                   		
+				                   	
+			                   	 	
+									<li><a href="#notice1" class="current"><span>공지사항</span></a></li>
+								
+								 	
+			                   	 	
+				                		
+				                	
+									<li><a href="#notice2" class=""><span>가정통신문</span></a></li>
+								
+							</ul>
+						</div>
+						<div class="tabWrap">
+							
+								
+			                   		
+			                   	
+			                   	
+							
+                			
+               				<div class="list_box  on" id="notice1">
+									
+									
+									
+		                				
+										
+										<a href="/gujim/na/ntt/selectNttInfo.do?mi=10049026&nttSn=41360660" class="topList">
+											<dl ><!-- 새글 dl 'new' class 추가-->
+												<dt>2026학년도 구지중학교 학생생활규정 추가 개정 신·구조문 대비표(안)과 2026학년도 구지중학교 학생생활규정추가 개정(안)</dt>
+												<dd>
+													<p>2026학년도 구지중학교 학생생활규정 추가 개정 신·구조문 대비표(안)과2026학년도 구지중학교 학생생활규정추가 개정(안)</p>
+													<span class="date">2026.11.26</span>
+												</dd>
+											</dl>
+										</a>
+										
+										
+										
+		                			
+		                				
+										
+										
+										<ul>
+										<li><a href="/gujim/na/ntt/selectNttInfo.do?mi=10049026&nttSn=41356779" >
+											<p>2026학년도 학교자율감사 실시 계획</p>
+											<span>2026.11.20</span>
+										</a></li>
+										
+										
+										
+		                			
+		                				
+										
+										
+										
+										<li><a href="/gujim/na/ntt/selectNttInfo.do?mi=10049026&nttSn=41351555" >
+											<p>2026 대구학생예술창작터 겨울방학 프로그램 신청 안내</p>
+											<span>2026.11.16</span>
+										</a></li>
+										
+										
+										
+		                			
+		                				
+										
+										
+										
+										<li><a href="/gujim/na/ntt/selectNttInfo.do?mi=10049026&nttSn=41350004" >
+											<p>2026학년도 주말 학부모(지역주민) AI·SW 체험 교실  3·4기 신청 안내</p>
+											<span>2026.11.13</span>
+										</a></li>
+										
+										
+										
+		                			
+		                				
+										
+										
+										
+										<li><a href="/gujim/na/ntt/selectNttInfo.do?mi=10049026&nttSn=41348713" >
+											<p>2027. Math+AI,  겨울방학 수학통계아카데미 신청 안내</p>
+											<span>2026.11.12</span>
+										</a></li>
+										
+										
+										
+		                			
+		                				
+										
+										
+										
+										<li><a href="/gujim/na/ntt/selectNttInfo.do?mi=10049026&nttSn=41348700" >
+											<p>2027. Math+AI,  겨울방학 팀 프로젝트 수학교실 신청 안내</p>
+											<span>2026.11.12</span>
+										</a></li>
+										</ul>
+										
+										
+		                			
+		                			
+		                			
+									
+								<a href="/gujim/na/ntt/selectNttList.do?mi=10049026&bbsId=10049026" class="btn_more1"><span class="hid">게시판 더보기</span><i class="xi-plus" aria-hidden="true"></i></a>
+							</div>
+							
+								
+			                   	
+			                   		
+			                   	
+							
+                			
+               				<div class="list_box " id="notice2">
+									
+									
+									
+		                				
+										
+										<a href="/gujim/na/ntt/selectNttInfo.do?mi=10049144&nttSn=41368364" class="topList">
+											<dl ><!-- 새글 dl 'new' class 추가-->
+												<dt>2026학년도 12월 9일(수)~11일(금) 일과 운영 변경 안내</dt>
+												<dd>
+													<p>12월 9일~11일 하교 시간이 변경되니 자녀 돌봄에 참고하시기 바랍니다.</p>
+													<span class="date">2026.12.02</span>
+												</dd>
+											</dl>
+										</a>
+										
+										
+										
+		                			
+		                				
+										
+										
+										<ul>
+										<li><a href="/gujim/na/ntt/selectNttInfo.do?mi=10049144&nttSn=41365647" >
+											<p>인플루엔자(독감) 예방 및 관리 안내</p>
+											<span>2026.12.01</span>
+										</a></li>
+										
+										
+										
+		                			
+		                				
+										
+										
+										
+										<li><a href="/gujim/na/ntt/selectNttInfo.do?mi=10049144&nttSn=41360656" >
+											<p>가정통신문(학생생활규정 추가 개정에 대한 의견 수렴)</p>
+											<span>2026.11.26</span>
+										</a></li>
+										
+										
+										
+		                			
+		                				
+										
+										
+										
+										<li><a href="/gujim/na/ntt/selectNttInfo.do?mi=10049144&nttSn=41358044" >
+											<p>고농도 미세먼지 대응 행동요령 안내 </p>
+											<span>2026.11.24</span>
+										</a></li>
+										
+										
+										
+		                			
+		                				
+										
+										
+										
+										<li><a href="/gujim/na/ntt/selectNttInfo.do?mi=10049144&nttSn=41351394" >
+											<p>2026학년도 하반기 공기질 점검 결과서 </p>
+											<span>2026.11.16</span>
+										</a></li>
+										
+										
+										
+		                			
+		                				
+										
+										
+										
+										<li><a href="/gujim/na/ntt/selectNttInfo.do?mi=10049144&nttSn=41351393" >
+											<p>2026학년도 상반기 공기질 점검 결과서 </p>
+											<span>2026.11.16</span>
+										</a></li>
+										</ul>
+										
+										
+		                			
+		                			
+		                			
+									
+								<a href="/gujim/na/ntt/selectNttList.do?mi=10049144&bbsId=10049144" class="btn_more1"><span class="hid">게시판 더보기</span><i class="xi-plus" aria-hidden="true"></i></a>
+							</div>
+							
+						</div>
+						
+						
+						</div>
+                       <!-- //게시판 -->
+                   </div>
+				
+				 <div class="MC_box4 widgEdit" data-id="50" data-ty="POPUP">	
+                       <!-- 팝업존 -->
+                       <div class="pop0066 popupZone">
+                           <h2 class="heading">팝업존</h2>
+                           <div class="pop_img" id="popupSlide">
+							
+							
+								<p class="item"><a href="#"><img src="/images/schl/main_com/popup_zone.png" alt="한민국교육수도 대구 미래를 배운다 함께 성장한다"/></a></p>
+							
+                           </div>
+                           <div class="nss_pg">
+                               <a href="" class="prev"><span class="hid">팝업존 다음</span><i class="xi-arrow-left" aria-hidden="true"></i></a>
+                               <a href="" class="stop"><span class="hid">팝업존 정지</span><img src="/images/schl/template/T0066/main/0066_popup_pause.png"></a>
+                               <a href="" class="play"><span class="hid">팝업존 재생</span><i class="xi-play" aria-hidden="true"></i></a>
+                               <a href="" class="next"><span class="hid">팝업존 이전</span><i class="xi-arrow-right" aria-hidden="true"></i></a>
+                           </div>
+                       </div>
+                       <!-- //팝업존 -->
+                   </div>
+			</div>
+		</div>
+		
+		<div class="MC_wrap3">
+			<div class="container">
+				<div class="MC_box5 widgEdit" data-id="60" data-ty="SCHDUL">
+				<input type="hidden" id="sYear" value="2026"/>
+				<input type="hidden" id="sMonth" value="12"/>	
+                       <!-- 캘린더 -->
+                       <div class="pop_schedule0066">
+						<h2 class="heading"><span><img src="/images/schl/template/T0066/main/0066_img_cal.png" alt="">학사일정</span></h2>
+						
+						<p class="month">
+							<a href="javascript:setCalenDar('preM');" class="prev"><span class="hid">이전달</span><i class="xi-arrow-left" aria-hidden="true"></i></a>
+							<span>2026<em>12</em></span>
+							<a href="javascript:setCalenDar('nextM');" class="next"><span class="hid">다음달</span><i class="xi-arrow-right" aria-hidden="true"></i></a>
+						</p>
+						
+						<div class="lst">
+							<ul>
+							</ul>
+						</div>
+						<a href="/gujim/schl/sv/schdulView/schdulCalendarView.do?mi=10049027" class="btn_more2"><span class="hid">일정 더보기</span><i class="xi-arrow-right" aria-hidden="true"></i></a> 
+					</div>
+                       <!-- //캘린더 -->
+                   </div>
+                   
+                   <div class="MC_box6 widgEdit" data-id="70" data-ty="DIET">	
+                    <!-- 식단 -->
+                    <div class="meal_menu0066">
+                        <h2 class="heading"><span><span class="img"><img src="/images/schl/template/T0066/main/0066_img_meal.png" alt=""></span>식생활관</span></h2>
+                        <div class="inner">
+                            <ul>
+                            	
+									
+										<li class="no_data" >데이터가 없습니다.</li>
+									
+									
+								
+                           </ul>
+                        </div>
+						<a href="/gujim/ad/fm/foodmenu/selectFoodMenuView.do?mi=10049028" class="btn_more2"><span class="hid">오늘의 식단 더보기</span><i class="xi-arrow-right" aria-hidden="true"></i></a> 
+                    </div>
+                    <!-- //식단 -->
+                </div>
+			</div>
+		</div>
+		
+		<div class="MC_wrap4">
+			<div class="container">
+				<div class="MC_box7 widgEdit" data-id="40" data-ty="GALBBS" data-tab="1" data-ntt="4">
+                
+					
+              		
+				       
+                       <!-- 갤러리 -->
+                       <div class="gallery0066">
+                           <div class="tit_wrap">
+                           	<h2 class="heading">행사사진</h2>
+                           	<p>우리학교의 행복한 추억을 공유합니다.</p>
+                           </div>
+                           <div class="list_box">
+                               <ul>
+                               		
+									
+										
+											<li><a href="/gujim/na/ntt/selectNttInfo.do?mi=10049044&nttSn=41368778">
+														<p class="img">
+														
+															
+															
+																<img src="/upload/gujim/na/bbs_10049044/ntt_41368778/thumb/thumb_img_f3f1v4b9b=9bv7b=4bv74=87v35=ca09vadcfvaaf5_v7577.png" alt="2026. 구지 GUJI 로고 조형물(포토존) 설치" onerror="this.src='/resource/images/board/img_noimg.png';">	
+															
+														
+														</p>
+												<span class="txt">2026. 구지 GUJI 로고 조형물(포토존) 설치</span>
+											</a></li>
+										
+											<li><a href="/gujim/na/ntt/selectNttInfo.do?mi=10049044&nttSn=41345609">
+														<p class="img">
+														
+															
+															
+																<img src="/upload/gujim/na/bbs_10049044/ntt_41345609/thumb/thumb_img_90ddva3ea=43v8c=42vee=88v93=fccdvbc64v3492_v1243.jpg" alt="2026 인성교육 함께 걷는 공감 동행, 세 빛깔 마음 산책" onerror="this.src='/resource/images/board/img_noimg.png';">	
+															
+														
+														</p>
+												<span class="txt">2026 인성교육 함께 걷는 공감 동행, 세 빛깔 마음 산책</span>
+											</a></li>
+										
+											<li><a href="/gujim/na/ntt/selectNttInfo.do?mi=10049044&nttSn=41343433">
+														<p class="img">
+														
+															
+															
+																<img src="/upload/gujim/na/bbs_10049044/ntt_41343433/thumb/thumb_img_c987v082f=22vb3=49v22=82vb0=783av6ad9ve223_v925.gif" alt="2026 달성 인향만리 인성교육 프로젝트 구수환 감독님 초청 강의" onerror="this.src='/resource/images/board/img_noimg.png';">	
+															
+														
+														</p>
+												<span class="txt">2026 달성 인향만리 인성교육 프로젝트 구수환 감독님 초청 강의</span>
+											</a></li>
+										
+											<li><a href="/gujim/na/ntt/selectNttInfo.do?mi=10049044&nttSn=41337207">
+														<p class="img">
+														
+															
+															
+																<img src="/upload/gujim/na/bbs_10049044/ntt_41337207/thumb/thumb_img_926dv548a=7dvc5=44vc3=a0v6a=0b71v2e68v161b_v9574.jpg" alt="2026. 교육복지우선지원 사업 &apos;다(多)함께 어울림&apos; 경주문화 탐방 현장 사진" onerror="this.src='/resource/images/board/img_noimg.png';">	
+															
+														
+														</p>
+												<span class="txt">2026. 교육복지우선지원 사업 &apos;다(多)함께 어울림&apos; 경주문화 탐방 현장 사진</span>
+											</a></li>
+										
+									
+									
+								
+                               </ul>
+                           </div>
+                           <a href="/gujim/na/ntt/selectNttList.do?mi=10049044&bbsId=10049044" class="btn_more1"><span class="hid">갤러리 더보기</span><i class="xi-plus" aria-hidden="true"></i></a>
+                       </div>
+                       <!-- //갤러리 -->
+                   </div>
+			</div>
+		</div>
+
+		<!-- 배너존 -->
+		<div class="banner_zone">
+			<div class="container">
+				<h2>배너모음</h2>
+				<p class="btn arwShow">
+					<a href="#bannerPrev" class="prev" title="배너 이전"><i class="xi-angle-left" aria-hidden="true"></i>배너 이전</a>
+					<a href="#bannerStop" class="stop" title="배너 정지"><i class="xi-pause" aria-hidden="true"></i>배너 정지</a>
+					<a href="#bannerPlay" class="play" title="배너 재생"><i class="xi-play" aria-hidden="true"></i>배너 재생</a>
+					<a href="#bannerNext" class="next" title="배너 다음"><i class="xi-angle-right" aria-hidden="true"></i>배너 다음</a>
+					<a href="#bannerList" class="list hash dialogAllBannerList" title="배너 리스트"><i class="xi-bars" aria-hidden="true"></i>배너 리스트</a>
+				</p>
+				<div class="bnWrap" id="bnSlider">
+					
+						<p class="item"><a href="https://www.career.go.kr/cnet/front/web/courseEdu/dreamLetter/dreamLetterList.do" target="_blank"><img src="/upload/gujim/ba/img_8207vf203=9cv7b=41v81=b2vf1=93e8v4231v6bf5_v8649.jpg" alt="진로정보망 커리어넷"></a></p>
+					
+						<p class="item"><a href="http://www.dge.go.kr/facility/index.do" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/136443883073335.gif" alt="시설물예약시스템"></a></p>
+					
+						<p class="item"><a href="http://www.ebsmath.co.kr" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/137809794761843.gif" alt="EBS Math 배너를"></a></p>
+					
+						<p class="item"><a href="http://www.safetyreport.go.kr" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/142476169715177.jpg" alt="안전신문고"></a></p>
+					
+						<p class="item"><a href="http://www.dorandoran.go.kr" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/157163405942123.jpg" alt="도란도란 학교폭력예방누리집 stopBullying"></a></p>
+					
+						<p class="item"><a href="http://www.schoolinfo.go.kr/index.jsp?HG_CD=D100000556" target="_blank"><img src="/upload/old/popup/banner/DOM_0000230/144282053768169.jpg" alt="학교알리미"></a></p>
+					
+						<p class="item"><a href="https://dream.daeguyouth.net/" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/144409113262607.jpg" alt="청소년지원센터 꿈드림"></a></p>
+					
+						<p class="item"><a href="https://science.kma.go.kr/daegu/" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/149335780475782.gif" alt="국립대구기상과학관"></a></p>
+					
+						<p class="item"><a href="https://www.moe.go.kr/sub/infoRenewal.do?m=011508&page=011508&gubun=V2&s=moe&t=02" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/152116034870734.jpg" alt="성희롱, 성폭력 온라인 신고센터"></a></p>
+					
+						<p class="item"><a href="http://edpolicy.kedi.re.kr/" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/152274199160606.gif" alt="교육정책네트워크 정보센터"></a></p>
+					
+						<p class="item"><a href="http://www.edunet.net" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/154019881498627.jpg" alt="에듀넷 티-클리어 배너"></a></p>
+					
+						<p class="item"><a href="https://www.dge.go.kr/forteacher/na/ntt/selectNttList.do?mi=4605&bbsId=1265" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/157163529481343.jpg" alt="사제존중만화 &quot;꽃내음&quot; 배너"></a></p>
+					
+						<p class="item"><a href="http://www.mois.go.kr/frt/sub/popup/p_taegugki_banner/screen.do" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/157163540086701.jpg" alt="국가상징알아보기"></a></p>
+					
+						<p class="item"><a href="https://www.clean.go.kr" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/156024157950167.jpg" alt="사학비리 부패신고센터"></a></p>
+					
+						<p class="item"><a href="https://www.110.go.kr/start.do" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/157714765943375.png" alt="정부민원안내 국민콜 110"></a></p>
+					
+						<p class="item"><a href="http://schoolaw.lawinfo.or.kr/" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/136059243867006.jpg" alt="학교폭력 종합정보"></a></p>
+					
+						<p class="item"><a href="http://www.dge.go.kr/gibu/main.do" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/136059225707449.jpg" alt="대구사랑나눔교육기부"></a></p>
+					
+						<p class="item"><a href="http://www.edunavi.kr" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/136059208731075.jpg" alt="대구교육포털"></a></p>
+					
+						<p class="item"><a href="http://www.dge.go.kr" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/136730318398866.jpg" alt="대구광역시교육청"></a></p>
+					
+						<p class="item"><a href="http://www.hischool.go.kr" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/140323985376178.gif" alt="고입정보포털"></a></p>
+					
+						<p class="item"><a href="https://artsedu.kice.re.kr/" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/153655821679257.jpg" alt="학교예술교육포털"></a></p>
+					
+						<p class="item"><a href="http://www.dge.go.kr/dferi/main.do" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/155131630303768.jpg" alt="대구미래교육연구원"></a></p>
+					
+						<p class="item"><a href="https://www.dge.go.kr/job/main.do" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/139873411208234.gif" alt="대구광역시교육청 취업지원센터 홈페이지"></a></p>
+					
+				</div>
+			</div>
+		</div>
+		<!--// 배너존 --> 
+
+
+<!-- 일정리스트 팝업 -->
+			<div class="schePop" id="schePop">
+				<h4>일정리스트</h4>
+				<div class="list">
+					<table>
+						<caption>일정리스트 : 번호, 일정명, 일정시작, 일정종료</caption>
+						<colgroup>
+							<col style="width:10%">
+							<col style="width:auto">
+							<col style="width:20%" span="2">
+						</colgroup>
+						<thead>
+							<tr>
+								<th>번호</th>
+								<th>일정명</th>
+								<th>일정 시작</th>
+								<th>일정 종료</th>
+							</tr>
+						</thead>
+						<tbody>
+						</tbody>
+					</table>
+				</div>
+				<a href="" class="close" id="schePopClose"><i class="xi-close" aria-hidden="true"></i><span class="hid">일정리스트 닫기</span></a>
+			</div>
+			<!-- //일정리스트 팝업-->
+	<script>
+	
+	$(function () {
+		setCalenDar("curM");
+	})
+	
+	
+	//달력 세팅
+	function setCalenDar(actM) {
+	var date = new Date(); 
+	var y = $("#sYear").val();
+	var m = $("#sMonth").val();
+	var d = date.getDate();
+	
+	if ( actM != "curM" ) {
+		var full_m = "";
+		
+		if ( actM == 'preM' ) { // 이전 월
+			m--;
+			
+			if ( m < 1 ) {
+				y--;
+				m = 12;
+			}
+			
+			full_m = m;
+			
+			if (full_m < 10) {
+				full_m = "0" + m;
+			}
+		}
+		
+		if ( actM == 'nextM' ) { // 다음 월
+			m++;
+			
+			if ( m > 12 ) {
+				y++;
+				m = 1;
+			}
+			
+			full_m = m;
+			
+			if ( full_m < 10 ) {
+				full_m = "0" + m;
+			}		
+		}
+	
+		var thisDate = "" + y + "<em>" + full_m + "</em>";
+		$(".month > span").html(thisDate); // 년, 월 세팅
+		$(".sche_table > table > tbody").children().remove(); // 날짜 삭제
+		
+		$("#sYear").val(y);
+		$("#sMonth").val(m);
+		
+		var preVal = m-1;
+		var nextVal = m+1;
+		
+		if ( preVal < 10 ) { // 이전 월
+			if ( preVal < 1 ) {
+				preVal = 12;
+			} else {
+				preVal = "0" + preVal;
+			}
+		}
+		
+		if ( nextVal < 10 ) { // 다음 월
+			nextVal = "0" + nextVal;
+		} else {
+			if ( nextVal == 13 ) {
+				nextVal = "01";
+			}													
+		}
+		
+// 		$(".sche_list").find(".prev").text(preVal); // 필요시 사용
+// 		$(".sche_list").find(".next").text(nextVal); // 필요시 사용
+	
+	} else if ( actM == "curM" ) {
+		var thisDate = "" + y + "<em>" + (m < 10 ? "0" + m : m) + "</em>";
+		$(".month > span").html(thisDate); // 년, 월 세팅
+	}
+	
+	var theDate = new Date(y,m-1,1);
+	var theDay = theDate.getDay();
+	var last = [0,31,28,31,30,31,30,31,31,30,31,30,31];
+	
+	
+	
+	var lastDate = last[m];
+	
+	var row = Math.ceil((theDay+lastDate)/7);
+	var calendar = "";
+	var dNum = 1;
+	var realDate = date.getFullYear() + "/" + (date.getMonth() + 1);
+	var selDate = y + "/" + m;
+	
+	// 달력 일 세팅
+	for ( var i = 1; i <= row; i++ ) {
+	    calendar += "<tr>";
+	    
+	    for ( var k= 1; k <= 7; k++ ) {
+	        if ( i == 1 && k <= theDay || dNum > lastDate ) {
+	            calendar += "<td> &nbsp; </td>";
+	        } else {
+	        	var dNum2 = dNum <= 9 ? "0"+dNum : dNum;
+	        	var m2  = m <= 9 ? "0"+m : m;
+	        	var weekDay =new Date(y,m2-1,dNum2);
+	        	var day = weekDay.getDay();
+	        	var dayClass = "";
+	        	var todayClass = "";
+	        	
+	        	if(day == 0){
+	        		dayClass = "sun";
+	        	}else if(day == 6){
+	        		dayClass = "sat";
+	        	}
+	        	if(dNum == new Date().getDate() && new Date().getMonth()+1 == m){
+	                 todayClass = "today";
+	              }
+	            calendar += "<td id ='dateTd"+dNum+"'><a id ='aChkDate"+dNum+"' class='"+todayClass+" "+dayClass+"'>" + dNum + "</a></td>";
+	            /* calendar += "<td><a class='day' href='#'>" + dNum + "</a></td>"; */
+	            dNum++;
+	        }
+	    }
+	    calendar += "</tr>";
+	
+	}
+	$(".sche_table > table > tbody").append(calendar);
+	$(".pop_schedule0066 .sche_table table tbody tr:first-of-type").addClass("first_tr");
+	$(".pop_schedule0066 .sche_table table tbody tr:last-of-type").addClass("last_tr");
+	$(".pop_schedule0066 .sche_table table thead th:first-of-type").addClass("first");
+	$(".pop_schedule0066 .sche_table table thead th:last-of-type").addClass("last");
+	$(".pop_schedule0066 .sche_table table tbody tr td:first-of-type").addClass("first");
+	$(".pop_schedule0066 .sche_table table tbody tr td:last-of-type").addClass("last");
+	$(".pop_schedule0066 .sche_table table tbody tr td a").wrapInner("<span></span>"); 
+
+		// 상세일정 세팅
+			selectScheduleInfo(actM,y,m);
+	};
+	
+	//일정 세팅
+	function selectScheduleInfo( paraAct, paraY, paraM ) {
+	var sysId = "gujim";
+	var mi = "10049027";
+	var urlTrgt = "_self";
+	var srchDate = "";
+	var dayArr = "";
+	var dayArrObj = "";
+	
+	var schdulInfoAt = "Y";
+	if ( schdulInfoAt == "Y" ) {
+	    if (mi == "") {
+	    	$(".pop_schedule0066 > .lst > ul").html("<li class='no_data'>등록된 일정이 없습니다.</li>");
+	    	return false;
+	    }
+	}
+	
+	srchDate = paraY + "/" + (paraM < 10 ? "0" + paraM : paraM);
+	
+	$.ajax({
+		type : "post",
+		dataType : "json",
+		data : {
+			srchDate : srchDate,
+			sysId : sysId, 
+			mi : mi 
+		}, 
+		url : "/gujim/wm/widg/selectSchdulList.do",
+		success : function(schList){
+		   	var viewScList  = "";
+		   	var holiday = 0;
+		   	for ( var i = 0 ; i < schList.length ; i++ ) {
+		   		if(schList[i].schdulSeq == "holiday"){
+		   			if(!(srchDate == schList[i].bgnde.substring(0,7))){
+		   				holiday = holiday+1;
+		   			}
+		   		}
+		   	}
+		   	if ( schList.length - holiday > 0 ) {
+			   	for ( var i = 0 ; i < schList.length ; i++ ) {
+					if ( schList[i].bgnde != "" ) {
+						dayArr += schList[i].bgnde.substring(8,10)+",";
+				   		var bgndeY = schList[i].bgndeY;
+				   		var bgndeM = schList[i].bgndeM;
+				   		var bgndeD = schList[i].bgndeD;
+				   		var enddeY = schList[i].enddeY;
+				   		var enddeM = schList[i].enddeM;
+				   		var enddeD = schList[i].enddeD;
+				   		var dayStr = "";
+				   		
+			    		// 상세일정 변수
+			    		var dateSeq = schList[i].schdulSeq;
+			    		var dateInfoHref = "/" + "gujim" + "/schl/sv/schdulView/schdulDetailView.do?mi=" + mi + "&schdulSeq=" + dateSeq;
+			    		
+			    		if(dateSeq == "holiday"){
+			    			dateInfoHref = "/" + "gujim" + "/schl/sv/schdulView/schdulCalendarView.do?mi=" + mi;
+			    		}
+				   		
+				   		var bgndeMDId = bgndeM + "" + bgndeD;
+				   		var enddeMDId = enddeM + "" + enddeD;
+				   		if ( Number(bgndeMDId) == Number(enddeMDId) ) { // 하루
+				   			if(srchDate == (schList[i].bgnde).substring(0,7)){
+					  		 	$("#aChkDate" + Number(bgndeD)).addClass("event");
+					  		 	$("#aChkDate" + Number(bgndeD)).attr("href","javascript:");
+					  		 	$("#aChkDate" + Number(bgndeD)).attr("onClick","javascript:selectScheduleDay('" + bgndeY + "','" + bgndeM + "','" + bgndeD + "')");
+					  		 	
+					  		 	// 상세일정
+					  		 	dayStr =  bgndeD;
+	// 				   			dayStr = "" + bgndeD;
+						       	viewScList += "<li><a href='" + dateInfoHref + "' target='" + urlTrgt + "'><span class='date'>" + dayStr + "</span><em>" + schList[i].schdulTitle + "</em></a></li>"
+				   			}
+				  		 	
+				   		} else { // 하루 이상
+				   			var DNum = 0; // #aChkDate 뒤에 붙는 id값
+				   			var startCnt = 0; // for문 start값
+				   			var maxCnt = 0; // for문 end값
+				   			
+				   			// ex. 주석 기준 현재월은 10월
+		   					if ( Number(paraM) == Number(bgndeM) && Number(paraM) == Number(enddeM) ) { // ex. 10/10 ~ 10/13
+		   						startCnt = bgndeD;
+		   						maxCnt = enddeD;
+		   					} else if ( Number(paraM) == Number(bgndeM) && Number(paraM) != Number(enddeM) ) { // ex. 10/10 ~ 11/13
+		   						startCnt = bgndeD;
+		   						maxCnt = 31;
+		   					} else if ( Number(paraM) != Number(bgndeM) && Number(paraM) == Number(enddeM) ) { // ex. 09/10 ~ 10/13
+		   						startCnt = 1;
+		   						maxCnt = enddeD;
+		   					} else { // ex. 09/10 ~ 11/13
+		   						var last = [0,31,28,31,30,31,30,31,31,30,31,30,31];
+		   						var lastDate = last[Number(bgndeD)];
+		   						startCnt = 1;
+		   						maxCnt = lastDate;
+		   					}
+		   					for ( var day = Number(startCnt); day <= Number(maxCnt); day++ ) {
+		   						var MNum = (paraM < 10 ? "0" + paraM : paraM);
+		   						var DNum = (day < 10 ? "0" + day : day);
+					  		 	$("#aChkDate"+day).addClass("event");
+					  		 	$("#aChkDate"+day).attr("href","javascript:");
+					  		 	$("#aChkDate"+day).attr("onClick","javascript:selectScheduleDay('" + paraY + "','" + MNum + "','" + DNum + "')");
+	
+					   			/* [시작~끝 보여줘야하는 위젯일때 사용] */
+					   			dayStr =  DNum;
+					   			/* [시작~끝 상관없이 현재일 보여주는 위젯일때 사용] */
+					   			//dayStr = MNum + "/" + "7";
+					  		 	
+					  		 	// 상세일정
+						       	viewScList += "<li><a href='" + dateInfoHref + "' target='" + urlTrgt + "'><span class='date'>" + dayStr + "</span><em>" + schList[i].schdulTitle + "</em></a></li>"
+		   					}
+				   		}
+					}
+				}
+		   	} else {
+		   		viewScList += "<li class='no_data'>등록된 일정이 없습니다.</li>";
+		   	}
+		   	
+		   	// 상세일정 세팅 start
+			/* [달력이 아닌 위젯에서 사용 : 전체 상세일정 세팅] */
+			$(".pop_schedule0066 > .lst > ul").html(viewScList);
+			/* [달력인 위젯에서 사용] : 오늘 상세일정 세팅 */
+			if (paraAct == "curM") {
+// 				var day = "7";
+// 				selectScheduleDay(paraY, (paraM < 10 ? "0" + paraM : paraM), (day < 10 ? "0" + day : day));
+			}
+			// 상세일정 세팅 end
+			},
+			error : function(data){
+				console.log("관리자에게 문의해주세요.");	
+			}
+	});
+	};
+	
+	//현재일정 보기 (날짜 클릭시 이벤트)
+	function selectScheduleDay(paraY, paraM, paraD) {
+	var sysId = "gujim";
+	var mi = "10049027";
+	var urlTrgt = "_self";
+	
+	var paraDate = paraY + "/" + paraM + "/" + paraD;
+	$.ajax({
+			type : "POST",
+		dataType : "json",
+			 url : "/gujim/schl/sv/schdulView/selectSvList.do",
+			data : {
+				paraDate : paraDate,
+				   sysId : sysId
+			},
+		 success : function(schList){
+		   	var viewScList  = "";
+		   	var trNum = 0;
+		   	if ( schList.length > 0 ) {
+			   	for (var i = 0 ; i < schList.length ; i++){
+					if(schList[i].bgnde != ""){
+				   		var bgndeM = schList[i].bgndeM;
+				   		var enddeM = schList[i].enddeM;
+				   		var bgndeD = schList[i].bgndeD;
+				   		var enddeD = schList[i].enddeD;
+				   		
+				   		var dayStr = "";
+				   		
+				   		/* [시작~끝 보여줘야하는 위젯일때 사용] */
+	//			   		var bgndeMDId = bgndeM + "" + bgndeD;
+	//			   		var enddeMDId = enddeM + "" + enddeD;
+	//			   		if ( Number(bgndeMDId) == Number(enddeMDId) ) { // 하루
+	//			   			dayStr = bgndeM + "/" + bgndeD;
+	//			   		} else { // 다중일
+	//			   			dayStr = bgndeM + "/" + bgndeD + "~" + enddeM + "/" + bgndeD;
+	//			   		}
+				   		
+				   		/* [시작~끝 상관없이 현재일 보여주는 위젯일때 사용] */
+				   		dayStr = paraM + "." + paraD;
+				   		
+			    		// 상세일정
+			    		var dateSeq = schList[i].schdulSeq;
+				   		var dateInfoHref = "/" + "gujim" + "/schl/sv/schdulView/schdulDetailView.do?mi=" + mi + "&schdulSeq=" + dateSeq;
+// 				   		viewScList += "<li><a href='" + dateInfoHref + "' target='" + urlTrgt + "'><span class='date'>" + dayStr + "</span>" + schList[i].schdulTitle + "</a></li>"
+
+				   		if(dateSeq == "holiday"){
+			    			dateInfoHref = "/" + "gujim" + "/schl/sv/schdulView/schdulCalendarView.do?mi=" + mi;
+			    		}
+				   		
+				   	 	var paraNum = paraY + "" + paraM + "" + paraD
+				   		var bgndeNum = (Number) (schList[i].bgnde.replaceAll("/",""));
+				   		var enddeNum = (Number) (schList[i].endde.replaceAll("/",""));
+				   		
+				   		if(paraNum >= bgndeNum && paraNum <= enddeNum){
+						   	 //일반 일정 데이터 설정
+							 viewScList +="<tr>\n";
+							 viewScList +="\t<th scope=\"row\">"+(trNum+1)+"</th>\n";
+							 viewScList +="\t<td class=\"ac\"><a href='" + dateInfoHref + "' target='" + urlTrgt + "'>"+schList[i].schdulTitle+"</a></td>\n";
+							 viewScList +="\t<td class=\"ac\">"+schList[i].bgnde+"</td>\n";
+							 viewScList +="\t<td class=\"ac\">"+schList[i].endde+"</td>\n";
+							 viewScList +="</tr>\n";
+							 trNum = trNum+1;
+				   		}
+					}
+				}
+		   	} else {
+		   		viewScList += "<tr><td colspan='4'>금일 일정이 없습니다.<td></tr>";
+		   	}
+		   	
+		   	$('#schePop > .list > table > tbody').html(viewScList);
+
+			},
+			error    : function(data){
+				console.log("관리자에게 문의해주세요.");	
+			}
+	});
+};
+</script>	
+
+
+			</div>
+			<!-- //container -->
+			<!-- 레이어팝업 : 배너 전체 리스트 -->
+			
+
+
+	<div class="lyrPop" id="bannerList">
+		<div class="lyrWrap">
+			<div class="tit">
+				<h2>배너 리스트</h2>
+			</div>
+			<div class="inner">
+				<ul class="bnList">
+					
+						<li class="item"><a href="https://www.career.go.kr/cnet/front/web/courseEdu/dreamLetter/dreamLetterList.do" target="_blank"><img src="/upload/gujim/ba/img_8207vf203=9cv7b=41v81=b2vf1=93e8v4231v6bf5_v8649.jpg" alt="진로정보망 커리어넷"></a></li>
+					
+						<li class="item"><a href="http://www.dge.go.kr/facility/index.do" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/136443883073335.gif" alt="시설물예약시스템"></a></li>
+					
+						<li class="item"><a href="http://www.ebsmath.co.kr" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/137809794761843.gif" alt="EBS Math 배너를"></a></li>
+					
+						<li class="item"><a href="http://www.safetyreport.go.kr" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/142476169715177.jpg" alt="안전신문고"></a></li>
+					
+						<li class="item"><a href="http://www.dorandoran.go.kr" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/157163405942123.jpg" alt="도란도란 학교폭력예방누리집 stopBullying"></a></li>
+					
+						<li class="item"><a href="http://www.schoolinfo.go.kr/index.jsp?HG_CD=D100000556" target="_blank"><img src="/upload/old/popup/banner/DOM_0000230/144282053768169.jpg" alt="학교알리미"></a></li>
+					
+						<li class="item"><a href="https://dream.daeguyouth.net/" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/144409113262607.jpg" alt="청소년지원센터 꿈드림"></a></li>
+					
+						<li class="item"><a href="https://science.kma.go.kr/daegu/" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/149335780475782.gif" alt="국립대구기상과학관"></a></li>
+					
+						<li class="item"><a href="https://www.moe.go.kr/sub/infoRenewal.do?m=011508&page=011508&gubun=V2&s=moe&t=02" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/152116034870734.jpg" alt="성희롱, 성폭력 온라인 신고센터"></a></li>
+					
+						<li class="item"><a href="http://edpolicy.kedi.re.kr/" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/152274199160606.gif" alt="교육정책네트워크 정보센터"></a></li>
+					
+						<li class="item"><a href="http://www.edunet.net" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/154019881498627.jpg" alt="에듀넷 티-클리어 배너"></a></li>
+					
+						<li class="item"><a href="https://www.dge.go.kr/forteacher/na/ntt/selectNttList.do?mi=4605&bbsId=1265" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/157163529481343.jpg" alt="사제존중만화 &quot;꽃내음&quot; 배너"></a></li>
+					
+						<li class="item"><a href="http://www.mois.go.kr/frt/sub/popup/p_taegugki_banner/screen.do" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/157163540086701.jpg" alt="국가상징알아보기"></a></li>
+					
+						<li class="item"><a href="https://www.clean.go.kr" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/156024157950167.jpg" alt="사학비리 부패신고센터"></a></li>
+					
+						<li class="item"><a href="https://www.110.go.kr/start.do" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/157714765943375.png" alt="정부민원안내 국민콜 110"></a></li>
+					
+						<li class="item"><a href="http://schoolaw.lawinfo.or.kr/" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/136059243867006.jpg" alt="학교폭력 종합정보"></a></li>
+					
+						<li class="item"><a href="http://www.dge.go.kr/gibu/main.do" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/136059225707449.jpg" alt="대구사랑나눔교육기부"></a></li>
+					
+						<li class="item"><a href="http://www.edunavi.kr" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/136059208731075.jpg" alt="대구교육포털"></a></li>
+					
+						<li class="item"><a href="http://www.dge.go.kr" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/136730318398866.jpg" alt="대구광역시교육청"></a></li>
+					
+						<li class="item"><a href="http://www.hischool.go.kr" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/140323985376178.gif" alt="고입정보포털"></a></li>
+					
+						<li class="item"><a href="https://artsedu.kice.re.kr/" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/153655821679257.jpg" alt="학교예술교육포털"></a></li>
+					
+						<li class="item"><a href="http://www.dge.go.kr/dferi/main.do" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/155131630303768.jpg" alt="대구미래교육연구원"></a></li>
+					
+						<li class="item"><a href="https://www.dge.go.kr/job/main.do" target="_blank"><img src="/upload/old/popup/banner/ALLDOMAIN/139873411208234.gif" alt="대구광역시교육청 취업지원센터 홈페이지"></a></li>
+					
+				</ul>
+			</div>
+			<a href="#bannerList" class="btnClose hashClose"><i class="xi-close" aria-hidden="true"></i><em class="hid">닫기</em></a>
+		</div>
+	</div>
+	
+	
+	<!-- 레이어팝업 : 방문통계 전체 리스트 -->
+	<div class="lyrPop" id="visitantList">
+		<div class="lyrWrap">
+			<div class="tit">
+				<h2>방문자 통계 리스트</h2>
+			</div>
+			<div class="inner">
+				<ul class="visList">
+					<li>오늘 방문객 <strong class="todayVisit"></strong></li>
+					<li>전체 방문객 <strong class="totalVisit"></strong></li>
+				</ul>
+			</div>
+			<a href="#visitantList" class="btnClose hashClose"><i class="xi-close" aria-hidden="true"></i><em class="hid">방문자 통계 닫기</em></a>
+		</div>
+	</div>
+	<!--//레이어팝업 : 방문통계 전체 리스트 -->
+			<!--//레이어팝업 : 배너 전체 리스트 -->
+
+			<!-- quickMenu -->
+			
+				
+			
+
+
+
+
+
+
+
+
+
+
+	
+		
+	
+	
+
+
+
+	<div id="quickMenu" class="
+		quickMenuHide
+		">
+		
+		<a href="" class="toggleBtn" id="quickMenuBtn"><span class="hid">퀵메뉴영역 열기</span></a>
+		<div class="inner">
+			<h3>QUICK MENU</h3>
+			<div class="list">
+				<p class="logo"><span class="hid">대한민국 교육수도 대구</span></p>	
+				<ul>			
+					
+						
+							
+								
+							
+							
+						
+						<li><a href="https://www.dge.go.kr/facility/main.do" title="학교시설물예약시스템" target="_blank">학교시설물예약시스템</a></li>
+					
+						
+							
+								
+							
+							
+						
+						<li><a href="https://www.dge.go.kr/main/ir/selectSclBgtList.do?mi=11054" title="학교회계(예산)" target="_blank">학교회계(예산)</a></li>
+					
+						
+							
+								
+							
+							
+						
+						<li><a href="https://www.dge.go.kr/main/ir/selectSclStacntList.do?mi=11055" title="학교회계(결산)" target="_blank">학교회계(결산)</a></li>
+					
+						
+							
+								
+							
+							
+						
+						<li><a href="https://guji.dge.ms.kr/gujim/na/ntt/selectNttList.do?mi=10049036&amp;bbsId=10049036" title="재정공개" target="_blank">재정공개</a></li>
+					
+						
+							
+								
+							
+							
+						
+						<li><a href="https://www.dge.go.kr/main/na/ntt/selectNttList.do?mi=4913&amp;bbsId=2487" title="함께하는 대구교육문화" target="_blank">함께하는 대구교육문화</a></li>
+					
+						
+							
+								
+							
+							
+						
+						<li><a href="https://www.dge.go.kr/parent/cm/cntnts/cntntsView.do?mi=4333&amp;cntntsId=2556" title="학부모정보 모두모아" target="_blank">학부모정보 모두모아</a></li>
+					
+						
+							
+								
+							
+							
+						
+						<li><a href="https://www.moe.go.kr/sub/infoRenewal.do?m=011508&amp;page=011508&amp;gubun=V2&amp;s=moe&amp;t=02" title="성희롱, 성폭력 신고센터" target="_blank">성희롱, 성폭력 신고센터</a></li>
+					
+						
+							
+								
+							
+							
+						
+						<li><a href="http://dgelib.dkyobobook.co.kr" title="대구학생 전자도서관" target="_blank">대구학생 전자도서관</a></li>
+					
+						
+							
+								
+							
+							
+						
+						<li><a href="http://www.dge.go.kr/press/main.do" title="대구교육 기자단" target="_blank">대구교육 기자단</a></li>
+					
+						
+							
+								
+							
+							
+						
+						<li><a href="https://www.edunavi.kr/portal/main.do" title="에듀나비" target="_blank">에듀나비</a></li>
+					
+						
+							
+								
+							
+							
+						
+						<li><a href="http://lef.dge.go.kr/" title="에듀파인" target="_blank">에듀파인</a></li>
+					
+						
+							
+								
+							
+							
+						
+						<li><a href="http://110.go.kr/ic.do?pi=chatCamMain" title="110화상수화통역서비스" target="_blank">110화상수화통역서비스</a></li>
+					
+						
+							
+								
+							
+							
+						
+						<li><a href="http://pc119.dge.go.kr" title="PC 119 서비스" target="_blank">PC 119 서비스</a></li>
+					
+						
+							
+								
+							
+							
+						
+						<li><a href="https://guji.dge.ms.kr/gujim/na/ntt/selectNttList.do?mi=10049105&amp;bbsId=10049105" title="반부패청렴방" target="_blank">반부패청렴방</a></li>
+					
+						
+							
+								
+							
+							
+						
+						<li><a href="http://www.dge.go.kr/sch/" title="대구광역시학교 안전공제회" target="_blank">대구광역시학교 안전공제회</a></li>
+					
+						
+							
+								
+							
+							
+						
+						<li><a href="https://www.schoolinfo.go.kr/index.jsp?GS_CD=S030000556" title="학교알리미" target="_blank">학교알리미</a></li>
+					
+						
+							
+								
+							
+							
+						
+						<li><a href="https://read365.edunet.net" title="책여울도서관" target="_blank">책여울도서관</a></li>
+					
+						
+							
+								
+							
+							
+						
+						<li><a href="https://dge.go.kr/arch/openApi/list.do?mi=6579" title="정보목록 공개" target="_blank">정보목록 공개</a></li>
+					
+				</ul>
+			</div>
+		</div>
+	</div>
+
+
+<!-- 승인 알림창 -->
+<div class="alarmbox open" id="alarmbox" style="display:none;">
+    <div class="inner">
+        <div class="top">
+            <span>알림!</span>
+            	<a href="javascript:" class="alarmbtn" id="albtn"><span class="hid">알림창 닫기</span><i class="xi-close" aria-hidden="true"></i></a>
+        </div>
+        <div class="bot">
+        	<div class="txt">
+        	<img class="img" src="/resource/images/schl/layout/alarm_ico.png" alt="">
+        		승인 대기 회원은 <span class="num">명</span>입니다.
+        	</div>
+		</div>
+	</div>
+</div>
+
+<script> 
+	var cntChk = "";
+	if(false && true && true){
+		if(cntChk == null || cntChk == 'Y'){
+			
+			$('.alarmbox').show();
+		}else{
+			
+			$('.alarmbox').hide();
+		}
+	}
+		
+		//닫기버튼
+		$(".alarmbtn").click(function(){
+			
+			$('.alarmbox').hide();
+		});
+		
+</script>
+			<!-- //quickMenu -->
+
+			<!-- footer -->
+			
+
+
+			<footer id="footer">
+				<div class="container">
+					<!-- 사이트링크 -->
+					<div class="footer_link">
+						<!--LPM_START-->
+						<ul>
+							<li><a href="/gujim/iv/indvdlView/selectIndvdlView.do"><strong>개인정보 처리방침</strong></a></li>
+							<li><a href="/gujim/iv/indvdlView/selectCpyrhtView.do">저작권보호정책</a></li>
+							<li><a href="/gujim/iv/indvdlView/selectTermsView.do">이용약관</a></li>
+							<li><a href="/gujim/iv/indvdlView/selectEmailView.do">이메일주소무단수집거부</a></li>
+							<li><a href="/gujim/iv/indvdlView/selectVideoView.do">영상정보처리기기운영방침</a></li>
+						</ul>
+						<!--LPM_END-->
+					</div>
+ 					<!-- //사이트링크 -->
+ 					
+ 					<div class="visitant">
+						<a href="#visitantList" onclick="viewVisitCnt('gujim');" class="list hash dialogAllBannerList" title="방문통계 리스트">방문통계 보기<i class="xi-chart-bar" aria-hidden="true"></i></a>
+					</div>
+ 					
+ 					
+ 					
+					
+						<address>
+							
+								<span>
+									(43008) 대구광역시 달성군 구지면 국가산단대로66길 22
+								</span>
+							
+							<span>
+								
+									Tel : 교무실 : 053)233-9888 행정실 : 053)233-9900&nbsp;&nbsp;|&nbsp;&nbsp;
+								
+								
+									Fax : 053)611-8785&nbsp;&nbsp;
+								
+								
+							</span>
+						</address>
+					
+					
+					
+					
+						<p class="copyright">Copyright Daegu Future Education Research Institute All Rights Reserved.</p>
+					
+					<a href="" class="btn_top"><img src="/resource/images/schl/layout/btn_top.png" alt="맨위로 가기"></a>
+				</div>
+			</footer>
+			
+
+
+			<!-- // footer -->
+		</div>
+		
+		<!-- 위젯 001 -->
+		
+
+
+
+<link rel="stylesheet" href="/css/com/jquery/jquery-confirm.min.css" media="all">
+<script type="text/javascript" src="/js/jquery-confirm.min.js"></script>
+
+
+
+
+
+		<!-- //위젯 001 -->
+	</body>
+</html>

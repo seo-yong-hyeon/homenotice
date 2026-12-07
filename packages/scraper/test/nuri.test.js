@@ -77,3 +77,17 @@ test("충남 논산중: 옛 버전 상세 화면에서 작성일과 첨부파일
   assert.deepEqual(d.attachments.map((a) => a.name), ["석면모니터단 모집및업무.hwp", "석면 모니터단 등록서.hwp"]);
   assert.equal(d.attachments[0].url, "http://nonsan.cnems.kr/boardCnts/fileDown.do?fileSeq=d16438a7ccd3b3ac611c4f95298fb64c");
 });
+
+test("인천 가좌중: 인천 누리집 상세(표 안의 작성일, h3 제목)를 읽는다", () => {
+  const [best] = nuri.discover(fx("incheon-kajwa-main.html"), "https://kajwa.icems.kr/main.do");
+  assert.deepEqual(best.config, { host: "https://kajwa.icems.kr", boardId: "9307", menuId: "0202", sysId: "kajwa" });
+  const posts = nuri.parseList(fx("incheon-kajwa-list.html"), best.config);
+  assert.equal(posts.length, 10);
+  assert.ok(posts.every((p) => p.externalId && p.title && p.postedAt));
+  const d = nuri.parseView(fx("incheon-kajwa-view.html"), best.config);
+  assert.equal(d.postedAt, "2026-12-04");
+  assert.equal(d.title, "고농도 미세먼지 대응요령 안내");
+  assert.deepEqual(d.attachments, [
+    { name: "고농도 미세먼지 대응요령.pdf", url: "https://kajwa.icems.kr/boardCnts/fileDown.do?fileSeq=7d8170abdfbdac9b5607f9c0e34472d4" },
+  ]);
+});
