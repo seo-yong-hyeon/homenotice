@@ -32,15 +32,26 @@
 - 같은 학교 새 글 여러 개는 알림 하나로 묶음("○○중학교 가정통신문 3건").
 - `@supabase/supabase-js` 2.119.2 를 `packages/core` 의존성으로 추가 → `package-lock.json` 이 바뀜(아침 병합 때 `npm install` 로 정리).
 
-## 트랙 C — 학부모·학생 앱 (`apps/mobile` 새로 만들기, Expo) · 브랜치 `feat/mobile-app`
-- [ ] Expo(SDK 최신 안정판) + expo-router 프로젝트
-- [ ] 첫 실행: 학부모/학생 고르기(건너뛰기 가능) → 학교 검색해서 고르기(여러 개)
-- [ ] 홈: 구독 학교들의 가정통신문 목록(최신순, 학교 이름·말머리 꼬리표, 새 글 표시), 당겨서 새로고침
-- [ ] 상세: 제목, 작성일, 첨부파일 목록(열기), "홈페이지 원문 보기"(앱 안 브라우저)
-- [ ] 설정: 구독 학교 관리, 알림 켜기/끄기, 개인정보 처리방침 링크, 버전
-- [ ] 데이터는 `src/data/` 의 인터페이스 뒤에 숨기고, 지금은 가짜 데이터로 동작 (나중에 Supabase 로 교체)
-- [ ] 푸시 알림 권한·토큰 받기 코드 (서버 등록은 나중에)
-- [ ] 웹 미리보기(`expo start --web`)로 화면 확인
+## 트랙 C — 학부모·학생 앱 (`apps/mobile` 새로 만들기, Expo) · 브랜치 `claude/mobile-app-7327bd`
+- [x] Expo(SDK 58, `expo@58.1.1`) + expo-router 프로젝트 — 의존성 버전은 정확히 고정
+- [x] 첫 실행: 학부모/학생 고르기(건너뛰기 가능) → 학교 검색해서 고르기(여러 개)
+- [x] 홈: 구독 학교들의 가정통신문 목록(최신순, 학교 이름·말머리 꼬리표, 새 글 표시), 당겨서 새로고침
+- [x] 상세: 제목, 작성일, 첨부파일 목록(열기), "홈페이지 원문 보기"(앱 안 브라우저)
+- [x] 설정: 구독 학교 관리, 알림 켜기/끄기, 개인정보 처리방침 링크, 버전
+- [x] 데이터는 `src/data/` 의 인터페이스 뒤에 숨기고, 지금은 가짜 데이터로 동작 (나중에 Supabase 로 교체)
+- [x] 푸시 알림 권한·토큰 받기 코드 (서버 등록은 나중에)
+- [x] 웹 미리보기(`expo start --web`)로 화면 확인
+
+메모
+- 실행: `cd apps/mobile` → `npm install` → `npm run web`. 자세한 내용은 `apps/mobile/README.md`.
+- `apps/mobile` 은 루트 workspaces 에 **넣지 않았다**(독립 package-lock). React Native 와 Next.js 의 React 버전이 한 node_modules 에 섞이면 꼬이기 쉬워서다.
+  트랙 D 가 루트에 `"apps/*"` 를 넣으면 앱도 workspace 가 되어 버리므로, 합칠 때는 `"apps/web"` 처럼 하나씩 적는 것을 권한다.
+- 데이터 모양은 `001_init.sql` 의 `schools`, `posts` 열 이름을 그대로 따른다(`src/data/types.ts`).
+- 알림을 누르면 글이 열리도록, 서버(트랙 B)는 푸시 `data` 에 `{ postId: posts.id }` 를 넣어 보내면 된다.
+- "새 글" 표시는 서버의 알림 규칙과 같게 `first_seen_at` 이 3일 이내인 글.
+- 웹 미리보기에서는 푸시 알림이 동작하지 않는다(설정 화면에 안내 문구가 뜸). 실제 알림 확인은 Expo 계정·EAS 프로젝트 ID 가 생긴 뒤 휴대폰에서.
+- 확인한 것: `npm run typecheck`, `npm run lint`, `npx expo export --platform web`, `npx expo-doctor`(20/20) 통과. 웹 미리보기(375×812 휴대폰 크기)에서 첫 실행 → 학교 고르기 → 알림 안내 → 홈 → 상세 → 설정 → 구독 학교 관리 흐름을 직접 눌러 확인.
+- 확인 못 한 것(남은 문제): 실제 휴대폰(Expo Go)에서는 아직 실행해 보지 않음 — 푸시 권한 창, 앱 안 브라우저, 공유 창, 당겨서 새로고침은 휴대폰에서 확인 필요. 안드로이드는 한국어 단어 단위 줄바꿈이 적용되지 않음. 제목 검색은 불러온 최근 50개 안에서만.
 
 ## 트랙 D — 운영자 웹 (`apps/web` 새로 만들기, Next.js) · 브랜치 `feat/admin-web`
 - [x] Next.js(App Router) 프로젝트, 버셀 서울 지역(`icn1`) 설정
@@ -104,6 +115,16 @@
 
 - [D] **폰 화면 대응**: 폭이 좁으면 학교 목록·수집 기록 표를 카드처럼 쌓아 옆으로 밀지 않고 읽게 하고(칸 이름 표시), 요약 카드는 두 줄 두 칸, 메뉴는 화면 너비에 맞게. 운영자가 학교에서 휴대폰으로 상태를 확인할 때를 위해. `app/globals.css` 의 `.stack-sm`
   - 근거: 모바일에서는 표 대신 카드를 쌓는 방식이 흔한 해법(toptal "Mobile Dashboard UI", setproduct "Data table UI design reference guide for 2026")
+- [C] 읽음/안 읽음 표시 — 연 글은 기기 안에 "읽음"으로 저장(서버로 안 보냄). 안 읽은 글은 왼쪽 색 띠+굵은 제목, 위쪽에 "안 읽은 통신문 N개 · 모두 읽음으로 표시". 학부모가 무엇을 확인했는지 한눈에 보게. 근거: 알림함은 "훑어보는" 화면이라 줄마다 조용한 안 읽음 표시 하나가 좋고, 색만으로 구분하지 말 것(Courier 알림함 가이드, Visa 디자인 시스템의 안 읽음=왼쪽 띠+굵은 글씨). `apps/mobile/src/store/read.tsx`, `components/post-card.tsx`
+- [C] 앱 안 글자 크기(보통/크게/아주 크게) — 설정 → 글자 크기. 휴대폰 글자 크기 설정과 곱해져 적용. 근거: 2025~2026 접근성 자료에서 노년층은 휴대폰 접근성 설정을 혼자 바꾸기 어려워하고 작은 글씨가 가장 큰 불편으로 꼽힘(arXiv 2504.12690, Frontiers in Communication 2026). `apps/mobile/src/theme/index.ts` 의 `useFontScale`
+- [C] 한국어 단어 단위 줄바꿈 — "안내" 가 "안/내" 로 끊기지 않게(iOS `hangul-word`, 웹 `word-break: keep-all`). 큰 글씨에서 특히 읽기 편해짐. 안드로이드는 기본 동작 그대로. `apps/mobile/src/global.css`, `components/ui.tsx`
+- [C] 화면 밝기(자동/밝게/어둡게) — 설정 → 화면 밝기. 어두운 화면 색도 글자 대비 4.5:1 이상으로 따로 골랐다. 밤에 아이 재우고 통신문 확인하는 상황을 생각해서. 반투명 유리 효과(iOS 26 Liquid Glass)는 가독성 논란이 있어 쓰지 않고 불투명 카드 유지(Android Authority 비교 기사). `apps/mobile/src/theme/index.ts` 의 `useAppColorScheme`
+- [C] 통신문 제목 검색 — 홈 위쪽 검색칸. 띄어쓰기 무시("방과 후" = "방과후"), 말머리도 함께 찾음. 지금은 불러온 최근 글(50개) 안에서만 찾는다 — Supabase 로 바꿀 때 서버 검색(`ilike`)으로 넓히면 됨. `apps/mobile/src/components/search-field.tsx`. 이 커밋에서 코드 모양(prettier 설정 `apps/mobile/.prettierrc.json`)도 통일함
+- [C] 첫 실행 3단계 "알림 허락 안내" — 휴대폰의 알림 허용 창을 갑자기 띄우지 않고, 무엇을 언제 알리는지 먼저 설명한 뒤 "알림 받기" 를 누를 때만 띄운다("나중에 하기" 가능). 알림 허용 창은 한 번 거절하면 앱에서 다시 띄울 수 없어서, 맥락을 주고 묻는 것이 권장 방식(Apple HIG 알림 지침). `apps/mobile/src/app/onboarding/notify.tsx`
+- [C] 마지막 목록 기기에 보관 — 앱을 켜면 지난 목록이 바로 보이고(기다림 줄이기), 인터넷이 끊기면 "인터넷에 연결되지 않았어요 · 오늘 08:10에 받은 목록이에요 · 다시 시도" 안내와 함께 지난 목록을 보여 준다. 학교 글 목록만 보관(개인정보 없음). 개발 중 확인: 브라우저 콘솔에서 `globalThis.__MOCK_OFFLINE__ = true`. `apps/mobile/src/data/cache.ts`
+- [C] 첨부파일 종류 표시와 한글 파일 안내 — 파일 이름 밑에 "한글 문서 / PDF / 그림 / 엑셀" 등을 쉬운 말로 보여 주고, .hwp 가 있으면 "열리지 않으면 무료 앱 한컴오피스 Viewer 를 설치해 보세요" 안내. 가정통신문 첨부는 대부분 hwp 인데 휴대폰에서 못 여는 학부모가 많아서. `apps/mobile/src/lib/file-kind.ts`
+- [C] 상세 화면 "가족에게 보내기" — 휴대폰 공유 창(카카오톡·문자 등)으로 "[학교] 제목 + 홈페이지 원문 주소" 를 보낸다(웹 미리보기는 주소 복사). 앱을 안 깐 배우자·조부모에게도 전달하기 쉽게. 보내는 것은 공개된 학교 홈페이지 주소뿐. `apps/mobile/src/app/post/[id].tsx` 의 `sharePost`
+- [C] 학교 고르기 화면 위쪽 "고른 학교" 꼬리표 줄 — 검색어로 목록이 좁혀져도 이미 고른 학교가 계속 보이고, 꼬리표를 누르면 뺀다. 형제자매 학교를 여러 개 고를 때 헷갈리지 않게. `apps/mobile/src/components/school-picker.tsx`
 
 ## 아침에 합치기 (사용자와 함께)
 - [ ] 각 브랜치 검토 후 `main` 에 병합, `npm install` 로 package-lock 정리
@@ -124,3 +145,7 @@
 - 버셀 크론 10분 주기는 **유료(Pro) 요금제**에서만 된다(무료는 하루 1번). 무료로 하려면 외부 크론(예: GitHub Actions 예약 실행)이 `/api/cron/crawl` 을 부르게 해야 함 → 어느 쪽으로 할지 결정 필요
 - Supabase 에서 운영자 계정 1개 만들기(Authentication → Users → Add user), 회원가입 끄기(Allow new users to sign up 해제). `ADMIN_EMAILS` 에 그 이메일 넣기
 - 개인정보 처리방침(`/privacy`)의 빈칸 채우기: 운영자 이름, 문의 이메일, 시행일, 미사용 기기 삭제 기간(지금 6개월로 적음 → 트랙 B 에 자동 삭제 구현 필요)
+  - (트랙 C) 앱 이름은 임시로 "가정통신문 알림", 패키지 이름은 임시로 `kr.homenotice.app` (`apps/mobile/app.json`). 정해지면 바꾸기
+  - (트랙 C) Expo 계정에서 프로젝트를 만들면 생기는 EAS 프로젝트 ID 를 `app.json` 의 `extra.eas.projectId` 에 넣어야 푸시 토큰을 받을 수 있음
+  - (트랙 C) 앱 아이콘·시작 화면 그림은 Expo 기본 그림 그대로임
+- 버셀 프로젝트 연결과 배포
