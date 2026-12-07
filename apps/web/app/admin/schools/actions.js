@@ -189,7 +189,7 @@ export async function deleteSchoolAction(formData) {
 
 /**
  * 개발용 모드 전용 "수집 시험": 게시판을 한 번 읽어 글을 저장한다(알림은 보내지 않음).
- * 운영 환경의 실제 수집은 트랙 B(packages/core)를 /api/cron/crawl 에 연결해서 한다.
+ * 운영 환경의 실제 수집은 /api/cron/crawl(packages/core)이 한다.
  */
 export async function devCrawlAction(formData) {
   await requireAdmin();

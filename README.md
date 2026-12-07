@@ -9,7 +9,7 @@
 homenotice/
 ├─ packages/core      수집·저장·알림 핵심 로직 (runCrawl) — 사용법은 packages/core/README.md
 ├─ packages/scraper   게시판 읽기 모듈 (nuri·egov·seoul·usm·xboard)
-├─ supabase/          데이터베이스 설계 (001_init.sql, 002_push_pending.sql)
+├─ supabase/          데이터베이스 설계 (001_init, 002_push_pending), 자동 수집 알람 (003_cron)
 ├─ scripts/try.mjs    실제 홈페이지를 읽어 보는 시험 도구
 ├─ apps/web           운영자 화면 + 수집 서버(/api/cron/crawl) + 기기 등록(/api/devices) + 개인정보 처리방침 — Next.js, 버셀 서울(icn1)
 └─ apps/mobile        학부모·학생 앱 — Expo (독립 설치: cd apps/mobile → npm install)
@@ -21,7 +21,7 @@ homenotice/
 
 1. 운영자가 학교 홈페이지 주소를 넣으면 `detect()` 가 게시판 시스템과 "가정통신문" 게시판을 찾는다.
    이름이 다른 학교(예: "알림마당")는 게시판 주소를 직접 붙여 넣는다 → `boardFromUrl()`.
-2. 수집 서버가 10분마다 `fetchBoard()` 로 최신 글을 읽는다.
+2. Supabase Cron(`003_cron.sql`)이 5분마다 운영자 웹의 `/api/cron/crawl` 을 부르고, 수집 서버는 마지막 확인 후 10분이 지난 게시판만 `fetchBoard()` 로 읽는다.
    - 강원 누리집: RSS (학교가 쓴 글만 나와서 교육청 공유 글이 자동으로 빠짐)
    - 대전·충남 누리집: RSS가 꺼져 있어 목록 화면을 읽음
 3. 처음 보는 글이면 `fetchPostDetail()` 로 작성일·첨부파일을 읽어 저장하고 알림을 보낸다.

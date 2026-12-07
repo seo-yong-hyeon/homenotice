@@ -123,7 +123,7 @@ export function createSupabaseStore({ url, serviceKey }) {
 
     // 실제 수집·저장은 트랙 B(packages/core)가 맡는다. 운영 환경에서 화면이 직접 글을 저장하지 않는다.
     async recordCrawl() {
-      throw new Error("운영 환경의 수집은 /api/cron/crawl 이 맡아요 (트랙 B 연결 예정)");
+      throw new Error("운영 환경의 수집은 /api/cron/crawl 이 맡아요 (Supabase Cron 이 부름)");
     },
   };
 }
