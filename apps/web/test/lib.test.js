@@ -240,3 +240,24 @@ test("새 게시판 시스템(egov·seoul·usm·xboard)도 게시판 주소를 �
   // 다른 학교 주소로 바꿔치기한 설정은 막는다
   assert.throws(() => validateBoardChoice("egov", { host: "javascript:alert(1)", site: "a", mi: "1", bbsId: "1" }), /올바르지 않아요/);
 });
+
+// ── 앱 기기 등록 입력 확인 ──
+import { parseRegistration, isPushToken, MAX_SCHOOLS } from "../lib/devices.js";
+
+test("기기 등록: 올바른 입력은 정리해서 돌려주고, 이상한 입력은 막는다", () => {
+  const token = "ExponentPushToken[abcdefghij0123456789]";
+  const sid = "0b9c2f1e-1234-4abc-8def-0123456789ab";
+  assert.deepEqual(parseRegistration({ pushToken: token, platform: "ios", role: "parent", schoolIds: [sid, sid] }), {
+    pushToken: token, platform: "ios", role: "parent", schoolIds: [sid],
+  });
+  assert.deepEqual(parseRegistration({ pushToken: token }).schoolIds, []);
+  assert.equal(isPushToken("hello"), false);
+  assert.throws(() => parseRegistration({ pushToken: "hello" }), /토큰/);
+  assert.throws(() => parseRegistration({ pushToken: token, role: "teacher" }), /역할/);
+  assert.throws(() => parseRegistration({ pushToken: token, platform: "windows" }), /기기 종류/);
+  assert.throws(() => parseRegistration({ pushToken: token, schoolIds: ["1); drop table"] }), /학교 번호/);
+  const many = Array.from({ length: MAX_SCHOOLS + 1 }, (_, i) => `0b9c2f1e-1234-4abc-8def-${String(i).padStart(12, "0")}`);
+  assert.throws(() => parseRegistration({ pushToken: token, schoolIds: many }), /까지/);
+  // 이름·전화번호 같은 다른 값은 받아도 버린다
+  assert.equal("name" in parseRegistration({ pushToken: token, name: "홍길동" }), false);
+});
