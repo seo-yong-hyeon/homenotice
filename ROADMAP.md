@@ -140,7 +140,7 @@
 - 확인 못 한 것: 실제 Supabase 연결(로그인·저장·수집·앱 목록), 실제 휴대폰 푸시 — Supabase·Expo 계정이 생긴 뒤
 - [x] 10분 자동 수집 알람: Supabase Cron 으로 결정(무료). `supabase/migrations/003_cron.sql` — 5분마다 `/api/cron/crawl` 호출(게시판별 10분 간격은 core 가 지킴)
   - 확인 못 한 것: 이 PC 에 PostgreSQL 이 없어 SQL 을 실제로 돌려 보지 못함 → Supabase 에서 실행 후 `cron.job_run_details` 로 확인
-- [ ] `main` 에 병합 (사용자 결정)
+- [x] `main` 에 병합 (2026-12-07, 사용자 승인. 원격 저장소 push 는 아직)
 
 ## 사용자 확인 필요
 ### 계정·키 (순서대로)
