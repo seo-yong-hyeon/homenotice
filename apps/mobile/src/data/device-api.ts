@@ -22,18 +22,46 @@ export interface DeviceApi {
   unregister(pushToken: string): Promise<void>;
 }
 
+/** 운영자 웹 주소 (예: https://homenotice.vercel.app). 없으면 아무 데도 보내지 않는다. */
+const API_URL = (process.env.EXPO_PUBLIC_API_URL || '').replace(/\/+$/, '');
+
+async function send(method: 'POST' | 'DELETE', body: object): Promise<void> {
+  const res = await fetch(`${API_URL}/api/devices`, {
+    method,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) throw new Error(`기기 등록 서버 응답 ${res.status}`);
+}
+
 /**
- * TODO(서버 연결): apps/web 에 기기 등록 API 가 생기면 여기서 fetch 로 보낸다.
- *   POST {API_URL}/api/devices        body: DeviceRegistration
- *   DELETE {API_URL}/api/devices      body: { pushToken }
- * 지금은 아무 데도 보내지 않고 개발 화면 로그만 남긴다.
+ * 운영자 웹(apps/web)의 /api/devices 로 보낸다.
+ *   POST   {API_URL}/api/devices   body: DeviceRegistration
+ *   DELETE {API_URL}/api/devices   body: { pushToken }
+ * 실패해도 앱 사용을 막지 않는다(다음에 앱을 켤 때 다시 등록된다).
  */
 export const deviceApi: DeviceApi = {
   async register(info) {
-    if (__DEV__)
-      console.log('[기기 등록 예정]', { ...info, pushToken: `${info.pushToken.slice(0, 22)}…` });
+    if (!API_URL) {
+      if (__DEV__)
+        console.log('[기기 등록: EXPO_PUBLIC_API_URL 없음]', {
+          ...info,
+          pushToken: `${info.pushToken.slice(0, 22)}…`,
+        });
+      return;
+    }
+    try {
+      await send('POST', info);
+    } catch (e) {
+      if (__DEV__) console.warn('[기기 등록 실패]', e);
+    }
   },
-  async unregister() {
-    if (__DEV__) console.log('[기기 등록 해제 예정]');
+  async unregister(pushToken) {
+    if (!API_URL) return;
+    try {
+      await send('DELETE', { pushToken });
+    } catch (e) {
+      if (__DEV__) console.warn('[기기 등록 해제 실패]', e);
+    }
   },
 };
