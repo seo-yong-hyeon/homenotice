@@ -1,0 +1,21 @@
+{
+  "name": "@homenotice/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "운영자 웹(학교 등록·관리)과 수집 서버 API, 개인정보 처리방침",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "@homenotice/scraper": "0.1.0",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.120.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

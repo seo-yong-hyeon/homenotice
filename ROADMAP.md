@@ -43,13 +43,28 @@
 - [ ] 웹 미리보기(`expo start --web`)로 화면 확인
 
 ## 트랙 D — 운영자 웹 (`apps/web` 새로 만들기, Next.js) · 브랜치 `feat/admin-web`
-- [ ] Next.js(App Router) 프로젝트, 버셀 서울 지역(`icn1`) 설정
-- [ ] 소개 페이지, **개인정보 처리방침** 페이지(앱 스토어 제출용: 수집 항목 = 푸시 토큰, 구독 학교, 선택한 역할)
-- [ ] 운영자 로그인 (Supabase Auth, 운영자 1명) — Supabase 없을 때는 개발용 모드로 화면 확인
-- [ ] 학교 등록 화면: NEIS 학교 검색 → 홈페이지 주소 자동 → `detect()` 로 게시판 찾기 → 최근 글 미리보기 → 저장(시작 전 상태)
+- [x] Next.js(App Router) 프로젝트, 버셀 서울 지역(`icn1`) 설정
+- [x] 소개 페이지, **개인정보 처리방침** 페이지(앱 스토어 제출용: 수집 항목 = 푸시 토큰, 구독 학교, 선택한 역할)
+- [x] 운영자 로그인 (Supabase Auth, 운영자 1명) — Supabase 없을 때는 개발용 모드로 화면 확인
+- [x] 학교 등록 화면: NEIS 학교 검색 → 홈페이지 주소 자동 → `detect()` 로 게시판 찾기 → 최근 글 미리보기 → 저장(시작 전 상태)
   - 자동으로 못 찾으면 게시판 목록에서 고르거나 주소 직접 입력(`boardFromUrl`)
-- [ ] 학교 목록 화면: 상태(운영/중지), 마지막 확인 시각, 연속 실패, 최근 글
-- [ ] `.env.example` (NEIS_API_KEY, SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, CRON_SECRET)
+- [x] 학교 목록 화면: 상태(운영/중지), 마지막 확인 시각, 연속 실패, 최근 글
+- [x] `.env.example` (NEIS_API_KEY, SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, CRON_SECRET)
+
+메모 (트랙 D, 2026-12-07 밤)
+- 실행: `npm install` → `npm run dev -w @homenotice/web` → http://localhost:3000 (운영자 화면은 `/admin`)
+- 환경변수가 하나도 없으면 **개발용 모드**: 로그인 없이 열리고 데이터는 `apps/web/.dev-data/store.json` 에 저장(커밋 안 됨).
+  배포(production)에서는 Supabase 설정이 없으면 운영자 화면을 열지 않고 `/setup` 안내를 보여 준다(실수로 열린 채 배포되는 것 방지). 시험 배포용으로만 `ALLOW_DEV_MODE=1`.
+- 실제 학교로 확인함: 세연중(seyeon.gwe.ms.kr) NEIS 검색 → 게시판 자동 찾기(가정통신문 추천) → RSS 20개 미리보기·첫 글 상세(작성일·첨부) → 저장 → 목록.
+- NEIS 는 인증키 없이도 검색되지만 한 번에 5개까지만 나온다(화면에 안내 표시). 키를 넣으면 30개.
+- 저장소는 `apps/web/lib/store/` 의 인터페이스 뒤에 숨겼다: `memory.js`(개발용 파일), `supabase.js`(service role, 서버 전용). 칸 이름은 `001_init.sql` 과 같다.
+- 서버 액션은 모두 맨 앞에서 `requireAdmin()` 으로 운영자 확인. `ADMIN_EMAILS` 로 운영자 이메일을 제한할 수 있다.
+- Next.js 16 은 `middleware` 가 `proxy.js` 로 이름이 바뀌었다(로그인 쿠키 새로 고침만 함).
+- 게시판 읽기 모듈은 `serverExternalPackages` 로 묶지 않고 불러온다(모듈이 `certs/` 를 파일 경로로 읽기 때문). 배포 때 `certs/` 가 함께 올라가도록 `outputFileTracingIncludes` 설정.
+- "수집 시험(개발용)" 버튼: 개발용 모드에서만 게시판을 한 번 읽어 글을 저장(알림 없음). 트랙 B 연결 후에는 core 로 바꾸거나 지운다.
+- `/api/cron/crawl` 은 `Authorization: Bearer <CRON_SECRET>` 확인만 하고 `connected:false` 를 돌려준다(트랙 B 연결 예정).
+- 확인 못 한 것: Supabase 로그인·저장은 프로젝트가 없어 실제로 돌려 보지 못했다(코드만 작성). Supabase 를 만든 뒤 로그인 → 학교 저장 → 목록을 한 번 확인할 것.
+- 트랙 A 가 새 게시판 시스템(egov 등)을 추가하면 `apps/web/lib/boards.js` 의 `boardLink`(게시판 주소 보여 주기)와 `validateBoardChoice`(설정 검사)에 그 시스템을 한 줄씩 넣어야 화면에 게시판 주소가 보인다(넣지 않아도 저장·미리보기는 됨).
 
 ## 여유 작업 (자기 트랙의 체크박스를 다 끝낸 뒤)
 사용자 요청: "할 일을 다 했는데 여유가 있으면 추가 기능을 생각해서 넣거나, UI를 최신 트렌드에 맞게 계속 다듬어 달라."
@@ -79,6 +94,16 @@
 - [A] 게시판 고르기 점수를 rank.js 로 통합, "가정&학생통신문"·"OO통신문" 도 인식 — `src/rank.js`
 - [A] 빈 게시판은 오류 대신 빈 목록, 끊긴 연결 1회 재시도, www 인증서 불일치·http 차단 시 주소 바로잡기 — `src/http.js`, `src/text.js`, `src/index.js`
 - [A] 로그인이 필요한 상세(광주·인천 일부)는 loginRequired:true (목록 날짜 사용) — 각 모듈
+- [D] 학교 목록 위 **요약 카드**(운영 중 학교, 확인 필요, 24시간 새 글, 24시간 수집 성공률)와 "읽지 못하는 학교" 경고 — 운영자가 손봐야 할 것을 먼저 보게. `apps/web/app/admin/page.js`, 저장소 `stats()`
+  - 근거: 관리자 대시보드는 요약 카드로 핵심 숫자를 맨 위에, 상태는 색과 글자를 함께 쓰라는 권고(색약 대비) — adminlte.io "Admin Dashboard Design (2026)", designrush "Dashboard Design Principles for 2026"
+
+- [D] **게시판 진단** 버튼(학교 상세): 홈페이지 연결 → 글 목록(RSS/목록) → 최신 글 상세 → 최근 글 날짜(60일 넘으면 경고)를 차례로 확인하고 막힌 단계를 쉬운 말로 알려 줌. 수집이 실패할 때 원인을 바로 볼 수 있게. `apps/web/lib/diagnose.js`, `app/admin/schools/[id]/Diagnose.jsx` (전에 있던 "지금 읽어 보기"를 대신함)
+
+- [D] **학교 일괄 등록**(`/admin/schools/bulk`): 학교 이름이나 홈페이지 주소를 한 줄에 하나씩(최대 30곳) 넣으면 한 곳씩 차례로 나이스 검색 → 중복 확인 → 게시판 자동 찾기를 하고, 찾은 학교만 골라 한 번에 저장(시작 전). 지역 단위로 학교를 늘릴 때 시간을 줄이려고. 이름이 같은 학교가 여러 곳이거나 게시판을 못 찾으면 이유를 보여 주고 건너뜀. `app/admin/schools/bulk/`, `actions.js` 의 `bulkCheckAction`·`bulkSaveAction`
+  - 주소로 넣은 줄은 학교 이름을 직접 입력해야 함(나이스는 주소로 검색이 안 됨)
+
+- [D] **폰 화면 대응**: 폭이 좁으면 학교 목록·수집 기록 표를 카드처럼 쌓아 옆으로 밀지 않고 읽게 하고(칸 이름 표시), 요약 카드는 두 줄 두 칸, 메뉴는 화면 너비에 맞게. 운영자가 학교에서 휴대폰으로 상태를 확인할 때를 위해. `app/globals.css` 의 `.stack-sm`
+  - 근거: 모바일에서는 표 대신 카드를 쌓는 방식이 흔한 해법(toptal "Mobile Dashboard UI", setproduct "Data table UI design reference guide for 2026")
 
 ## 아침에 합치기 (사용자와 함께)
 - [ ] 각 브랜치 검토 후 `main` 에 병합, `npm install` 로 package-lock 정리
@@ -95,4 +120,7 @@
   → 이어서 `002_push_pending.sql` 도 실행 (트랙 B 의 "못 보낸 알림 다시 보내기"용. 안 하면 수집 때 글 저장이 실패함)
 - NEIS API 키를 `apps/web/.env.local` 에 넣기
 - Expo 계정, 앱 이름·아이콘, 구글/애플 개발자 등록
-- 버셀 프로젝트 연결과 배포
+- 버셀 프로젝트 연결과 배포 (Root Directory: `apps/web`, 환경변수는 `apps/web/.env.example` 참고)
+- 버셀 크론 10분 주기는 **유료(Pro) 요금제**에서만 된다(무료는 하루 1번). 무료로 하려면 외부 크론(예: GitHub Actions 예약 실행)이 `/api/cron/crawl` 을 부르게 해야 함 → 어느 쪽으로 할지 결정 필요
+- Supabase 에서 운영자 계정 1개 만들기(Authentication → Users → Add user), 회원가입 끄기(Allow new users to sign up 해제). `ADMIN_EMAILS` 에 그 이메일 넣기
+- 개인정보 처리방침(`/privacy`)의 빈칸 채우기: 운영자 이름, 문의 이메일, 시행일, 미사용 기기 삭제 기간(지금 6개월로 적음 → 트랙 B 에 자동 삭제 구현 필요)

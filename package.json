@@ -3,7 +3,8 @@
   "private": true,
   "description": "학교 홈페이지 가정통신문 알림 서비스",
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "apps/web"
   ],
   "scripts": {
     "test": "npm test --workspaces --if-present",
