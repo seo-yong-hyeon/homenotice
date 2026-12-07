@@ -5,8 +5,14 @@ import { detect, boardFromUrl, fetchBoard, fetchPostDetail, PLATFORMS } from "@h
 /** 게시판 설정 → 사람이 열어 볼 수 있는 게시판 목록 주소 (모르는 시스템이면 null) */
 export function boardLink(platform, config) {
   if (!config) return null;
-  if (platform === "nuri") {
-    return `${config.host}/boardCnts/list.do?boardID=${config.boardId}&m=${config.menuId}&s=${config.sysId}`;
+  // 게시판 읽기 모듈마다 boardUrl(config) 을 내보낸다(nuri·egov·seoul·usm·xboard)
+  const make = PLATFORMS[platform]?.boardUrl;
+  if (make) {
+    try {
+      return make(config);
+    } catch {
+      return null;
+    }
   }
   return config.url || config.listUrl || null;
 }
@@ -93,13 +99,17 @@ export function validateBoardChoice(platform, config) {
     if (v !== null && !["string", "number", "boolean"].includes(typeof v)) throw new Error("게시판 설정 형식이 이상해요");
   }
   // 주소로 다시 만들어 보고 같은 설정이 나오는지 확인(가능한 시스템만)
+  // 주소에서 나오는 값(host·게시판 번호 등)은 주소로부터 다시 만든 값으로 바꾸고,
+  // 그 밖의 표시(rss:false, loginRequired 등)는 그대로 둔다.
   const link = boardLink(platform, config);
-  if (link && platform === "nuri") {
-    const again = boardFromUrl(link);
-    if (!again || again.platform !== platform || again.config.boardId !== String(config.boardId)) {
-      throw new Error("게시판 설정이 올바르지 않아요");
-    }
-    return { platform, config: { ...again.config, ...(config.rss === false ? { rss: false } : {}) } };
+  const again = link ? boardFromUrl(link) : null;
+  if (link && PLATFORMS[platform].boardUrl) {
+    const same =
+      again &&
+      again.platform === platform &&
+      Object.entries(again.config).every(([k, v]) => String(config[k] ?? "") === String(v));
+    if (!same) throw new Error("게시판 설정이 올바르지 않아요");
+    return { platform, config: { ...config, ...again.config } };
   }
   return { platform, config };
 }

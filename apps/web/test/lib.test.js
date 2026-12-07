@@ -223,3 +223,20 @@ test("Supabase 모드에서는 service role key 로 저장소를 만들고 runCr
   assert.equal(r.connected, true);
   assert.equal(r.newPosts, 1);
 });
+
+test("새 게시판 시스템(egov·seoul·usm·xboard)도 게시판 주소를 보여 주고 설정을 확인한다", () => {
+  const cases = [
+    ["egov", { host: "https://guji.dge.ms.kr", site: "gujim", mi: "10049144", bbsId: "10049144" },
+      "https://guji.dge.ms.kr/gujim/na/ntt/selectNttList.do?mi=10049144&bbsId=10049144"],
+    ["seoul", { host: "https://example.sen.es.kr", menuNo: "71345" }, "https://example.sen.es.kr/71345/subMenu.do"],
+    ["usm", { host: "https://school.use.go.kr", site: "abc-m", menu: "M010302" }, "https://school.use.go.kr/abc-m/M010302/"],
+    ["xboard", { host: "http://example.gen.hs.kr", path: "/xboard/board.php", tbnum: "7" },
+      "http://example.gen.hs.kr/xboard/board.php?tbnum=7"],
+  ];
+  for (const [platform, config, url] of cases) {
+    assert.equal(boardLink(platform, config), url, platform);
+    assert.deepEqual(validateBoardChoice(platform, { ...config, loginRequired: true }).config, { ...config, loginRequired: true }, platform);
+  }
+  // 다른 학교 주소로 바꿔치기한 설정은 막는다
+  assert.throws(() => validateBoardChoice("egov", { host: "javascript:alert(1)", site: "a", mi: "1", bbsId: "1" }), /올바르지 않아요/);
+});
