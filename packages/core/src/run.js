@@ -9,13 +9,14 @@ import { crawlBoard } from "./crawl-board.js";
 import { pickDueBoards } from "./select.js";
 import { notifyNewPosts } from "./push.js";
 import { mapLimit, errorText } from "./util.js";
-import { pruneCrawlLogs, isMaintenanceHour } from "./maintenance.js";
+import { pruneCrawlLogs, pruneStaleDevices, isMaintenanceHour } from "./maintenance.js";
 
 export const RUN_DEFAULTS = {
   limit: 10, // 한 번에 수집할 최대 게시판 수 (서버 함수 실행 시간 제한 안에 끝나도록)
   concurrency: 3, // 동시에 읽는 게시판 수
   statuses: ["active"], // 이 상태의 학교만 수집 (운영 시작 전 draft, 중지 paused 는 제외)
   retryAlertHours: 24, // 발송이 실패해 남은 알림(push_pending)을 이 시간 안에 처음 본 글이면 다음 수집 때 다시 보냄
+  keepDeviceDays: 180, // 이 날수 동안 앱을 열지 않은 기기 삭제(개인정보 처리방침 6개월). 0 이면 안 지움
   keepLogDays: 30, // 수집 기록 보관 날수. 한국 시간 새벽 4시대에 이보다 오래된 기록을 지움 (0 이면 안 지움)
 };
 
@@ -30,6 +31,7 @@ export const RUN_DEFAULTS = {
  * @param {string[]} [args.statuses]
  * @param {object} [args.crawlOptions] crawlBoard 의 options (recentDays 등)
  * @param {number} [args.keepLogDays]
+ * @param {number} [args.keepDeviceDays]
  * @param {number} [args.retryAlertHours] 0 이면 못 보낸 알림을 다시 보내지 않음
  * @param {(msg:string) => void} [args.log]
  */
@@ -43,6 +45,7 @@ export async function runCrawl({
   statuses = RUN_DEFAULTS.statuses,
   crawlOptions = {},
   keepLogDays = RUN_DEFAULTS.keepLogDays,
+  keepDeviceDays = RUN_DEFAULTS.keepDeviceDays,
   retryAlertHours = RUN_DEFAULTS.retryAlertHours,
   log = () => {},
 } = {}) {
@@ -100,6 +103,16 @@ export async function runCrawl({
     }
   }
 
+  let prunedDevices = 0;
+  if (keepDeviceDays > 0 && isMaintenanceHour(startedAt)) {
+    try {
+      prunedDevices = await pruneStaleDevices({ store, now, keepDays: keepDeviceDays });
+      if (prunedDevices) log(`오래 쓰지 않은 기기 ${prunedDevices}대 정리`);
+    } catch (err) {
+      log(`기기 정리 오류 - ${errorText(err)}`);
+    }
+  }
+
   const crawled = results.filter((r) => !r.skipped);
   return {
     startedAt: startedAt.toISOString(),
@@ -113,6 +126,7 @@ export async function runCrawl({
     retriedAlerts: retried.length,
     notify,
     prunedLogs,
+    prunedDevices,
     boards: results.map((r) => ({
       boardId: r.boardId,
       ok: r.skipped ? null : r.ok,

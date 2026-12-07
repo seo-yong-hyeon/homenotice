@@ -59,6 +59,7 @@ export async function GET(req) {
 | `crawlOptions` | | `recentDays`(3), `maxDetailsPerRun`(30), `detailDelayMs`(0), `maxAlertsPerRun`(10), `maxUndatedAlerts`(3) |
 | `retryAlertHours` | 24 | 못 보낸 알림을 다시 보내는 기한(시간). 0 이면 안 함 |
 | `keepLogDays` | 30 | 한국 시간 새벽 4시대에 이보다 오래된 `crawl_logs` 를 지움. 0 이면 안 지움 |
+| `keepDeviceDays` | 180 | 한국 시간 새벽 4시대에 이 날수 동안 앱을 열지 않은 기기(구독 포함)를 지움(개인정보 처리방침 6개월). 0 이면 안 지움 |
 | `log` | 없음 | 진행 상황 한 줄씩 |
 
 ## 운영자 화면용 함수

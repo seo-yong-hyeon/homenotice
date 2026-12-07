@@ -16,6 +16,7 @@
 //   listPendingAlerts(since)              since 이후 처음 본 글 중 아직 못 보낸 알림(push_pending) [{ id, schoolId, schoolName, title, url }]. 운영 중 학교만
 //   countSubscribers(schoolId)           { total, parent, student } 구독 기기 수 (역할을 안 고른 기기는 total 에만)
 //   deleteCrawlLogsBefore(at)             at 보다 오래된 수집 기록 삭제, 지운 개수
+//   deleteDevicesSeenBefore(at)           at 이후 앱을 열지 않은 기기 삭제(구독도), 지운 개수
 
 import { boardFromRow, boardPatchToRow, postToRow } from "./mapping.js";
 
@@ -167,6 +168,14 @@ export function createMemoryStore(seed = {}) {
       const before = data.crawl_logs.length;
       data.crawl_logs = data.crawl_logs.filter((l) => l.started_at >= cutoff);
       return before - data.crawl_logs.length;
+    },
+
+    async deleteDevicesSeenBefore(at) {
+      const cutoff = iso(at);
+      const gone = new Set(data.devices.filter((d) => (iso(d.last_seen_at) ?? "") < cutoff).map((d) => d.id));
+      data.devices = data.devices.filter((d) => !gone.has(d.id));
+      data.subscriptions = data.subscriptions.filter((s) => !gone.has(s.device_id));
+      return gone.size;
     },
 
     async markNotified(postIds, at) {

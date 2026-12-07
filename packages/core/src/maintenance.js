@@ -13,6 +13,16 @@ export async function pruneCrawlLogs({ store, now = () => new Date(), keepDays =
   return store.deleteCrawlLogsBefore(new Date(now().getTime() - keepDays * DAY_MS));
 }
 
+/**
+ * keepDays 일 동안 앱을 한 번도 열지 않은 기기(devices.last_seen_at)를 지운다. 구독도 함께 지워진다.
+ * 개인정보 처리방침의 "6개월 동안 앱을 열지 않은 기기 정보 자동 삭제" 약속. 앱은 켤 때마다 등록해 last_seen_at 을 새로 한다.
+ * @returns {Promise<number>} 지운 기기 수
+ */
+export async function pruneStaleDevices({ store, now = () => new Date(), keepDays = 180 }) {
+  if (!(keepDays > 0)) throw new Error("keepDays 는 1 이상이어야 해요");
+  return store.deleteDevicesSeenBefore(new Date(now().getTime() - keepDays * DAY_MS));
+}
+
 /** 한국 시간 새벽 4시대인가 (하루 한 번만 하면 되는 정리 작업을 이때 한다. 10분 간격 cron 이면 이 시간에 여러 번 돌지만 두 번째부터는 지울 게 없음) */
 export function isMaintenanceHour(date, hour = 4) {
   const kst = new Date(date.getTime() + 9 * 60 * 60 * 1000);

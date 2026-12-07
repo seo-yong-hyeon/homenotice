@@ -165,6 +165,14 @@ export function createSupabaseStore({ url, serviceRoleKey, client } = {}) {
       return res.count ?? 0;
     },
 
+    async deleteDevicesSeenBefore(at) {
+      const iso = at instanceof Date ? at.toISOString() : at;
+      // 구독(subscriptions)은 on delete cascade 로 함께 지워진다
+      const res = await db.from("devices").delete({ count: "exact" }).lt("last_seen_at", iso);
+      check(res, "오래된 기기 정리");
+      return res.count ?? 0;
+    },
+
     async markNotified(postIds, at) {
       const iso = at instanceof Date ? at.toISOString() : at;
       for (const part of chunk(postIds, IN_CHUNK)) check(await db.from("posts").update({ notified_at: iso, push_pending: false }).in("id", part), "알림 기록");

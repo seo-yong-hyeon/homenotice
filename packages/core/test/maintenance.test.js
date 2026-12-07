@@ -74,3 +74,20 @@ test("학교별 구독 기기 수(역할별)", async () => {
     { schoolId: "s3", total: 0, parent: 0, student: 0 },
   ]);
 });
+
+test("180일 동안 앱을 열지 않은 기기와 그 구독만 지운다", async () => {
+  const { pruneStaleDevices } = await import("../src/maintenance.js");
+  const store = createMemoryStore({
+    schools: [{ id: "s1", name: "학교" }],
+    devices: [
+      { id: "old", push_token: "ExponentPushToken[old]", last_seen_at: "2026-05-01T00:00:00.000Z" },
+      { id: "new", push_token: "ExponentPushToken[new]", last_seen_at: "2026-11-30T00:00:00.000Z" },
+    ],
+    subscriptions: [{ device_id: "old", school_id: "s1" }, { device_id: "new", school_id: "s1" }],
+  });
+  const n = await pruneStaleDevices({ store, now: () => new Date("2026-12-07T00:00:00Z") });
+  assert.equal(n, 1);
+  assert.deepEqual(store.data.devices.map((d) => d.push_token), ["ExponentPushToken[new]"]);
+  assert.deepEqual(store.data.subscriptions.map((s) => s.device_id), ["new"]);
+  await assert.rejects(() => pruneStaleDevices({ store, keepDays: 0 }), /keepDays/);
+});
