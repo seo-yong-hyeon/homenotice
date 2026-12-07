@@ -192,3 +192,34 @@ test("게시판 진단: 단계별 결과와 막힌 곳 요약 (가짜 네트워�
   assert.match(broken.steps[0].message, /주소를 찾을 수 없어요/);
   assert.equal(broken.steps.length, 2, "글을 못 읽으면 상세 단계는 건너뜀");
 });
+
+// ── 수집 서버(크론) 연결 ──
+import { runScheduledCrawl } from "../lib/crawl.js";
+
+test("개발용 모드에서는 수집하지 않고 안내만 돌려준다", async () => {
+  let loaded = false;
+  const r = await runScheduledCrawl({ mode: () => "dev", loadCore: async () => { loaded = true; } });
+  assert.equal(r.connected, false);
+  assert.equal(loaded, false);
+});
+
+test("Supabase 모드에서는 service role key 로 저장소를 만들고 runCrawl 을 부른다", async () => {
+  const calls = {};
+  const core = {
+    createSupabaseStore: (opts) => { calls.store = opts; return { kind: "store" }; },
+    createExpoPush: (opts) => { calls.push = opts; return { kind: "push" }; },
+    runCrawl: async (opts) => { calls.run = opts; return { picked: 2, newPosts: 1 }; },
+  };
+  const r = await runScheduledCrawl({
+    mode: () => "supabase",
+    config: () => ({ url: "https://x.supabase.co", anonKey: "anon", serviceKey: "service" }),
+    loadCore: async () => core,
+    log: () => {},
+  });
+  assert.deepEqual(calls.store, { url: "https://x.supabase.co", serviceRoleKey: "service" });
+  assert.equal(calls.run.store.kind, "store");
+  assert.equal(calls.run.push.kind, "push");
+  assert.equal(calls.run.limit, 10);
+  assert.equal(r.connected, true);
+  assert.equal(r.newPosts, 1);
+});
