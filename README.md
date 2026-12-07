@@ -9,10 +9,10 @@
 homenotice/
 ├─ packages/core      수집·저장·알림 핵심 로직 (runCrawl) — 사용법은 packages/core/README.md
 ├─ packages/scraper   게시판 읽기 모듈 (nuri·egov·seoul·usm·xboard)
-├─ supabase/          데이터베이스 설계 (001_init.sql)
+├─ supabase/          데이터베이스 설계 (001_init.sql, 002_push_pending.sql)
 ├─ scripts/try.mjs    실제 홈페이지를 읽어 보는 시험 도구
-├─ apps/web           (예정) 운영자 화면 + 수집 서버 API + 개인정보 처리방침 — Next.js, 버셀 서울(icn1)
-└─ apps/mobile        (예정) 학부모·학생 앱 — Expo
+├─ apps/web           운영자 화면 + 수집 서버(/api/cron/crawl) + 기기 등록(/api/devices) + 개인정보 처리방침 — Next.js, 버셀 서울(icn1)
+└─ apps/mobile        학부모·학생 앱 — Expo (독립 설치: cd apps/mobile → npm install)
 ```
 
 원칙: **학교마다 다른 처리는 전부 서버에서.** 앱은 목록·상세·알림만 담당하므로 학교/지역이 늘어나도 앱을 다시 배포하지 않는다.
@@ -60,4 +60,16 @@ npm install
 npm test
 npm run try -- seyeon.gwe.ms.kr
 npm run try -- "http://dslove.cnees.kr/boardCnts/list.do?boardID=213406&m=0201&s=dslove"
+```
+
+운영자 웹 (환경변수가 없으면 개발용 모드: 로그인 없이 열리고 데이터는 `apps/web/.dev-data/` 에 저장)
+
+```powershell
+npm run dev -w @homenotice/web
+```
+
+학부모·학생 앱 (환경변수가 없으면 가짜 데이터로 동작)
+
+```powershell
+cd apps/mobile; npm install; npm run web
 ```

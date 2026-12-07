@@ -126,26 +126,35 @@
 - [C] 상세 화면 "가족에게 보내기" — 휴대폰 공유 창(카카오톡·문자 등)으로 "[학교] 제목 + 홈페이지 원문 주소" 를 보낸다(웹 미리보기는 주소 복사). 앱을 안 깐 배우자·조부모에게도 전달하기 쉽게. 보내는 것은 공개된 학교 홈페이지 주소뿐. `apps/mobile/src/app/post/[id].tsx` 의 `sharePost`
 - [C] 학교 고르기 화면 위쪽 "고른 학교" 꼬리표 줄 — 검색어로 목록이 좁혀져도 이미 고른 학교가 계속 보이고, 꼬리표를 누르면 뺀다. 형제자매 학교를 여러 개 고를 때 헷갈리지 않게. `apps/mobile/src/components/school-picker.tsx`
 
-## 아침에 합치기 (사용자와 함께)
-- [ ] 각 브랜치 검토 후 `main` 에 병합, `npm install` 로 package-lock 정리
-- [ ] 트랙 B 의 수집 로직을 트랙 D 웹에 `/api/cron/crawl` 로 연결
-- [ ] 트랙 C 앱의 가짜 데이터를 Supabase 로 교체
+## 합치기 (2026-12-07, 브랜치 `feat/integrate`)
+- [x] 네 브랜치(claude/core-crawler·scraper-egov·admin-web·mobile-app)를 `feat/integrate` 에 병합, `npm install` 로 package-lock 정리
+  - 루트 workspaces 는 `packages/*` 와 `apps/web` 만(앱은 독립 설치 — 트랙 C 메모대로)
+  - core 의 supabase-js 를 웹과 같은 2.120.0 으로 맞춤
+- [x] 수집 로직을 운영자 웹 `/api/cron/crawl` 에 연결 (`apps/web/lib/crawl.js`, Supabase 모드에서만 수집·알림)
+- [x] 운영자 웹이 새 게시판 시스템(egov·seoul·usm·xboard)의 게시판 주소를 보여 주고 설정을 확인 (`apps/web/lib/boards.js`)
+- [x] 앱 기기 등록 API `POST/DELETE /api/devices` (`apps/web/lib/devices.js`)
+- [x] 앱: `EXPO_PUBLIC_SUPABASE_URL/ANON_KEY` 가 있으면 Supabase 실제 데이터(`src/data/supabase.ts`), `EXPO_PUBLIC_API_URL` 로 기기 등록
+- [x] 6개월(180일) 동안 앱을 열지 않은 기기 자동 삭제 (core `pruneStaleDevices`, 개인정보 처리방침 약속)
+- [x] 고친 버그: 첫 화면이 이동 페이지인 학교(대구 구지중 등)에서 게시판 찾기가 실패하던 문제(`const` 재할당) — 웹 빌드에서 발견
+- 확인한 것: 전체 테스트 137개 통과, 운영자 웹 빌드 성공, 앱 typecheck·lint 통과, `/api/devices`·`/api/cron/crawl` 을 개발용 모드 서버로 직접 호출
+- 확인 못 한 것: 실제 Supabase 연결(로그인·저장·수집·앱 목록), 실제 휴대폰 푸시 — Supabase·Expo 계정이 생긴 뒤
+- [ ] `main` 에 병합 (사용자 결정)
 
 ## 사용자 확인 필요
-- [A] 트랙 A 는 지시대로 `claude/scraper-egov-795a1f` 브랜치에 커밋(ROADMAP 의 feat/scraper-egov 이름과 다름)
-- [A] 광주 새 누리집 일부 학교(광덕고·고실초·각화초)는 가정통신문 메뉴가 로그인 회원 전용 → 학교에 공개 요청 필요
-- [A] 서울 역삼중·가재울고 등 일부 학교의 가정통신문 게시판이 회원 전용
-- [A] 미지원: 사립·자체 홈페이지(서울 경복초·계성초 등), 광주 일부 서버(HTTP 헤더 오류 HPE_INVALID_HEADER_TOKEN)
-- [A] PC 잠자기 방지 요청이 자동 승인에서 거절됨(작업은 계속함)
-- 새 Supabase 프로젝트 만들기 (지역: Northeast Asia - Seoul) → `001_init.sql` 실행
-  → 이어서 `002_push_pending.sql` 도 실행 (트랙 B 의 "못 보낸 알림 다시 보내기"용. 안 하면 수집 때 글 저장이 실패함)
-- NEIS API 키를 `apps/web/.env.local` 에 넣기
-- Expo 계정, 앱 이름·아이콘, 구글/애플 개발자 등록
-- 버셀 프로젝트 연결과 배포 (Root Directory: `apps/web`, 환경변수는 `apps/web/.env.example` 참고)
-- 버셀 크론 10분 주기는 **유료(Pro) 요금제**에서만 된다(무료는 하루 1번). 무료로 하려면 외부 크론(예: GitHub Actions 예약 실행)이 `/api/cron/crawl` 을 부르게 해야 함 → 어느 쪽으로 할지 결정 필요
-- Supabase 에서 운영자 계정 1개 만들기(Authentication → Users → Add user), 회원가입 끄기(Allow new users to sign up 해제). `ADMIN_EMAILS` 에 그 이메일 넣기
-- 개인정보 처리방침(`/privacy`)의 빈칸 채우기: 운영자 이름, 문의 이메일, 시행일, 미사용 기기 삭제 기간(지금 6개월로 적음 → 트랙 B 에 자동 삭제 구현 필요)
-  - (트랙 C) 앱 이름은 임시로 "가정통신문 알림", 패키지 이름은 임시로 `kr.homenotice.app` (`apps/mobile/app.json`). 정해지면 바꾸기
-  - (트랙 C) Expo 계정에서 프로젝트를 만들면 생기는 EAS 프로젝트 ID 를 `app.json` 의 `extra.eas.projectId` 에 넣어야 푸시 토큰을 받을 수 있음
-  - (트랙 C) 앱 아이콘·시작 화면 그림은 Expo 기본 그림 그대로임
-- 버셀 프로젝트 연결과 배포
+### 계정·키 (순서대로)
+1. 새 Supabase 프로젝트 만들기 (지역: Northeast Asia - Seoul) → SQL Editor 에서 `001_init.sql`, 이어서 `002_push_pending.sql` 실행 (002 를 안 하면 수집 때 글 저장이 실패함)
+2. Supabase 에서 운영자 계정 1개 만들기(Authentication → Users → Add user), 회원가입 끄기(Allow new users to sign up 해제). `ADMIN_EMAILS` 에 그 이메일 넣기
+3. `apps/web/.env.local` 에 NEIS_API_KEY, Supabase 주소·키, CRON_SECRET 넣기 (`apps/web/.env.example` 참고)
+4. 버셀 프로젝트 연결과 배포 (Root Directory: `apps/web`, 같은 환경변수)
+5. Expo 계정 → 프로젝트 만들기 → EAS 프로젝트 ID 를 `apps/mobile/app.json` 의 `extra.eas.projectId` 에 (없으면 푸시 토큰을 못 받음)
+6. `apps/mobile/.env` 에 EXPO_PUBLIC_API_URL(버셀 주소), EXPO_PUBLIC_SUPABASE_URL, EXPO_PUBLIC_SUPABASE_ANON_KEY, EXPO_PUBLIC_PRIVACY_URL(버셀 주소/privacy)
+7. 구글/애플 개발자 등록 (스토어 출시 때)
+
+### 결정할 것
+- 10분 자동 수집 방법: 버셀 크론 10분 주기는 **유료(Pro)** 에서만 됨(무료는 하루 1번). 무료로 하려면 GitHub Actions 예약 실행 등 외부 크론이 `/api/cron/crawl` 을 부르게 해야 함
+- 앱 이름(임시 "가정통신문 알림"), 패키지 이름(임시 `kr.homenotice.app`), 앱 아이콘·시작 화면 그림(지금은 Expo 기본 그림)
+- 개인정보 처리방침(`/privacy`)의 빈칸: 운영자 이름, 문의 이메일, 시행일 (미사용 기기 6개월 삭제는 이제 구현됨)
+
+### 참고 (학교 쪽 사정)
+- 광주 새 누리집 일부 학교(광덕고·고실초·각화초), 서울 역삼중·가재울고 등은 가정통신문 게시판이 회원 전용 → 학교에 공개 요청 필요
+- 미지원: 사립·자체 홈페이지(서울 경복초·계성초 등), 광주 일부 서버(HTTP 헤더 오류 HPE_INVALID_HEADER_TOKEN)
