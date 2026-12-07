@@ -82,7 +82,7 @@ export function boardFromUrl(url) {
 export async function detect(homepage) {
   const session = createSession();
   const start = normalizeHomepage(homepage);
-  const page = await openHomepage(session, start);
+  let page = await openHomepage(session, start);
   // 누리집은 / 가 짧은 이동 페이지이고 실제 첫 화면은 /main.do
   // 한 서버에 여러 학교가 있는 곳(school.use.go.kr/학교 등)은 서버 맨 앞이 아니라 학교 폴더 안의 main.do 를 본다
   if (!Object.values(PLATFORMS).some((p) => p.matches(page.text))) {
