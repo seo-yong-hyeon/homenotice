@@ -25,6 +25,16 @@ export default function Settings() {
   const fs = useFontScale();
   const { prefs, update, reset } = usePrefs();
   const push = usePushStatus();
+  // 알림 연결 상태: 휴대폰에서만 보여 준다(웹 미리보기는 알림을 받을 수 없음).
+  const pushNote = !prefs.notificationsEnabled
+    ? null
+    : push === null
+      ? Platform.OS === 'web'
+        ? null
+        : '알림 연결을 확인하는 중입니다…'
+      : push.ok
+        ? '알림이 연결되었습니다. 새 가정통신문이 올라오면 알려 드려요.'
+        : push.message;
   const [schools, setSchools] = useState<School[]>([]);
 
   useEffect(() => {
@@ -69,7 +79,7 @@ export default function Settings() {
         <Row
           icon={Icons.bell}
           label="새 통신문 알림 받기"
-          last={!(prefs.notificationsEnabled && push && !push.ok)}
+          last={!pushNote}
           right={
             <Switch
               value={prefs.notificationsEnabled}
@@ -82,11 +92,11 @@ export default function Settings() {
             />
           }
         />
-        {prefs.notificationsEnabled && push && !push.ok ? (
+        {pushNote ? (
           <View style={[styles.notice, { backgroundColor: c.surfaceMuted }]}>
             <Icon name={Icons.info} size={20} color={c.textSecondary} />
             <AppText variant="caption" muted style={{ flex: 1 }}>
-              {push.message}
+              {pushNote}
             </AppText>
           </View>
         ) : null}

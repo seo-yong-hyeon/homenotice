@@ -16,8 +16,8 @@ export type DeviceRegistration = {
  * 운영자 웹(apps/web)의 서버 API 를 거친다.
  */
 export interface DeviceApi {
-  /** 토큰·역할·구독 학교가 바뀔 때마다 호출. 같은 토큰이면 덮어쓴다. */
-  register(info: DeviceRegistration): Promise<void>;
+  /** 토큰·역할·구독 학교가 바뀔 때마다 호출. 같은 토큰이면 덮어쓴다. 실패하면 이유를 돌려준다. */
+  register(info: DeviceRegistration): Promise<{ ok: true } | { ok: false; message: string }>;
   /** 알림을 끄면 호출. 서버에서 이 토큰을 지운다. */
   unregister(pushToken: string): Promise<void>;
 }
@@ -31,7 +31,10 @@ async function send(method: 'POST' | 'DELETE', body: object): Promise<void> {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   });
-  if (!res.ok) throw new Error(`기기 등록 서버 응답 ${res.status}`);
+  if (!res.ok) {
+    const j = await res.json().catch(() => null);
+    throw new Error(j?.error || `서버 응답 ${res.status}`);
+  }
 }
 
 /**
@@ -48,12 +51,14 @@ export const deviceApi: DeviceApi = {
           ...info,
           pushToken: `${info.pushToken.slice(0, 22)}…`,
         });
-      return;
+      return { ok: false, message: '앱에 서버 주소가 없습니다(EXPO_PUBLIC_API_URL).' };
     }
     try {
       await send('POST', info);
+      return { ok: true };
     } catch (e) {
       if (__DEV__) console.warn('[기기 등록 실패]', e);
+      return { ok: false, message: e instanceof Error ? e.message : String(e) };
     }
   },
   async unregister(pushToken) {

@@ -6,7 +6,7 @@ import { Platform } from 'react-native';
 
 /**
  * 푸시 알림 권한 요청과 Expo 푸시 토큰 받기.
- * 받은 토큰은 deviceApi.register() 로 서버에 보낸다(서버 쪽은 아직 TODO).
+ * 받은 토큰은 deviceApi.register() 로 서버(apps/web 의 /api/devices)에 보낸다.
  */
 
 export type PushResult =
@@ -27,6 +27,24 @@ export function configureForegroundNotifications() {
       shouldPlaySound: true,
       shouldSetBadge: false,
     }),
+  });
+}
+
+const TOKEN_TIMEOUT_MS = 20000;
+
+function withTimeout<T>(p: Promise<T>, ms: number, message: string): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error(message)), ms);
+    p.then(
+      (v) => {
+        clearTimeout(t);
+        resolve(v);
+      },
+      (e) => {
+        clearTimeout(t);
+        reject(e);
+      },
+    );
   });
 }
 
@@ -81,7 +99,12 @@ export async function registerForPushAsync(): Promise<PushResult> {
       };
     }
 
-    const { data } = await Notifications.getExpoPushTokenAsync({ projectId });
+    // 구글(FCM)·Expo 연결이 막히면 끝없이 기다릴 수 있어서 시간 제한을 둔다.
+    const { data } = await withTimeout(
+      Notifications.getExpoPushTokenAsync({ projectId }),
+      TOKEN_TIMEOUT_MS,
+      '알림 주소(토큰)를 받지 못했습니다. 인터넷 연결을 확인하고 앱을 다시 열어 주세요.',
+    );
     return { ok: true, token: data };
   } catch (e) {
     return { ok: false, reason: 'error', message: `알림 등록 중 문제가 생겼습니다: ${String(e)}` };

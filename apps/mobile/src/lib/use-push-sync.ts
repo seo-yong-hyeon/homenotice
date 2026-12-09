@@ -37,15 +37,23 @@ export function usePushSync(): PushResult | null {
       }
       const r = await registerForPushAsync();
       if (!alive) return;
-      setResult(r);
-      if (r.ok && Platform.OS !== 'web') {
-        await deviceApi.register({
-          pushToken: r.token,
-          platform: Platform.OS === 'ios' ? 'ios' : 'android',
-          role: prefs.role,
-          schoolIds: prefs.schoolIds,
-        });
+      if (!r.ok || Platform.OS === 'web') {
+        setResult(r);
+        return;
       }
+      const saved = await deviceApi.register({
+        pushToken: r.token,
+        platform: Platform.OS === 'ios' ? 'ios' : 'android',
+        role: prefs.role,
+        schoolIds: prefs.schoolIds,
+      });
+      if (!alive) return;
+      // 서버 등록까지 끝나야 '연결됨'. 실패하면 이유를 설정 화면에 보여 준다(다음에 앱을 켤 때 다시 시도).
+      setResult(
+        saved.ok
+          ? r
+          : { ok: false, reason: 'error', message: `서버에 이 휴대폰을 등록하지 못했습니다: ${saved.message}` },
+      );
     })();
     return () => {
       alive = false;
