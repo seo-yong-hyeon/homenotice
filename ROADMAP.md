@@ -138,17 +138,17 @@
 - [x] 고친 버그: 첫 화면이 이동 페이지인 학교(대구 구지중 등)에서 게시판 찾기가 실패하던 문제(`const` 재할당) — 웹 빌드에서 발견
 - 확인한 것: 전체 테스트 137개 통과, 운영자 웹 빌드 성공, 앱 typecheck·lint 통과, `/api/devices`·`/api/cron/crawl` 을 개발용 모드 서버로 직접 호출
 - 확인 못 한 것: 실제 Supabase 연결(로그인·저장·수집·앱 목록), 실제 휴대폰 푸시 — Supabase·Expo 계정이 생긴 뒤
-- [x] 10분 자동 수집 알람: Supabase Cron 으로 결정(무료). `supabase/migrations/003_cron.sql` — 5분마다 `/api/cron/crawl` 호출(게시판별 10분 간격은 core 가 지킴)
+- [x] 10분 자동 수집 알람: Supabase Cron 으로 결정(무료). `supabase/migrations/004_cron.sql` — 5분마다 `/api/cron/crawl` 호출(게시판별 10분 간격은 core 가 지킴)
   - 확인 못 한 것: 이 PC 에 PostgreSQL 이 없어 SQL 을 실제로 돌려 보지 못함 → Supabase 에서 실행 후 `cron.job_run_details` 로 확인
 - [x] `main` 에 병합 (2026-12-07, 사용자 승인. 원격 저장소 push 는 아직)
 
 ## 사용자 확인 필요
 ### 계정·키 (순서대로)
-1. 새 Supabase 프로젝트 만들기 (무료, 지역: Northeast Asia - Seoul) → SQL Editor 에서 `001_init.sql`, 이어서 `002_push_pending.sql` 실행 (002 를 안 하면 수집 때 글 저장이 실패함). `003_cron.sql` 은 5번에서
+1. 새 Supabase 프로젝트 만들기 (무료, 지역: Northeast Asia - Seoul) → SQL Editor 에서 `001_init.sql`, 이어서 `002_push_pending.sql`, `003_grants.sql` 실행 (002 를 안 하면 수집 때 글 저장이 실패, 003 을 안 하면 permission denied). `004_cron.sql` 은 5번에서
 2. Supabase 에서 운영자 계정 1개 만들기(Authentication → Users → Add user), 회원가입 끄기(Allow new users to sign up 해제). `ADMIN_EMAILS` 에 그 이메일 넣기
 3. `apps/web/.env.local` 에 NEIS_API_KEY, Supabase 주소·키, CRON_SECRET 넣기 (`apps/web/.env.example` 참고)
 4. 버셀 프로젝트 연결과 배포 (무료 Hobby 요금제, Root Directory: `apps/web`, 같은 환경변수). 버셀 크론은 쓰지 않음
-5. 자동 수집 알람 켜기: Supabase SQL Editor 에서 버셀 주소와 CRON_SECRET 을 Vault 에 넣고(방법은 `003_cron.sql` 맨 위) `003_cron.sql` 실행
+5. 자동 수집 알람 켜기: Supabase SQL Editor 에서 버셀 주소와 CRON_SECRET 을 Vault 에 넣고(방법은 `004_cron.sql` 맨 위) `004_cron.sql` 실행
 6. Expo 계정 → 프로젝트 만들기 → EAS 프로젝트 ID 를 `apps/mobile/app.json` 의 `extra.eas.projectId` 에 (없으면 푸시 토큰을 못 받음)
 7. `apps/mobile/.env` 에 EXPO_PUBLIC_API_URL(버셀 주소), EXPO_PUBLIC_SUPABASE_URL, EXPO_PUBLIC_SUPABASE_ANON_KEY, EXPO_PUBLIC_PRIVACY_URL(버셀 주소/privacy)
 8. 구글/애플 개발자 등록 (스토어 출시 때)

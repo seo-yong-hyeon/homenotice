@@ -36,7 +36,7 @@ export default async function LogsPage({ searchParams }) {
         {school && <Link href={onlyFailed ? "/admin/logs?failed=1" : "/admin/logs"} className="btn btn-sm btn-ghost">학교 거르기 해제 ✕</Link>}
       </nav>
       {logs.length === 0 ? (
-        <div className="card"><p className="muted" style={{ margin: 0 }}>기록이 없어요. 수집은 Supabase 의 자동 수집 알람(003_cron.sql)을 켜면 시작돼요.</p></div>
+        <div className="card"><p className="muted" style={{ margin: 0 }}>기록이 없어요. 수집은 Supabase 의 자동 수집 알람(004_cron.sql)을 켜면 시작돼요.</p></div>
       ) : (
         <div className="table-wrap">
           <table className="stack-sm">
