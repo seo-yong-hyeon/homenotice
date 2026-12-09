@@ -37,3 +37,19 @@ export function formatLongDate(value: string): string {
 export function isRecent(firstSeenAt: string, now = new Date()): boolean {
   return now.getTime() - new Date(firstSeenAt).getTime() < NEW_POST_DAYS * 86_400_000;
 }
+
+/**
+ * "새 글" 표시 기준 (서버 알림 규칙과 같게):
+ * 서버가 처음 본 지 3일 이내이고, 홈페이지 작성일도 오늘 포함 3일 이내인 글.
+ * 학교를 처음 등록할 때 한꺼번에 저장된 옛 글(예: 9월 글)은 새 글로 보이지 않는다.
+ * 작성일을 모르는 글은 처음 본 시각만 본다.
+ */
+export function isNewPost(
+  post: { first_seen_at: string; posted_at: string | null },
+  now = new Date(),
+): boolean {
+  if (!isRecent(post.first_seen_at, now)) return false;
+  if (!post.posted_at) return true;
+  const diffDays = Math.round((startOfDay(now) - startOfDay(parse(post.posted_at))) / 86_400_000);
+  return diffDays < NEW_POST_DAYS;
+}

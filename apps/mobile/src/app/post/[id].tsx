@@ -16,7 +16,7 @@ import {
   Tag,
 } from '@/components/ui';
 import { repo, type Attachment, type PostWithSchool } from '@/data';
-import { formatLongDate, isRecent } from '@/lib/date';
+import { formatLongDate, isNewPost } from '@/lib/date';
 import { fileKind } from '@/lib/file-kind';
 import { useReadState } from '@/store/read';
 import { MaxContentWidth, MinTouch, Space, useColors } from '@/theme';
@@ -109,7 +109,7 @@ export default function PostDetail() {
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <View style={styles.metaRow}>
-        {isRecent(post.first_seen_at) && <NewBadge />}
+        {isNewPost(post) && <NewBadge />}
         <AppText variant="caption" style={{ color: c.primary, fontWeight: '700' }}>
           {post.school.name}
         </AppText>

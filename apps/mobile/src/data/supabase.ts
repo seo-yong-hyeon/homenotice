@@ -18,6 +18,16 @@ export function cleanQuery(q: string): string {
   return q.replace(/[,()*"'\\%:.]/g, ' ').replace(/\s+/g, '').slice(0, 30);
 }
 
+/** 제목 앞의 말머리가 꼬리표와 겹치면 뗀다: "[가정통신문] 소풍 안내" + 꼬리표 "가정통신문" → "소풍 안내" */
+export function tidyTitle(title: string, category: string | null): string {
+  if (!category) return title;
+  const prefix = `[${category}]`;
+  const rest = title.startsWith(prefix) ? title.slice(prefix.length).trim() : title;
+  return rest || title;
+}
+
+const tidy = (p: PostWithSchool): PostWithSchool => ({ ...p, title: tidyTitle(p.title, p.category) });
+
 const inList = (ids: (string | number)[]) => `in.(${ids.map((x) => `"${x}"`).join(',')})`;
 
 export function createSupabaseRepository(url: string, anonKey: string): NoticeRepository {
@@ -54,17 +64,18 @@ export function createSupabaseRepository(url: string, anonKey: string): NoticeRe
 
     async listPosts(schoolIds, options) {
       if (!schoolIds.length) return [];
-      return get<PostWithSchool[]>('posts', {
+      const rows = await get<PostWithSchool[]>('posts', {
         select: POST_COLS,
         school_id: inList(schoolIds),
-        order: 'first_seen_at.desc',
+        order: 'first_seen_at.desc,posted_at.desc.nullslast,id.desc',
         limit: String(options?.limit ?? 50),
       });
+      return rows.map(tidy);
     },
 
     async getPost(id) {
       const rows = await get<PostWithSchool[]>('posts', { select: POST_COLS, id: `eq.${id}`, limit: '1' });
-      return rows[0] ?? null;
+      return rows[0] ? tidy(rows[0]) : null;
     },
   };
 }

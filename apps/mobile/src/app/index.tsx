@@ -24,7 +24,7 @@ import {
 } from '@/components/ui';
 import { repo, type PostWithSchool, type School } from '@/data';
 import { loadHomeSnapshot, saveHomeSnapshot } from '@/data/cache';
-import { formatShortDate, isRecent } from '@/lib/date';
+import { formatShortDate, isNewPost } from '@/lib/date';
 import { usePrefs } from '@/store/prefs';
 import { useReadState } from '@/store/read';
 import { MaxContentWidth, MinTouch, Space, useColors, useFontScale } from '@/theme';
@@ -229,7 +229,7 @@ export default function Home() {
         renderItem={({ item }) => (
           <PostCard
             post={item}
-            isNew={isRecent(item.first_seen_at)}
+            isNew={isNewPost(item)}
             read={isRead(item.id)}
             showSchool={schools.length > 1}
             onPress={() =>
