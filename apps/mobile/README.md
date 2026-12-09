@@ -25,6 +25,25 @@ npm run lint         # 코드 규칙 검사
 npm run export:web   # 웹용으로 묶어 보기 (dist/)
 ```
 
+## 휴대폰용 앱 만들기 (EAS Build)
+
+`.env.local` 은 GitHub·Expo 빌드 서버로 올라가지 않는다. 그래서 빌드에 쓸 값은 **Expo 빌드 서버의 환경변수**에 따로 넣어 두었다
+(환경 preview·production). 값이 바뀌면 `eas env:create ... --force` 로 다시 넣고 다시 빌드한다.
+
+| 이름 | 종류 | 내용 |
+|---|---|---|
+| EXPO_PUBLIC_API_URL | 공개 | 운영자 웹 주소(기기 등록) |
+| EXPO_PUBLIC_PRIVACY_URL | 공개 | 개인정보 처리방침 주소 |
+| EXPO_PUBLIC_SUPABASE_URL / _ANON_KEY | 공개 | 가정통신문 읽기 |
+| GOOGLE_SERVICES_JSON | 비밀 파일 | 안드로이드 알림용 Firebase 설정(`app.config.js` 가 읽음) |
+
+알림을 보내는 FCM V1 열쇠는 expo.dev → Credentials → Android → kr.homenotice.app 에 올려 두었다(코드에는 없음).
+
+```powershell
+npx eas-cli@28.2.0 build --platform android --profile preview
+```
+시험용 apk 가 만들어지면 빌드 페이지의 Install QR 로 휴대폰에 설치한다.
+
 ## 화면
 
 | 주소 | 화면 |
