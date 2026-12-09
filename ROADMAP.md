@@ -142,6 +142,15 @@
   - 확인 못 한 것: 이 PC 에 PostgreSQL 이 없어 SQL 을 실제로 돌려 보지 못함 → Supabase 에서 실행 후 `cron.job_run_details` 로 확인
 - [x] `main` 에 병합 (2026-12-07, 사용자 승인. 원격 저장소 push 는 아직)
 
+## 실제 설치 진행 (2026-12-09)
+- [x] Supabase 프로젝트(homenotice, 서울) — 001·002·003 실행, 운영자 계정 1개, 회원가입 끔
+- [x] 운영자 웹 설정(`apps/web/.env.local`) — 나이스 키 동작(검색 30개) 확인
+- [x] 버셀 배포: https://homenotice.vercel.app (Hobby, Root Directory `apps/web`) — 로그인 보호·수집·기기 등록 주소 확인
+- [x] Supabase Cron(004) 켬 — 11:35 에 자동 수집 1회 확인(RSS 20개, 새 글 0)
+- [x] 첫 학교: 세연중학교 등록 → 첫 수집(기존 글 20개 저장, 알림 없음) → 운영 시작
+- [ ] 앱: Expo 계정·EAS 프로젝트 ID, `apps/mobile/.env`(API·Supabase·개인정보 처리방침 주소), 휴대폰에서 확인
+- [ ] 개인정보 처리방침 빈칸(운영자 이름·문의 이메일·시행일)
+
 ## 사용자 확인 필요
 ### 계정·키 (순서대로)
 1. 새 Supabase 프로젝트 만들기 (무료, 지역: Northeast Asia - Seoul) → SQL Editor 에서 `001_init.sql`, 이어서 `002_push_pending.sql`, `003_grants.sql` 실행 (002 를 안 하면 수집 때 글 저장이 실패, 003 을 안 하면 permission denied). `004_cron.sql` 은 5번에서
