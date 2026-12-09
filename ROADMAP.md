@@ -148,9 +148,13 @@
 - [x] 버셀 배포: https://homenotice.vercel.app (Hobby, Root Directory `apps/web`) — 로그인 보호·수집·기기 등록 주소 확인
 - [x] Supabase Cron(004) 켬 — 11:35 에 자동 수집 1회 확인(RSS 20개, 새 글 0)
 - [x] 첫 학교: 세연중학교 등록 → 첫 수집(기존 글 20개 저장, 알림 없음) → 운영 시작
-- [ ] 앱: Expo 계정·EAS 프로젝트 ID, `apps/mobile/.env`(API·Supabase·개인정보 처리방침 주소), 휴대폰에서 확인
+- [x] 앱: Expo 계정·EAS 프로젝트 ID, `apps/mobile/.env`(API·Supabase·개인정보 처리방침 주소), 휴대폰에서 확인 (2026-12-09)
 - [ ] 개인정보 처리방침 빈칸(운영자 이름·문의 이메일·시행일)
-- [ ] 안드로이드 알림: Firebase 프로젝트(패키지 `kr.homenotice.app`) → google-services.json, FCM V1 키를 Expo 에 등록 → 시험용 apk
+- [x] 안드로이드 알림: Firebase 프로젝트(패키지 `kr.homenotice.app`) → google-services.json, FCM V1 키를 Expo 에 등록 → 시험용 apk (2026-12-09)
+  - 시험용 apk 를 운영자 휴대폰에 설치 → 기기 등록(안드로이드·학부모·세연중) → 시험 알림 도착, 누르면 상세로 이동까지 확인.
+  - 배운 것: `.env.local` 은 빌드 서버로 안 올라간다. 앱 공개 값 4개는 EAS 환경변수(preview·production)에 따로 넣어야 한다(`apps/mobile/README.md`).
+  - 설정 화면 알림 칸에 연결 상태(확인 중/연결됨/실패 이유)를 보이게 했다. 실패가 조용히 묻히지 않게.
+- [ ] 실제 새 가정통신문이 올라왔을 때 자동 알림이 오는지(자동 수집 → 알림) 지켜보기
 - [ ] 아이폰(나중에): 애플 개발자 등록(1년 99달러) 후 Expo 도구로 알림 증명서 자동 생성 → TestFlight. 앱·서버 코드는 그대로
 
 ## 사용자 확인 필요
