@@ -17,6 +17,25 @@ const FEATURES = [
   { icon: "🔠", title: "큰 글씨·어두운 화면", body: "글자 크기를 세 단계로 키우고, 밤에는 어두운 화면으로 편하게 봐요." },
 ];
 
+const FLOATS = [
+  { icon: "🔔", text: "새 글이 오면 바로 알림" },
+  { icon: "📎", text: "첨부파일 바로 열기" },
+  { icon: "🏫", text: "학교만 고르면 끝" },
+  { icon: "🔒", text: "가입·로그인 없음" },
+];
+
+const CHANGES = [
+  { icon: "🔔", before: "홈페이지에 매일 들어가 확인", after: "새 글이 올라오면 알림이", body: "궁금할 때마다 찾아 들어가지 않아도, 새 통신문이 생기면 먼저 알려 드려요." },
+  { icon: "🎒", before: "가방 속에서 구겨진 종이 통신문", after: "휴대폰에서 바로, 첨부파일까지", body: "제목·내용·한글(hwp)·PDF 파일을 휴대폰에서 바로 열어 봐요." },
+  { icon: "👨‍👩‍👧", before: "가족에게 내용을 다시 설명", after: "링크 하나로 함께 확인", body: "카카오톡·문자로 원문 주소를 보내면 앱이 없는 가족도 같은 글을 봐요." },
+];
+
+const VOICES = [
+  { icon: "💼", who: "일하는 학부모", tag: "낮에 홈페이지를 볼 틈이 없을 때", text: "신청 마감이 있는 체험학습·방과후 안내를 퇴근 뒤에야 알게 되는 일이 줄어요." },
+  { icon: "🧒", who: "형제자매가 있는 가정", tag: "학교가 서로 다를 때", text: "초등학교와 중학교를 함께 골라 두면 두 학교 소식이 한곳에 모여요." },
+  { icon: "🎓", who: "학생", tag: "스스로 챙기고 싶을 때", text: "부모님께 듣기 전에 내 학교 공지를 먼저 확인할 수 있어요." },
+];
+
 const KEEP = ["알림을 보낼 기기 주소(푸시 토큰)", "고른 학교", "학부모/학생 구분 (고를 때만)"];
 const NEVER = ["이름", "전화번호", "이메일", "학년·반", "위치"];
 
@@ -44,39 +63,76 @@ export default async function Home() {
 
   return (
     <>
-      {/* 첫 화면 */}
+      {/* 첫 화면: 가운데 제목 + 둘레에 떠 있는 기능 이름표 */}
       <section className="lp-hero">
         <div className="lp-blob lp-blob-a" aria-hidden />
         <div className="lp-blob lp-blob-b" aria-hidden />
+        <ul className="lp-floats" aria-hidden>
+          {FLOATS.map((f, i) => (
+            <li key={f.text} className={`lp-float lp-float-${i}`}>
+              <span>{f.icon}</span>
+              {f.text}
+            </li>
+          ))}
+        </ul>
         <div className="lp-wrap lp-hero-in">
-          <div className="lp-hero-text">
-            {latest ? (
-              <p className="lp-news">
-                <span>새 소식</span>
-                {latest.title}
-              </p>
-            ) : null}
-            <h1>
-              학교에서 온 소식,
-              <br />
-              <span className="lp-grad-text">가장 먼저 휴대폰으로</span>
-            </h1>
-            <p className="lp-lead">
-              컴알림은 학교 홈페이지에 새 가정통신문이 올라오면 학부모·학생 휴대폰에 알려 드리는 앱이에요.
-              홈페이지에 들어가 확인할 필요가 없어요.
+          {latest ? (
+            <p className="lp-news">
+              <span>새 소식</span>
+              {latest.title}
             </p>
-            <div className="lp-cta">
-              <a className="lp-btn lp-btn-grad" href={android || "#start"}>안드로이드 앱 받기</a>
-              <a className="lp-btn lp-btn-soft" href="#schools">우리 학교 찾기</a>
-            </div>
-            <ul className="lp-pills" aria-label="특징">
-              <li>가입 없음</li>
-              <li>무료 · 광고 없음</li>
-              <li>{schools.length}개 학교 운영 중</li>
-            </ul>
+          ) : null}
+          <h1>
+            학교에서 온 소식,
+            <br />
+            <span className="lp-grad-text">가장 먼저 휴대폰으로</span>
+          </h1>
+          <p className="lp-lead">
+            새 가정통신문이 올라오면 컴알림이 바로 알려 드려요. 이제 학교 홈페이지에 매일 들어가 보지 않아도 돼요.
+          </p>
+          <div className="lp-cta lp-cta-center">
+            <a className="lp-btn lp-btn-grad" href={android || "#start"}>
+              안드로이드 앱 받기 <span className="lp-arrow" aria-hidden>→</span>
+            </a>
+            <a className="lp-btn lp-btn-soft" href="#schools">우리 학교 찾기</a>
           </div>
+        </div>
+        <PhoneShowcase />
+      </section>
 
-          <NotifyStack />
+      {/* 숫자로 보는 컴알림 */}
+      <section className="lp-trust">
+        <div className="lp-wrap lp-trust-in">
+          <div className="lp-trust-main">
+            <span>지금</span>
+            <b>{schools.length}</b>
+            <span>개 학교의 가정통신문을 지켜보고 있어요</span>
+          </div>
+          <ul className="lp-trust-cards">
+            <li><b>0번</b>가입·로그인</li>
+            <li><b>0원</b>이용료 · 광고 없음</li>
+            <li><b>10분</b>마다 새 글 확인</li>
+          </ul>
+        </div>
+      </section>
+
+      {/* 달라지는 점 */}
+      <section className="lp-sec">
+        <div className="lp-wrap">
+          <header className="lp-head lp-head-center">
+            <span className="lp-kicker">달라지는 점</span>
+            <h2>컴알림을 쓰면 이렇게 바뀌어요</h2>
+          </header>
+          <div className="lp-changes">
+            {CHANGES.map((c) => (
+              <div key={c.after} className="lp-change">
+                <span className="lp-change-icon" aria-hidden>{c.icon}</span>
+                <p className="lp-before">{c.before}</p>
+                <p className="lp-after">{c.after}</p>
+                <p className="lp-change-body">{c.body}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -148,6 +204,18 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* 중간 바로가기 띠 */}
+      <section className="lp-band-wrap">
+        <div className="lp-wrap">
+          <a className="lp-band" href={android || "#start"}>
+            <span>오늘부터 우리 학교 소식을 휴대폰으로 받아 보세요</span>
+            <span className="lp-band-go">
+              시작하기 <span className="lp-arrow" aria-hidden>→</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
       {/* 개인정보 */}
       <section id="privacy" className="lp-sec">
         <div className="lp-wrap">
@@ -201,6 +269,41 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* 이런 분께 좋아요 (실제 후기가 아니라 쓰임새 예시) */}
+      <section id="voices" className="lp-sec">
+        <div className="lp-wrap">
+          <header className="lp-head lp-head-center">
+            <span className="lp-kicker">이런 분께 좋아요</span>
+            <h2>가정마다 쓰는 모습은 달라도</h2>
+            <p>컴알림이 특히 도움이 되는 경우를 모았어요.</p>
+          </header>
+          <div className="lp-voices">
+            {VOICES.map((v) => (
+              <figure key={v.who} className="lp-voice">
+                <span className="lp-voice-mark" aria-hidden>“</span>
+                <blockquote>{v.text}</blockquote>
+                <figcaption>
+                  <span className="lp-voice-avatar" aria-hidden>{v.icon}</span>
+                  <span>
+                    <b>{v.who}</b>
+                    <small>{v.tag}</small>
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
+            <div className="lp-voice lp-voice-ask">
+              <b>써 보신 이야기를 들려주세요</b>
+              <p>좋았던 점, 불편했던 점 모두 다음 업데이트에 반영할게요.</p>
+              {contact ? (
+                <a href={`mailto:${contact}?subject=${encodeURIComponent("[컴알림] 사용 의견")}`}>
+                  의견 보내기 <span className="lp-arrow" aria-hidden>→</span>
+                </a>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 도움말 */}
       <section id="faq" className="lp-sec">
         <div className="lp-wrap">
@@ -245,29 +348,35 @@ export default async function Home() {
   );
 }
 
-/** 알림 카드가 쌓이는 그림 (예시 글) */
-function NotifyStack() {
+/** 휴대폰 잠금 화면에 알림이 쌓인 그림 (예시 글) */
+function PhoneShowcase() {
   const items = [
     ["○○중학교", "2학기 현장체험학습 참가 신청 안내", "지금"],
     ["○○초등학교", "겨울방학 방과후학교 수강 신청", "12분 전"],
     ["○○중학교", "학부모 상담 주간 운영 안내", "어제"],
   ];
   return (
-    <div className="lp-stack" aria-hidden>
-      <img src="/icon.png" alt="" width="132" height="132" className="lp-stack-logo" />
-      {items.map(([school, title, when], i) => (
-        <div key={title} className={`lp-note lp-note-${i}`}>
-          <img src="/icon.png" alt="" width="40" height="40" />
-          <div>
-            <div className="lp-note-top">
-              <b>컴알림</b>
-              <span>{when}</span>
+    <div className="lp-wrap lp-show" aria-hidden>
+      <div className="lp-phone">
+        <div className="lp-phone-notch" />
+        <div className="lp-phone-time">8:30</div>
+        <div className="lp-phone-date">12월 15일 화요일</div>
+        <div className="lp-phone-notes">
+          {items.map(([school, title, when], i) => (
+            <div key={title} className={`lp-note lp-note-${i}`}>
+              <img src="/icon.png" alt="" width="36" height="36" />
+              <div>
+                <div className="lp-note-top">
+                  <b>컴알림</b>
+                  <span>{when}</span>
+                </div>
+                <div className="lp-note-title">{school} 새 가정통신문</div>
+                <div className="lp-note-body">{title}</div>
+              </div>
             </div>
-            <div className="lp-note-title">{school} 새 가정통신문</div>
-            <div className="lp-note-body">{title}</div>
-          </div>
+          ))}
         </div>
-      ))}
+      </div>
     </div>
   );
 }
