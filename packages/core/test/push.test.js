@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createExpoPush, notifyNewPosts, buildMessage, isExpoPushToken, EXPO_PUSH_URL } from "../src/push.js";
+import { createExpoPush, notifyNewPosts, buildMessage, isExpoPushToken, isSchoolNotice, EXPO_PUSH_URL } from "../src/push.js";
 import { createMemoryStore } from "../src/store/memory.js";
 import { fakeExpo } from "./helpers.js";
 
@@ -42,6 +42,30 @@ test("알림 문구: 한 건 / 여러 건 묶음", () => {
   assert.equal(many.title, "세연중학교 가정통신문 2건");
   assert.equal(many.body, "A 외 1건");
   assert.deepEqual(many.data.postIds, [1, 2]);
+});
+
+test("알림 문구: 직접 쓴 공지는 '공지' 라고 쓴다 (kind 또는 external_id 앞말로 알아봄)", () => {
+  const one = buildMessage({ name: "세연중학교" }, [{ id: 5, schoolId: "s1", title: "내일 단축 수업", url: "n5", externalId: "manual:ab12" }]);
+  assert.equal(one.title, "세연중학교 공지");
+  assert.equal(one.body, "내일 단축 수업");
+  const two = buildMessage({ name: "세연중학교" }, [
+    { id: 5, schoolId: "s1", title: "A", kind: "notice" },
+    { id: 6, schoolId: "s1", title: "B", kind: "notice" },
+  ]);
+  assert.equal(two.title, "세연중학교 공지 2건");
+  assert.equal(isSchoolNotice({ externalId: "1234" }), false);
+});
+
+test("같은 학교의 공지와 가정통신문은 알림을 따로 보낸다", async () => {
+  const store = storeWithDevices();
+  const fetch = fakeExpo();
+  const alerts = [
+    { id: 1, schoolId: "s1", schoolName: "세연중학교", title: "A", url: "u1" },
+    { id: 2, schoolId: "s1", schoolName: "세연중학교", title: "B", url: "u2", externalId: "manual:x" },
+  ];
+  const r = await notifyNewPosts({ store, push: createExpoPush({ fetch }), alerts });
+  assert.equal(r.notifiedPosts, 2);
+  assert.deepEqual(fetch.requests.map((q) => q.messages[0].title), ["세연중학교 가정통신문", "세연중학교 공지"]);
 });
 
 test("토큰 모양 검사", () => {

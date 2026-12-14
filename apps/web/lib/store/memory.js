@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, renameSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { randomUUID } from "node:crypto";
 import { summarizeSchools, byNewest, pickPatch, SCHOOL_PATCH_FIELDS, BOARD_PATCH_FIELDS, applyCrawlResult } from "./shared.js";
+import { noticeUrl } from "../notice.js";
 
 const empty = () => ({ schools: [], boards: [], posts: [], crawl_logs: [], school_requests: [], seq: { posts: 0, crawl_logs: 0, school_requests: 0 } });
 
@@ -187,6 +188,42 @@ export function createMemoryStore({ file = join(process.cwd(), ".dev-data", "sto
     async deleteSchoolRequest(id) {
       const d = load();
       d.school_requests = (d.school_requests || []).filter((x) => x.id !== Number(id));
+      save(d);
+    },
+
+    // 직접 쓰는 학교 공지 (006_school_notices.sql). row 는 lib/notice.js 의 newNoticeRow()
+    async createNotice(row, { origin }) {
+      const d = load();
+      if (!d.schools.some((s) => s.id === row.school_id)) throw new Error("학교를 찾을 수 없어요");
+      const id = ++d.seq.posts;
+      const p = { ...row, id, url: noticeUrl(origin, id), first_seen_at: now(), notified_at: null };
+      d.posts.push(p);
+      save(d);
+      return p;
+    },
+    async getNotice(id) {
+      const d = load();
+      const p = d.posts.find((x) => x.id === Number(id) && x.source === "manual");
+      if (!p) return null;
+      const s = d.schools.find((x) => x.id === p.school_id);
+      return { ...p, school: s ? { id: s.id, name: s.name, region: s.region, homepage: s.homepage, status: s.status } : null };
+    },
+    async listNotices({ schoolId, limit = 20 } = {}) {
+      return load()
+        .posts.filter((p) => p.school_id === schoolId && p.source === "manual")
+        .sort((a, b) => b.id - a.id)
+        .slice(0, limit);
+    },
+    async setPostHidden(id, hidden) {
+      const d = load();
+      const p = d.posts.find((x) => x.id === Number(id));
+      if (p) p.hidden = !!hidden;
+      save(d);
+    },
+    async setPushPending(id, on) {
+      const d = load();
+      const p = d.posts.find((x) => x.id === Number(id));
+      if (p) p.push_pending = !!on;
       save(d);
     },
 

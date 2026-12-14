@@ -3,6 +3,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { summarizeSchools, byNewest, pickPatch, SCHOOL_PATCH_FIELDS, BOARD_PATCH_FIELDS } from "./shared.js";
 import { hostOf } from "./memory.js";
+import { noticeUrl } from "../notice.js";
 
 export function createSupabaseStore({ url, serviceKey }) {
   const db = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
@@ -145,6 +146,37 @@ export function createSupabaseStore({ url, serviceKey }) {
     },
     async deleteSchoolRequest(id) {
       check(await db.from("school_requests").delete().eq("id", id), "신청 지우기");
+    },
+
+    // 직접 쓰는 학교 공지 (006_school_notices.sql). row 는 lib/notice.js 의 newNoticeRow()
+    async createNotice(row, { origin }) {
+      const p = check(await db.from("posts").insert({ ...row, url: "about:blank" }).select().single(), "공지 저장");
+      const { data, error } = await db.from("posts").update({ url: noticeUrl(origin, p.id) }).eq("id", p.id).select().single();
+      if (error) {
+        await db.from("posts").delete().eq("id", p.id); // 주소 없는 공지를 남기지 않는다
+        throw new Error(`공지 저장: ${error.message}`);
+      }
+      return data;
+    },
+    /** 공지 하나 + 학교 (없거나 공지가 아니면 null) */
+    async getNotice(id) {
+      const p = check(
+        await db.from("posts").select("*, school:schools(id, name, region, homepage, status)").eq("id", id).eq("source", "manual").maybeSingle(),
+        "공지",
+      );
+      return p;
+    },
+    async listNotices({ schoolId, limit = 20 } = {}) {
+      return check(
+        await db.from("posts").select("*").eq("school_id", schoolId).eq("source", "manual").order("id", { ascending: false }).limit(limit),
+        "공지 목록",
+      );
+    },
+    async setPostHidden(id, hidden) {
+      check(await db.from("posts").update({ hidden: !!hidden }).eq("id", id), "공지 숨기기");
+    },
+    async setPushPending(id, on) {
+      check(await db.from("posts").update({ push_pending: !!on }).eq("id", id), "알림 다시 보내기 표시");
     },
 
     // 실제 수집·저장은 트랙 B(packages/core)가 맡는다. 운영 환경에서 화면이 직접 글을 저장하지 않는다.

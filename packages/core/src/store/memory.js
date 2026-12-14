@@ -13,7 +13,7 @@
 //   listSubscribedDevices(schoolId)       [{ deviceId, pushToken }]
 //   deleteDevicesByTokens(tokens)         알림 토큰이 더 이상 쓸 수 없을 때 기기와 구독을 지움
 //   markNotified(postIds, at)             notified_at 기록 + push_pending 해제
-//   listPendingAlerts(since)              since 이후 처음 본 글 중 아직 못 보낸 알림(push_pending) [{ id, schoolId, schoolName, title, url }]. 운영 중 학교만
+//   listPendingAlerts(since)              since 이후 처음 본 글 중 아직 못 보낸 알림(push_pending) [{ id, schoolId, schoolName, externalId, title, url }]. 운영 중 학교만
 //   countSubscribers(schoolId)           { total, parent, student } 구독 기기 수 (역할을 안 고른 기기는 total 에만)
 //   deleteCrawlLogsBefore(at)             at 보다 오래된 수집 기록 삭제, 지운 개수
 //   deleteDevicesSeenBefore(at)           at 이후 앱을 열지 않은 기기 삭제(구독도), 지운 개수
@@ -191,7 +191,7 @@ export function createMemoryStore(seed = {}) {
       const cutoff = iso(since);
       return data.posts
         .filter((p) => p.push_pending && p.first_seen_at >= cutoff && school(p.school_id)?.status === "active")
-        .map((p) => ({ id: p.id, schoolId: p.school_id, schoolName: school(p.school_id)?.name ?? null, title: p.title, url: p.url }));
+        .map((p) => ({ id: p.id, schoolId: p.school_id, schoolName: school(p.school_id)?.name ?? null, externalId: p.external_id, title: p.title, url: p.url }));
     },
   };
 }

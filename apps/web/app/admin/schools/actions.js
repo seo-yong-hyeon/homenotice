@@ -7,9 +7,11 @@ import { getStore } from "@/lib/store";
 import { searchSchools } from "@/lib/neis";
 import { findBoards, previewBoard, validateBoardChoice, explainError } from "@/lib/boards";
 import { parseKeywords, STATUSES } from "@/lib/store/shared";
-import { appMode } from "@/lib/config";
+import { appMode, env } from "@/lib/config";
 import { fetchBoard } from "@homenotice/scraper";
 import { diagnoseBoard } from "@/lib/diagnose";
+import { headers } from "next/headers";
+import { parseNotice, newNoticeRow, originFromHeaders, sendNoticePush, explainNoticeError } from "@/lib/notice";
 
 const fail = (e) => ({ error: explainError(e) });
 
@@ -210,6 +212,61 @@ export async function devCrawlAction(formData) {
   revalidatePath(`/admin/schools/${schoolId}`);
   revalidatePath("/admin");
   revalidatePath("/admin/logs");
+}
+
+/**
+ * 학교 공지 보내기: 저장 → 구독 기기에 바로 알림. 운영 중인 학교만.
+ * 알림이 통째로 실패하면 push_pending 을 켜 두어 수집 서버가 다음 차례(최대 24시간 안)에 다시 보낸다.
+ */
+export async function sendNoticeAction(_prev, formData) {
+  await requireAdmin();
+  const schoolId = String(formData.get("schoolId"));
+  const store = getStore();
+  let post;
+  let school;
+  try {
+    school = await store.getSchool(schoolId);
+    if (!school) return { error: "학교를 찾을 수 없어요." };
+    if (school.status !== "active") return { error: "운영 중인 학교만 공지를 보낼 수 있어요. 먼저 “운영 시작”을 눌러 주세요." };
+    if (formData.get("confirm") !== "on") return { error: "구독자에게 알림이 바로 간다는 확인란에 표시해 주세요." };
+    const { title, body } = parseNotice({ title: formData.get("title"), body: formData.get("body") });
+    // 공지 주소는 정해 둔 사이트 주소(NEXT_PUBLIC_SITE_URL)를 쓰고, 없으면 지금 접속한 주소를 쓴다
+    const origin = env("NEXT_PUBLIC_SITE_URL") || originFromHeaders(await headers());
+    post = await store.createNotice(newNoticeRow({ schoolId, title, body }), { origin });
+  } catch (e) {
+    return { error: explainNoticeError(e) };
+  }
+
+  let message;
+  try {
+    const r = await sendNoticePush(post, school);
+    if (r.reason) message = `공지를 저장했어요. ${r.reason}`;
+    else if (r.sent) message = r.devices ? `공지를 저장하고 구독 기기 ${r.devices}대에 알림을 보냈어요.` : "공지를 저장했어요. 아직 이 학교를 구독한 기기가 없어요.";
+    else {
+      await store.setPushPending(post.id, true);
+      message = "공지를 저장했어요. 알림 서버가 응답하지 않아, 다음 수집 때 알림을 다시 보낼게요.";
+    }
+  } catch (e) {
+    await store.setPushPending(post.id, true).catch(() => {});
+    message = `공지를 저장했어요. 알림을 보내다 오류가 나서 다음 수집 때 다시 보낼게요. (${explainError(e).message})`;
+  }
+  revalidatePath(`/admin/schools/${schoolId}`);
+  revalidatePath(`/s/${schoolId}`);
+  return { ok: true, message, url: post.url, at: Date.now() };
+}
+
+/** 공지 숨기기·다시 보이기 (앱 목록과 웹에서 사라짐. 이미 보낸 알림은 되돌릴 수 없음) */
+export async function setNoticeHiddenAction(formData) {
+  await requireAdmin();
+  const schoolId = String(formData.get("schoolId"));
+  const id = Number(formData.get("id"));
+  const store = getStore();
+  const notice = await store.getNotice(id);
+  if (!notice || notice.school_id !== schoolId) throw new Error("공지를 찾을 수 없어요");
+  await store.setPostHidden(id, formData.get("hidden") === "1");
+  revalidatePath(`/admin/schools/${schoolId}`);
+  revalidatePath(`/s/${schoolId}`);
+  revalidatePath(`/n/${id}`);
 }
 
 /** 게시판 진단: 저장된 게시판을 단계별로 읽어 보고 어디서 막히는지 알려 준다(저장·알림 없음) */

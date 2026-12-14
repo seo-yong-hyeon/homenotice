@@ -102,23 +102,33 @@ export function shortTitle(title, max = BODY_MAX) {
   return [...s].length > max ? [...s].slice(0, max - 1).join("") + "…" : s;
 }
 
+/** 운영자 화면에서 직접 쓴 공지의 external_id 앞말 (supabase/migrations/006_school_notices.sql) */
+export const MANUAL_PREFIX = "manual:";
+
+/** 직접 쓴 공지인가: kind:"notice" 이거나 external_id 가 manual: 로 시작 */
+export function isSchoolNotice(alert) {
+  return alert?.kind === "notice" || String(alert?.externalId ?? "").startsWith(MANUAL_PREFIX);
+}
+
 /**
  * 학교 하나의 새 글들 → 알림 문구. 한 번에 여러 개면 하나로 묶는다(알림 폭탄 방지).
+ * 직접 쓴 공지만 모인 묶음이면 "가정통신문" 대신 "공지" 라고 쓴다.
  * @param {{name?:string}} school
- * @param {{id, title, url, schoolId}[]} posts
+ * @param {{id, title, url, schoolId, kind?, externalId?}[]} posts
  */
 export function buildMessage(school, posts) {
   const name = school?.name || "학교";
   const first = posts[0];
+  const what = posts.every(isSchoolNotice) ? "공지" : "가정통신문";
   if (posts.length === 1) {
     return {
-      title: `${name} 가정통신문`,
+      title: `${name} ${what}`,
       body: shortTitle(first.title, BODY_MAX),
       data: { type: "post", schoolId: first.schoolId, postId: first.id, url: first.url },
     };
   }
   return {
-    title: `${name} 가정통신문 ${posts.length}건`,
+    title: `${name} ${what} ${posts.length}건`,
     body: `${shortTitle(first.title, BODY_MAX - 8)} 외 ${posts.length - 1}건`,
     data: { type: "posts", schoolId: first.schoolId, postIds: posts.map((p) => p.id) },
   };
@@ -134,12 +144,15 @@ export function buildMessage(school, posts) {
  */
 export async function notifyNewPosts({ store, push, alerts, now = () => new Date() }) {
   const summary = { schools: 0, devices: 0, sent: 0, failed: 0, removedTokens: 0, notifiedPosts: 0, errors: [] };
+  // 학교별로 묶되, 직접 쓴 공지와 가정통신문은 알림 제목이 다르므로 따로 묶는다
   const bySchool = new Map();
   for (const a of alerts) {
-    if (!bySchool.has(a.schoolId)) bySchool.set(a.schoolId, []);
-    bySchool.get(a.schoolId).push(a);
+    const key = `${a.schoolId}\u0000${isSchoolNotice(a) ? "notice" : "post"}`;
+    if (!bySchool.has(key)) bySchool.set(key, []);
+    bySchool.get(key).push(a);
   }
-  for (const [schoolId, posts] of bySchool) {
+  for (const posts of bySchool.values()) {
+    const schoolId = posts[0].schoolId;
     summary.schools++;
     const devices = (await store.listSubscribedDevices(schoolId)).filter((d) => isExpoPushToken(d.pushToken));
     summary.devices += devices.length;

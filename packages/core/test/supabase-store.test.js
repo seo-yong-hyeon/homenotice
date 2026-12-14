@@ -125,9 +125,9 @@ test("구독 기기 수는 행을 받지 않고 개수만 센다(head)", async (
 });
 
 test("못 보낸 알림 조회: push_pending 이고 운영 중 학교의 최근 글만", async () => {
-  const client = fakeClient(() => ({ data: [{ id: 3, school_id: "s1", title: "t", url: "u", schools: { name: "세연중학교", status: "active" } }], error: null }));
+  const client = fakeClient(() => ({ data: [{ id: 3, school_id: "s1", external_id: "manual:x", title: "t", url: "u", schools: { name: "세연중학교", status: "active" } }], error: null }));
   const r = await createSupabaseStore({ client }).listPendingAlerts(new Date("2026-12-06T00:00:00Z"));
-  assert.deepEqual(r, [{ id: 3, schoolId: "s1", schoolName: "세연중학교", title: "t", url: "u" }]);
+  assert.deepEqual(r, [{ id: 3, schoolId: "s1", schoolName: "세연중학교", externalId: "manual:x", title: "t", url: "u" }]);
   const q = client.queries[0];
   assert.deepEqual(has(q, "gte"), ["gte", "first_seen_at", "2026-12-06T00:00:00.000Z"]);
   assert.ok(q.calls.some((c) => c[0] === "eq" && c[1] === "push_pending" && c[2] === true));

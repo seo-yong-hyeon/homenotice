@@ -4,9 +4,11 @@ import { requireAdmin } from "@/lib/auth";
 import { getStore } from "@/lib/store";
 import { boardLink, platformLabel } from "@/lib/boards";
 import { timeAgo, formatDate, formatDateTime, STATUS_LABEL, METHOD_LABEL, withoutCategory } from "@/lib/format";
-import { setStatusAction, deleteSchoolAction, devCrawlAction } from "../actions";
+import { setStatusAction, deleteSchoolAction, devCrawlAction, setNoticeHiddenAction } from "../actions";
+import { explainNoticeError } from "@/lib/notice";
 import BoardSettings from "./BoardSettings";
 import Diagnose from "./Diagnose";
+import NoticeForm from "./NoticeForm";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -30,7 +32,12 @@ export default async function SchoolPage({ params, searchParams }) {
   const store = getStore();
   const school = await store.getSchool(id);
   if (!school) notFound();
-  const [posts, logs] = await Promise.all([store.listPosts({ schoolId: id, limit: 20 }), store.listCrawlLogs({ schoolId: id, limit: 10 })]);
+  const [posts, logs, notices] = await Promise.all([
+    store.listPosts({ schoolId: id, limit: 20 }),
+    store.listCrawlLogs({ schoolId: id, limit: 10 }),
+    // 006 을 아직 실행하지 않았으면 공지 칸에 안내만 보이고 화면은 그대로 열린다
+    store.listNotices({ schoolId: id, limit: 10 }).catch((e) => ({ error: explainNoticeError(e) })),
+  ]);
 
   return (
     <>
@@ -76,6 +83,49 @@ export default async function SchoolPage({ params, searchParams }) {
         {school.status === "draft" && school.boards.every((b) => !b.last_success_at) && (
           <p className="hint" style={{ marginTop: 10 }}>아직 한 번도 수집하지 않았어요. 아래 “게시판 진단”으로 게시판이 잘 읽히는지 먼저 확인해 보세요.</p>
         )}
+      </section>
+
+      <section className="card" aria-labelledby="nt">
+        <div className="card-head">
+          <h2 id="nt">학교 공지 보내기</h2>
+          <span className="small muted">개인정보 없이, 이 학교 구독자 모두에게</span>
+        </div>
+        {school.status === "active" ? (
+          <NoticeForm schoolId={school.id} schoolName={school.name} />
+        ) : (
+          <p className="muted small">운영 중인 학교만 공지를 보낼 수 있어요. 위에서 “운영 시작”을 누르면 쓸 수 있어요.</p>
+        )}
+        {notices?.error ? (
+          <p className="notice warn" style={{ marginTop: 14 }}>{notices.error}</p>
+        ) : notices.length ? (
+          <>
+            <h3 style={{ margin: "18px 0 6px", fontSize: 15 }}>보낸 공지</h3>
+            <ul className="list">
+              {notices.map((n) => (
+                <li key={n.id} className="row" style={{ alignItems: "flex-start", justifyContent: "space-between" }}>
+                  <div style={{ minWidth: 0 }}>
+                    <div className="row" style={{ gap: 6 }}>
+                      {n.hidden && <span className="badge paused">숨김</span>}
+                      <a href={n.url} target="_blank" rel="noreferrer" style={{ color: "var(--text)" }}>{n.title}</a>
+                    </div>
+                    <div className="small muted">
+                      {formatDateTime(n.first_seen_at)}
+                      {n.notified_at ? ` · 알림 보냄 ${timeAgo(n.notified_at)}` : n.push_pending ? " · 알림 다시 보낼 예정" : " · 알림 안 감"}
+                    </div>
+                  </div>
+                  <form action={setNoticeHiddenAction}>
+                    <input type="hidden" name="schoolId" value={school.id} />
+                    <input type="hidden" name="id" value={n.id} />
+                    <input type="hidden" name="hidden" value={n.hidden ? "0" : "1"} />
+                    <button className="btn btn-sm" title={n.hidden ? "앱 목록과 웹에 다시 보여요" : "앱 목록과 웹에서 숨겨요. 이미 간 알림은 되돌릴 수 없어요"}>
+                      {n.hidden ? "다시 보이기" : "숨기기"}
+                    </button>
+                  </form>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
       </section>
 
       {school.boards.map((b) => {

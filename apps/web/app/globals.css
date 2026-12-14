@@ -517,6 +517,10 @@ td a.rowlink:hover { color: var(--primary); text-decoration: underline; }
 .lp-post-files a { display: block; max-width: 100%; padding: 6px 12px; border-radius: 10px; background: var(--soft); color: var(--sub); font-size: .88rem; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lp-post-files a:hover { color: var(--ink); }
 .lp-posts-empty { padding: 40px 0; text-align: center; }
+/* 학교 공지 한 건 (/n/번호) */
+.lp-notice { padding: 28px 30px; border-radius: 24px; background: var(--card); box-shadow: 0 0 0 1px var(--line); }
+.lp-notice h1 { margin: 4px 0 18px; font-size: clamp(1.4rem, 3.4vw, 1.9rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.4; color: var(--ink); overflow-wrap: anywhere; }
+.lp-notice-body { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.05rem; line-height: 1.85; color: var(--ink); }
 .lp-school-foot { margin-top: 28px; padding: 20px 22px; border-radius: 20px; background: var(--soft); display: flex; justify-content: space-between; gap: 16px; align-items: center; flex-wrap: wrap; }
 .lp-school-foot p { margin: 0; color: var(--sub); font-size: .92rem; flex: 1 1 320px; }
 .lp-print-link { font-weight: 800; color: var(--pink-deep); text-decoration: none; white-space: nowrap; }
@@ -655,6 +659,7 @@ td a.rowlink:hover { color: var(--primary); text-decoration: underline; }
   .lp-feats, .lp-compare, .lp-faq, .lp-voices, .lp-req-fields { grid-template-columns: 1fr; }
   .lp-req-bottom .lp-btn { flex: 1 1 100%; }
   .lp-school-head { padding: 22px; }
+  .lp-notice { padding: 22px; }
   .lp-school-actions .lp-btn { flex: 1 1 100%; }
   .lp-sec { padding: 64px 0; }
   .lp-band-wrap { padding-bottom: 64px; }

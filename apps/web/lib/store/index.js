@@ -10,6 +10,8 @@
 //   listCrawlLogs({schoolId, boardId, onlyFailed, limit})  수집 기록
 //   stats({since})                      대시보드 숫자(수집 횟수·실패·새 글)
 //   recordCrawl(boardId, result)        (개발용만) 수집 시험 결과 저장
+//   createNotice(row, {origin}) / getNotice(id) / listNotices({schoolId}) / setPostHidden(id, hidden) / setPushPending(id, on)
+//                                       직접 쓰는 학교 공지 (lib/notice.js, 006_school_notices.sql)
 //   publicStats()                       소개 페이지 숫자(알림 보낸 글 수)
 //   createSchoolRequest / countSchoolRequestsSince / listSchoolRequests / updateSchoolRequest / deleteSchoolRequest
 //                                       학교 추가 신청 (개인정보 없음: 학교 이름·지역·한마디)

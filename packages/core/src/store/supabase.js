@@ -182,7 +182,7 @@ export function createSupabaseStore({ url, serviceRoleKey, client } = {}) {
       const data = check(
         await db
           .from("posts")
-          .select("id, school_id, title, url, schools!inner(name, status)")
+          .select("id, school_id, external_id, title, url, schools!inner(name, status)")
           .eq("push_pending", true)
           .gte("first_seen_at", since instanceof Date ? since.toISOString() : since)
           .eq("schools.status", "active")
@@ -190,7 +190,7 @@ export function createSupabaseStore({ url, serviceRoleKey, client } = {}) {
           .limit(500),
         "못 보낸 알림",
       );
-      return data.map((r) => ({ id: r.id, schoolId: r.school_id, schoolName: r.schools?.name ?? null, title: r.title, url: r.url }));
+      return data.map((r) => ({ id: r.id, schoolId: r.school_id, schoolName: r.schools?.name ?? null, externalId: r.external_id, title: r.title, url: r.url }));
     },
   };
 }

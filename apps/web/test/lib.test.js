@@ -310,3 +310,78 @@ test("개발용 저장소: 학교 추가 신청 저장·상태 바꾸기·지우
   assert.deepEqual(list.map((r) => r.school_name), ["다라초등학교"]);
   assert.deepEqual(await store.publicStats(), { notified: 0 });
 });
+
+// ---- 학교 공지 (lib/notice.js, 006_school_notices.sql) ----
+import { parseNotice, newNoticeRow, noticeUrl, originFromHeaders, explainNoticeError, sendNoticePush, kstToday, isNoticeRow } from "../lib/notice.js";
+
+test("공지: 제목·내용을 다듬고, 비었거나 너무 길면 알아듣기 쉬운 오류", () => {
+  assert.deepEqual(parseNotice({ title: "  내일   단축 수업 ", body: "4교시까지\r\n수업합니다.  \n\n" }), { title: "내일 단축 수업", body: "4교시까지\n수업합니다." });
+  assert.throws(() => parseNotice({ title: " ", body: "x" }), /제목을 써/);
+  assert.throws(() => parseNotice({ title: "t", body: "" }), /내용을 써/);
+  assert.throws(() => parseNotice({ title: "가".repeat(101), body: "x" }), /100자/);
+  assert.throws(() => parseNotice({ title: "t", body: "가".repeat(2001) }), /2000자/);
+});
+
+test("공지 행: 게시판 없이 manual: 앞말, 공지 말머리, 한국 날짜", () => {
+  const row = newNoticeRow({ schoolId: "s1", title: "t", body: "b", now: new Date("2026-12-14T16:30:00Z") });
+  assert.equal(row.board_id, null);
+  assert.equal(row.source, "manual");
+  assert.match(row.external_id, /^manual:[0-9a-f-]{36}$/);
+  assert.equal(row.category, "공지");
+  assert.equal(row.posted_at, "2026-12-15"); // 한국 시각으로는 다음 날 새벽
+  assert.equal(kstToday(new Date("2026-12-14T14:59:00Z")), "2026-12-14");
+  assert.ok(isNoticeRow(row));
+  assert.equal(isNoticeRow({ source: "crawl", external_id: "123" }), false);
+});
+
+test("공지 주소: 사이트 주소 + /n/번호, 요청 머리말로 사이트 주소 알아내기", () => {
+  assert.equal(noticeUrl("https://a.kr/", 7), "https://a.kr/n/7");
+  const h = (o) => ({ get: (k) => o[k] ?? null });
+  assert.equal(originFromHeaders(h({ host: "localhost:3000" })), "http://localhost:3000");
+  assert.equal(originFromHeaders(h({ host: "x.vercel.app", "x-forwarded-proto": "https" })), "https://x.vercel.app");
+  assert.equal(originFromHeaders(h({ host: "internal", "x-forwarded-host": "homenotice.kr", "x-forwarded-proto": "https,http" })), "https://homenotice.kr");
+});
+
+test("006 을 실행하지 않았을 때의 오류를 안내 문장으로 바꾼다", () => {
+  assert.match(explainNoticeError(new Error('공지 저장: column "source" of relation "posts" does not exist')), /006_school_notices\.sql/);
+  assert.match(explainNoticeError(new Error('null value in column "board_id" of relation "posts" violates not-null constraint')), /006/);
+  assert.equal(explainNoticeError(new Error("다른 오류")), "다른 오류");
+});
+
+test("개발용 저장소: 공지 저장·조회·숨기기·다시 보낼 표시", async () => {
+  const store = createMemoryStore({ persist: false });
+  const s = await store.createSchool({ school: { name: "세연중학교", homepage: "https://seyeon.gwe.ms.kr" } });
+  const p = await store.createNotice(newNoticeRow({ schoolId: s.id, title: "단축 수업", body: "내용" }), { origin: "http://localhost:3000" });
+  assert.equal(p.url, `http://localhost:3000/n/${p.id}`);
+  const got = await store.getNotice(p.id);
+  assert.equal(got.body, "내용");
+  assert.equal(got.school.name, "세연중학교");
+  assert.equal((await store.listNotices({ schoolId: s.id })).length, 1);
+  // 앱·웹 목록에도 같은 글로 보인다
+  assert.equal((await store.listPosts({ schoolId: s.id }))[0].id, p.id);
+  await store.setPostHidden(p.id, true);
+  assert.equal((await store.getNotice(p.id)).hidden, true);
+  await store.setPushPending(p.id, true);
+  assert.equal((await store.getNotice(p.id)).push_pending, true);
+  await assert.rejects(store.createNotice(newNoticeRow({ schoolId: "없는학교", title: "t", body: "b" }), { origin: "x" }), /학교를 찾을 수 없어요/);
+});
+
+test("공지 알림: 개발용 모드는 보내지 않고, Supabase 모드는 '공지' 종류로 core 에 넘긴다", async () => {
+  const post = { id: 9, school_id: "s1", title: "단축 수업", url: "https://a.kr/n/9" };
+  const dev = await sendNoticePush(post, { name: "세연중학교" }, { mode: () => "dev", loadCore: async () => assert.fail("부르면 안 됨") });
+  assert.equal(dev.sent, false);
+  assert.match(dev.reason, /개발용 모드/);
+
+  let got;
+  const core = {
+    createSupabaseStore: (o) => ({ o }),
+    createExpoPush: () => ({}),
+    notifyNewPosts: async ({ alerts }) => {
+      got = alerts;
+      return { notifiedPosts: 1, devices: 3, sent: 3, failed: 0, errors: [] };
+    },
+  };
+  const r = await sendNoticePush(post, { name: "세연중학교" }, { mode: () => "supabase", config: () => ({ url: "u", serviceKey: "k" }), loadCore: async () => core });
+  assert.deepEqual(r, { sent: true, devices: 3, delivered: 3, failed: 0, errors: [] });
+  assert.deepEqual(got, [{ id: 9, schoolId: "s1", schoolName: "세연중학교", title: "단축 수업", url: "https://a.kr/n/9", kind: "notice" }]);
+});
