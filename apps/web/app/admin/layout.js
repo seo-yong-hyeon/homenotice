@@ -19,7 +19,7 @@ export default async function AdminLayout({ children }) {
       )}
       <header className="topbar">
         <div className="container">
-          <Link href="/admin" className="brand"><span className="brand-mark" aria-hidden>알</span>운영자</Link>
+          <Link href="/admin" className="brand"><img src="/icon.png" alt="" width="28" height="28" className="brand-mark" />운영자</Link>
           <nav className="nav" aria-label="운영자 메뉴">
             <NavLinks />
             {!admin.dev && (

@@ -207,7 +207,7 @@ export default async function Home() {
           <p className="lp-sub">써 보신 분들의 의견으로 계속 고치고 더하고 있어요.</p>
           <div className="lp-updates">
             {UPDATES.map((u) => (
-              <article key={u.date} className="lp-card">
+              <article key={`${u.date}-${u.title}`} className="lp-card">
                 <time dateTime={u.date}>{u.date.replaceAll("-", ". ")}</time>
                 <h3>{u.title}</h3>
                 <ul>
@@ -253,7 +253,7 @@ function PhoneMock() {
   return (
     <div className="lp-phone-area" aria-hidden>
       <div className="lp-push">
-        <span className="lp-push-icon">알</span>
+        <img src="/icon.png" alt="" width="36" height="36" className="lp-push-icon" />
         <div>
           <div className="lp-push-top">
             <b>컴알림</b>
