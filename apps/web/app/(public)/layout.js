@@ -14,12 +14,12 @@ export default function PublicLayout({ children }) {
             컴알림
           </Link>
           <nav className="lp-nav" aria-label="주요 메뉴">
-            <Link href="/#how">동작 방식</Link>
-            <Link href="/#schools">학교</Link>
+            <Link href="/#how">이용 방법</Link>
+            <Link href="/#schools">학교 찾기</Link>
             <Link href="/#privacy">개인정보</Link>
-            <Link href="/#faq">자주 묻는 질문</Link>
+            <Link href="/#faq">도움말</Link>
           </nav>
-          <a className="lp-btn lp-btn-dark lp-btn-sm" href={appHref}>앱 받기</a>
+          <a className="lp-btn lp-btn-grad lp-btn-sm" href={appHref}>앱 받기</a>
         </div>
       </header>
       <main id="main" className="lp-main">{children}</main>
@@ -31,7 +31,7 @@ export default function PublicLayout({ children }) {
           </div>
           <nav aria-label="아래 메뉴">
             <Link href="/privacy">개인정보 처리방침</Link>
-            <Link href="/#faq">자주 묻는 질문</Link>
+            <Link href="/#faq">도움말</Link>
             <Link href="/admin">운영자</Link>
           </nav>
         </div>
