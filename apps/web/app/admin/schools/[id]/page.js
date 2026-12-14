@@ -46,6 +46,12 @@ export default async function SchoolPage({ params, searchParams }) {
             <a href={school.homepage} target="_blank" rel="noreferrer">{school.homepage}</a>
           </p>
         </div>
+        {school.status === "active" && (
+          <div className="row" style={{ gap: 8 }}>
+            <Link href={`/s/${school.id}`} className="btn btn-sm" target="_blank">웹 목록 보기</Link>
+            <Link href={`/print/${school.id}`} className="btn btn-sm" target="_blank">안내문 인쇄</Link>
+          </div>
+        )}
       </div>
 
       {sp?.created && (
