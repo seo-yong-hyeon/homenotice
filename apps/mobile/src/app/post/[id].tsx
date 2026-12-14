@@ -62,7 +62,15 @@ ${post.url}`;
   }
 }
 
-/** 상세: 제목, 작성일, 첨부파일, 홈페이지 원문 보기 */
+/**
+ * 운영자가 직접 쓴 학교 공지인가: 주소가 컴알림 웹의 /n/글번호 (apps/web 의 lib/notice.js)
+ * 공지는 첨부파일이 없고, 내용은 그 웹 페이지에서 보여 준다.
+ */
+function isSchoolNotice(url: string) {
+  return /\/n\/\d+\/?$/.test(url);
+}
+
+/** 상세: 제목, 작성일, 첨부파일, 홈페이지 원문 보기 (공지면 공지 내용 보기) */
 export default function PostDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const c = useColors();
@@ -106,6 +114,7 @@ export default function PostDetail() {
     );
   }
 
+  const notice = isSchoolNotice(post.url);
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <View style={styles.metaRow}>
@@ -123,10 +132,16 @@ export default function PostDetail() {
         {formatLongDate(post.posted_at ?? post.first_seen_at)}
       </AppText>
 
-      <SectionTitle>
-        첨부파일 {post.attachments.length ? `${post.attachments.length}개` : ''}
-      </SectionTitle>
-      {post.attachments.length ? (
+      {notice ? (
+        <AppText muted style={{ marginTop: Space.lg, marginHorizontal: Space.xs }}>
+          학교에서 컴알림으로 보낸 공지예요. 아래 “공지 내용 보기”를 눌러 내용을 확인하세요.
+        </AppText>
+      ) : (
+        <SectionTitle>
+          첨부파일 {post.attachments.length ? `${post.attachments.length}개` : ''}
+        </SectionTitle>
+      )}
+      {notice ? null : post.attachments.length ? (
         <Card>
           {post.attachments.map((a, i) => (
             <AttachmentRow key={a.url} file={a} last={i === post.attachments.length - 1} />
@@ -148,12 +163,12 @@ export default function PostDetail() {
 
       <View style={{ marginTop: Space.xxl, gap: Space.sm }}>
         <Button
-          label="홈페이지 원문 보기"
+          label={notice ? '공지 내용 보기' : '홈페이지 원문 보기'}
           icon={Icons.external}
           onPress={() => openInApp(post.url)}
         />
         <AppText variant="caption" muted style={{ textAlign: 'center' }}>
-          학교 홈페이지가 앱 안에서 열려요.
+          {notice ? '공지 내용이 앱 안에서 열려요.' : '학교 홈페이지가 앱 안에서 열려요.'}
         </AppText>
         <Button
           label="가족에게 보내기"

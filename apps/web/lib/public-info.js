@@ -57,6 +57,23 @@ export async function publicSchool(id, { limit = 30 } = {}) {
   return { school: { id: s.id, name: s.name, region: s.region || "", level: s.level || "", homepage: s.homepage }, posts };
 }
 
+/**
+ * 웹에서 보는 학교 공지 하나(/n/번호): 운영 중인 학교의 숨기지 않은 공지만. 없으면 null.
+ * 운영자가 쓴 제목·내용·날짜와 학교 이름만 돌려준다.
+ */
+export async function publicNotice(id) {
+  if (!/^\d{1,12}$/.test(String(id || ""))) return null;
+  const n = await getStore().getNotice(Number(id));
+  if (!n || n.hidden || n.school?.status !== "active") return null;
+  return {
+    id: n.id,
+    title: n.title,
+    body: n.body || "",
+    posted_at: n.posted_at || null,
+    school: { id: n.school.id, name: n.school.name, region: n.school.region || "", homepage: n.school.homepage },
+  };
+}
+
 /** 지금까지 알림을 보낸 가정통신문 수. 못 읽으면 null(소개 페이지에서는 숨긴다). */
 export async function noticeCount() {
   try {

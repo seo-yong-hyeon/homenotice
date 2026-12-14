@@ -7,6 +7,6 @@
 export { runCrawl, RUN_DEFAULTS } from "./run.js";
 export { crawlBoard, CRAWL_DEFAULTS } from "./crawl-board.js";
 export { pickDueBoards, isDue, MIN_INTERVAL_MINUTES } from "./select.js";
-export { createExpoPush, notifyNewPosts, buildMessage, shortTitle, isExpoPushToken, EXPO_PUSH_URL, EXPO_BATCH_SIZE } from "./push.js";
+export { createExpoPush, notifyNewPosts, buildMessage, shortTitle, isExpoPushToken, isSchoolNotice, MANUAL_PREFIX, EXPO_PUSH_URL, EXPO_BATCH_SIZE } from "./push.js";
 export { kstDate, isRecent } from "./util.js";
 export { pruneCrawlLogs, pruneStaleDevices, isMaintenanceHour, listBrokenBoards, subscriberStats } from "./maintenance.js";
