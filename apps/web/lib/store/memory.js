@@ -6,7 +6,7 @@ import { dirname, join } from "node:path";
 import { randomUUID } from "node:crypto";
 import { summarizeSchools, byNewest, pickPatch, SCHOOL_PATCH_FIELDS, BOARD_PATCH_FIELDS, applyCrawlResult } from "./shared.js";
 
-const empty = () => ({ schools: [], boards: [], posts: [], crawl_logs: [], seq: { posts: 0, crawl_logs: 0 } });
+const empty = () => ({ schools: [], boards: [], posts: [], crawl_logs: [], school_requests: [], seq: { posts: 0, crawl_logs: 0, school_requests: 0 } });
 
 export function createMemoryStore({ file = join(process.cwd(), ".dev-data", "store.json"), persist = true } = {}) {
   let cache = null;
@@ -154,6 +154,40 @@ export function createMemoryStore({ file = join(process.cwd(), ".dev-data", "sto
         failures: logs.filter((l) => !l.ok).length,
         newPosts: d.posts.filter((p) => !p.hidden && p.first_seen_at >= since).length,
       };
+    },
+
+    /** 소개 페이지 숫자: 지금까지 알림을 보낸 글 수 */
+    async publicStats() {
+      const d = load();
+      return { notified: d.posts.filter((p) => p.notified_at).length };
+    },
+
+    // 학교 추가 신청
+    async createSchoolRequest(req) {
+      const d = load();
+      d.school_requests ??= [];
+      d.seq.school_requests = (d.seq.school_requests || 0) + 1;
+      const row = { id: d.seq.school_requests, school_name: req.school_name, region: req.region ?? null, note: req.note ?? null, status: "new", created_at: now() };
+      d.school_requests.push(row);
+      save(d);
+      return row;
+    },
+    async countSchoolRequestsSince(since) {
+      return (load().school_requests || []).filter((r) => r.created_at >= since).length;
+    },
+    async listSchoolRequests({ limit = 200 } = {}) {
+      return [...(load().school_requests || [])].sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, limit);
+    },
+    async updateSchoolRequest(id, { status }) {
+      const d = load();
+      const r = (d.school_requests || []).find((x) => x.id === Number(id));
+      if (r) r.status = status;
+      save(d);
+    },
+    async deleteSchoolRequest(id) {
+      const d = load();
+      d.school_requests = (d.school_requests || []).filter((x) => x.id !== Number(id));
+      save(d);
     },
 
     /** 수집 결과 저장(개발용 "수집 시험"에서 사용). 이미 있는 글은 건너뛴다. @returns 새 글 수 */

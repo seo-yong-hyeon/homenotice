@@ -1,6 +1,7 @@
 import Link from "next/link";
 import LandingMotion from "@/components/LandingMotion";
-import { activeSchools, appLinks, groupByRegion, UPDATES } from "@/lib/public-info";
+import SchoolRequestForm from "@/components/SchoolRequestForm";
+import { activeSchools, appLinks, groupByRegion, noticeCount, UPDATES } from "@/lib/public-info";
 
 // 학교 목록은 10분마다 새로 읽는다(방문할 때마다 데이터베이스를 읽지 않게).
 export const revalidate = 600;
@@ -63,7 +64,7 @@ const FAQ = [
 ];
 
 export default async function Home() {
-  const schools = await activeSchools();
+  const [schools, notified] = await Promise.all([activeSchools(), noticeCount()]);
   const groups = groupByRegion(schools);
   const { android, ios, contact } = appLinks();
   const latest = UPDATES[0];
@@ -117,6 +118,11 @@ export default async function Home() {
             <span>개 학교의 가정통신문을 지켜보고 있어요</span>
           </div>
           <ul className="lp-trust-cards">
+            {notified ? (
+              <li className="lp-trust-hot">
+                <b>{notified.toLocaleString("ko-KR")}건</b>알려 드린 가정통신문
+              </li>
+            ) : null}
             <li><b>0번</b>가입·로그인</li>
             <li><b>0원</b>이용료 · 광고 없음</li>
             <li><b>10분</b>마다 새 글 확인</li>
@@ -204,7 +210,7 @@ export default async function Home() {
           <header data-reveal className="lp-head">
             <span className="lp-kicker">학교 찾기</span>
             <h2>지금 알림을 받을 수 있는 학교</h2>
-            <p>운영자가 학교 홈페이지 게시판을 직접 확인하고 등록했어요.</p>
+            <p>운영자가 학교 홈페이지 게시판을 직접 확인하고 등록했어요. 학교를 누르면 앱 없이도 최근 가정통신문을 볼 수 있어요.</p>
           </header>
           {groups.length ? (
             <div className="lp-regions">
@@ -213,7 +219,9 @@ export default async function Home() {
                   <h3>{g.region}</h3>
                   <ul className="lp-chips">
                     {g.schools.map((s) => (
-                      <li key={s.id}>{s.name}</li>
+                      <li key={s.id}>
+                        <Link href={`/s/${s.id}`}>{s.name}</Link>
+                      </li>
                     ))}
                   </ul>
                 </div>
@@ -223,15 +231,11 @@ export default async function Home() {
             <p className="lp-muted">곧 첫 학교가 등록될 예정이에요.</p>
           )}
           <div data-reveal className="lp-request">
-            <div>
+            <div className="lp-request-head">
               <strong>우리 학교가 없나요?</strong>
-              <p>학교 이름과 지역을 알려 주시면 게시판을 확인해서 등록해 드릴게요.</p>
+              <p>학교 이름을 알려 주시면 게시판을 확인해서 등록해 드릴게요.</p>
             </div>
-            {contact ? (
-              <a className="lp-btn lp-btn-soft" href={`mailto:${contact}?subject=${encodeURIComponent("[컴알림] 학교 추가 요청")}`}>
-                추가 요청 메일 쓰기
-              </a>
-            ) : null}
+            <SchoolRequestForm contact={contact} />
           </div>
         </div>
       </section>

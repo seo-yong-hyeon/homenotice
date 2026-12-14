@@ -121,6 +121,32 @@ export function createSupabaseStore({ url, serviceKey }) {
       return { checks, failures, newPosts };
     },
 
+    /** 소개 페이지 숫자: 지금까지 알림을 보낸 글 수 */
+    async publicStats() {
+      const { count, error } = await db.from("posts").select("id", { count: "exact", head: true }).not("notified_at", "is", null);
+      if (error) throw new Error(`알림 보낸 수: ${error.message}`);
+      return { notified: count ?? 0 };
+    },
+
+    // 학교 추가 신청 (005_school_requests.sql)
+    async createSchoolRequest(req) {
+      return check(await db.from("school_requests").insert(req).select().single(), "학교 추가 신청");
+    },
+    async countSchoolRequestsSince(since) {
+      const { count, error } = await db.from("school_requests").select("id", { count: "exact", head: true }).gte("created_at", since);
+      if (error) throw new Error(`신청 수: ${error.message}`);
+      return count ?? 0;
+    },
+    async listSchoolRequests({ limit = 200 } = {}) {
+      return check(await db.from("school_requests").select("*").order("created_at", { ascending: false }).limit(limit), "신청 목록");
+    },
+    async updateSchoolRequest(id, { status }) {
+      check(await db.from("school_requests").update({ status }).eq("id", id), "신청 상태 바꾸기");
+    },
+    async deleteSchoolRequest(id) {
+      check(await db.from("school_requests").delete().eq("id", id), "신청 지우기");
+    },
+
     // 실제 수집·저장은 트랙 B(packages/core)가 맡는다. 운영 환경에서 화면이 직접 글을 저장하지 않는다.
     async recordCrawl() {
       throw new Error("운영 환경의 수집은 /api/cron/crawl 이 맡아요 (Supabase Cron 이 부름)");

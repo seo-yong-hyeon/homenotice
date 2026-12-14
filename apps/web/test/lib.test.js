@@ -274,3 +274,39 @@ test("소개 페이지: 학교를 지역별로 묶는다(지역 없으면 기타
   const dates = UPDATES.map((u) => u.date);
   assert.deepEqual(dates, [...dates].sort().reverse());
 });
+
+// ── 소개 페이지 새 기능: 학교 추가 신청·새 글 표시·알림 보낸 수 ──
+import { validateSchoolRequest, isRecent as isRecentPost } from "../lib/public-info.js";
+
+test("학교 추가 신청: 학교 이름만 있으면 되고, 개인정보 칸은 없다", () => {
+  const r = validateSchoolRequest({ school_name: "  ○○중학교 ", region: "", note: "" });
+  assert.deepEqual(r, { ok: true, value: { school_name: "○○중학교", region: null, note: null } });
+  assert.equal(validateSchoolRequest({ school_name: "가" }).ok, false);
+  assert.equal(validateSchoolRequest({ school_name: "가".repeat(61) }).ok, false);
+  assert.equal(validateSchoolRequest({ school_name: "○○중학교", note: "가".repeat(301) }).ok, false);
+  // 숨은 칸을 채운 자동 프로그램
+  assert.equal(validateSchoolRequest({ school_name: "○○중학교", website: "http://spam" }).bot, true);
+});
+
+test("새 글 표시: 작성일이 최근 3일 안일 때만", () => {
+  const now = new Date("2026-12-14T12:00:00+09:00");
+  assert.equal(isRecentPost("2026-12-14", { now }), true);
+  assert.equal(isRecentPost("2026-12-12", { now }), true);
+  assert.equal(isRecentPost("2026-12-11", { now }), false);
+  assert.equal(isRecentPost(null, { now }), false);
+  assert.equal(isRecentPost("이상한 날짜", { now }), false);
+});
+
+test("개발용 저장소: 학교 추가 신청 저장·상태 바꾸기·지우기, 알림 보낸 수", async () => {
+  const store = createMemoryStore({ persist: false });
+  const a = await store.createSchoolRequest({ school_name: "가나중학교", region: "강원", note: null });
+  await store.createSchoolRequest({ school_name: "다라초등학교", region: null, note: "홈페이지 주소 몰라요" });
+  assert.equal(await store.countSchoolRequestsSince(new Date(Date.now() - 86400000).toISOString()), 2);
+  await store.updateSchoolRequest(a.id, { status: "done" });
+  let list = await store.listSchoolRequests();
+  assert.equal(list.find((r) => r.id === a.id).status, "done");
+  await store.deleteSchoolRequest(a.id);
+  list = await store.listSchoolRequests();
+  assert.deepEqual(list.map((r) => r.school_name), ["다라초등학교"]);
+  assert.deepEqual(await store.publicStats(), { notified: 0 });
+});
