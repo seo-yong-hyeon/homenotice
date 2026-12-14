@@ -261,3 +261,16 @@ test("기기 등록: 올바른 입력은 정리해서 돌려주고, 이상한 �
   // 이름·전화번호 같은 다른 값은 받아도 버린다
   assert.equal("name" in parseRegistration({ pushToken: token, name: "홍길동" }), false);
 });
+
+test("소개 페이지: 학교를 지역별로 묶는다(지역 없으면 기타)", async () => {
+  const { groupByRegion, UPDATES } = await import("../lib/public-info.js");
+  const groups = groupByRegion([
+    { id: "1", name: "가중학교", region: "강원특별자치도" },
+    { id: "2", name: "나초등학교", region: "" },
+    { id: "3", name: "다고등학교", region: "강원특별자치도" },
+  ]);
+  assert.deepEqual(groups.map((g) => [g.region, g.schools.length]), [["강원특별자치도", 2], ["기타", 1]]);
+  // 새 소식은 날짜가 새 것부터
+  const dates = UPDATES.map((u) => u.date);
+  assert.deepEqual(dates, [...dates].sort().reverse());
+});

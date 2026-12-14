@@ -14,7 +14,7 @@ import {
 
 import { AppText, Card, Icon, Icons, SectionTitle } from '@/components/ui';
 import { repo, type Role, type School } from '@/data';
-import { appVersion, PRIVACY_URL } from '@/lib/config';
+import { appVersion, PRIVACY_URL, SITE_URL } from '@/lib/config';
 import { usePushStatus } from '@/lib/use-push-sync';
 import { usePrefs, type ColorMode, type TextScale } from '@/store/prefs';
 import { MaxContentWidth, MinTouch, Space, useColors, useFontScale } from '@/theme';
@@ -141,20 +141,32 @@ export default function Settings() {
         자동은 휴대폰의 밝은/어두운 화면 설정을 따라가요.
       </AppText>
 
+      <SectionTitle>도움말</SectionTitle>
+      <Card>
+        <Row
+          icon={Icons.info}
+          label="자주 묻는 질문"
+          sub="알림이 안 올 때, 첨부파일이 안 열릴 때"
+          chevron
+          onPress={() => openPage(SITE_URL && `${SITE_URL}/#faq`, '도움말')}
+        />
+        <Row
+          icon={Icons.school}
+          label="우리 학교가 없어요"
+          sub="알림 받는 학교 목록과 추가 요청 방법"
+          chevron
+          last
+          onPress={() => openPage(SITE_URL && `${SITE_URL}/#schools`, '학교 목록')}
+        />
+      </Card>
+
       <SectionTitle>정보</SectionTitle>
       <Card>
         <Row
           icon={Icons.lock}
           label="개인정보 처리방침"
           chevron
-          onPress={() => {
-            if (PRIVACY_URL) WebBrowser.openBrowserAsync(PRIVACY_URL);
-            else {
-              const msg = '개인정보 처리방침 페이지를 준비하고 있어요.';
-              if (Platform.OS === 'web') window.alert(msg);
-              else Alert.alert('준비 중', msg);
-            }
-          }}
+          onPress={() => openPage(PRIVACY_URL, '개인정보 처리방침')}
         />
         <Row icon={Icons.info} label="버전" right={<AppText muted>{appVersion()}</AppText>} last />
       </Card>
@@ -174,6 +186,17 @@ export default function Settings() {
       </Pressable>
     </ScrollView>
   );
+}
+
+/** 소개 사이트의 한 쪽을 앱 안 브라우저로 연다. 주소가 아직 없으면 준비 중 안내. */
+function openPage(url: string | null, what: string) {
+  if (url) {
+    WebBrowser.openBrowserAsync(url);
+    return;
+  }
+  const msg = `${what} 페이지를 준비하고 있어요.`;
+  if (Platform.OS === 'web') window.alert(msg);
+  else Alert.alert('준비 중', msg);
 }
 
 function Row({

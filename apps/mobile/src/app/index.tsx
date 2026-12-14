@@ -204,7 +204,7 @@ export default function Home() {
               </AppText>
             ) : (
               <UnreadSummary
-                count={visible.filter((p) => !isRead(p.id)).length}
+                count={visible.filter((p) => !isRead(p.id, p.first_seen_at)).length}
                 onMarkAll={() => markAllRead(visible.map((p) => p.id))}
               />
             )}
@@ -230,7 +230,7 @@ export default function Home() {
           <PostCard
             post={item}
             isNew={isNewPost(item)}
-            read={isRead(item.id)}
+            read={isRead(item.id, item.first_seen_at)}
             showSchool={schools.length > 1}
             onPress={() =>
               router.push({
