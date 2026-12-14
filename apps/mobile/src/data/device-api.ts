@@ -22,7 +22,7 @@ export interface DeviceApi {
   unregister(pushToken: string): Promise<void>;
 }
 
-/** 운영자 웹 주소 (예: https://homenotice.vercel.app). 없으면 아무 데도 보내지 않는다. */
+/** 운영자 웹 주소 (예: https://notice.comedu.app). 없으면 아무 데도 보내지 않는다. */
 const API_URL = (process.env.EXPO_PUBLIC_API_URL || '').replace(/\/+$/, '');
 
 async function send(method: 'POST' | 'DELETE', body: object): Promise<void> {

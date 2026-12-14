@@ -219,3 +219,9 @@
 - [x] 앱: 공지면 첨부파일 칸 대신 안내, 버튼을 "공지 내용 보기"로 (빠른 업데이트로 반영 가능)
 - [ ] 사용자 확인 필요: Supabase SQL Editor 에서 `006_school_notices.sql` 실행. 안 하면 공지 칸에 실행 안내만 보이고 나머지 화면은 그대로
 - [ ] 실제 기기로 공지 알림이 오는지 한 번 확인 (개발용 모드에서는 저장·숨기기·공지 페이지까지만 확인함)
+
+## 새 주소 (2026-12-15)
+- [x] 사이트 주소 `https://notice.comedu.app` (사용자의 Vercel 주소 comedu.app 의 하위 주소). 예전 주소 homenotice.vercel.app 도 계속 열림
+- [x] 인쇄 안내문 QR 이 새 주소를 가리킴 (`lib/public-info.js` SITE_URL 기본값)
+- [ ] 앱: EAS 환경변수 EXPO_PUBLIC_API_URL·EXPO_PUBLIC_PRIVACY_URL 을 새 주소로 바꾸고 빠른 업데이트로 보내기 (사용자 승인 후)
+- [ ] 스토어 등록 때 개인정보 처리방침 주소는 https://notice.comedu.app/privacy

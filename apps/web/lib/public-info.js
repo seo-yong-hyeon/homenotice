@@ -7,7 +7,7 @@ import { getStore } from "./store/index.js";
 export const CONTACT_EMAIL = env("NEXT_PUBLIC_CONTACT_EMAIL") || "syh13kr@gmail.com";
 
 /** 사이트 주소(인쇄용 안내문 QR 에 들어간다). 도메인을 바꾸면 환경변수만 바꾸면 된다. */
-export const SITE_URL = (env("NEXT_PUBLIC_SITE_URL") || "https://homenotice.vercel.app").replace(/\/+$/, "");
+export const SITE_URL = (env("NEXT_PUBLIC_SITE_URL") || "https://notice.comedu.app").replace(/\/+$/, "");
 
 export function appLinks() {
   return {
