@@ -24,7 +24,7 @@ export default function OnboardingRole() {
           <Icon name={Icons.bell} size={40} color={c.primaryText} />
         </View>
         <AppText variant="display" style={styles.center}>
-          가정통신문 알림
+          컴알림
         </AppText>
         <AppText muted style={[styles.center, { marginTop: Space.sm }]}>
           학교 홈페이지에 새 가정통신문이 올라오면{'\n'}바로 알려 드려요.

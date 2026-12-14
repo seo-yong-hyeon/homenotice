@@ -16,7 +16,7 @@ export default function PublicLayout({ children }) {
                 <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
               </svg>
             </span>
-            가정통신문 알림
+            컴알림
           </Link>
           <nav className="lp-nav" aria-label="주요 메뉴">
             <Link href="/#how">동작 방식</Link>
@@ -31,7 +31,7 @@ export default function PublicLayout({ children }) {
       <footer className="lp-foot">
         <div className="lp-wrap lp-foot-in">
           <div>
-            <strong>가정통신문 알림</strong>
+            <strong>컴알림</strong>
             <p>학교 홈페이지의 새 가정통신문을 학부모·학생 휴대폰으로 알려 드리는 무료 서비스</p>
           </div>
           <nav aria-label="아래 메뉴">

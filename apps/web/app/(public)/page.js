@@ -256,7 +256,7 @@ function PhoneMock() {
         <span className="lp-push-icon">알</span>
         <div>
           <div className="lp-push-top">
-            <b>가정통신문 알림</b>
+            <b>컴알림</b>
             <span>지금</span>
           </div>
           <div className="lp-push-title">○○중학교 새 가정통신문</div>

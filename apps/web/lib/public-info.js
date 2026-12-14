@@ -3,11 +3,14 @@
 import { env } from "./config.js";
 import { getStore } from "./store/index.js";
 
+/** 문의 이메일(개인정보 처리방침·학교 추가 요청에 공개). 운영자가 공개를 정한 주소. 환경변수로 바꿀 수 있다. */
+export const CONTACT_EMAIL = env("NEXT_PUBLIC_CONTACT_EMAIL") || "syh13kr@gmail.com";
+
 export function appLinks() {
   return {
     android: env("NEXT_PUBLIC_ANDROID_URL"),
     ios: env("NEXT_PUBLIC_IOS_URL"),
-    contact: env("NEXT_PUBLIC_CONTACT_EMAIL"),
+    contact: CONTACT_EMAIL,
   };
 }
 
@@ -39,6 +42,11 @@ export function groupByRegion(schools) {
 
 /** 바뀐 점 기록(새 것이 위). 소개 페이지 "새 소식"에 보인다. */
 export const UPDATES = [
+  {
+    date: "2026-12-14",
+    title: "새 이름 ‘컴알림’과 새 아이콘",
+    items: ["하늘색·핑크 종 아이콘", "개인정보 처리방침 문의처·시행일 확정", "앱을 다시 설치하지 않아도 1~2분 만에 업데이트"],
+  },
   {
     date: "2026-12-14",
     title: "소개 화면 새 단장",

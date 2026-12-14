@@ -1,17 +1,17 @@
 // 개인정보 처리방침 (앱 스토어 제출용 공개 주소: /privacy)
-// 빈칸(____)은 운영자가 채운다: 운영자 이름, 문의 이메일, 시행일.
+// 운영자 표기: 컴알림 운영자, 문의 이메일: lib/public-info.js 의 CONTACT_EMAIL, 시행일 2026-12-14.
 // 수집 항목을 바꾸면 이 문서와 앱 스토어의 "개인정보 라벨"을 함께 고쳐야 한다.
 
-export const metadata = { title: "개인정보 처리방침" };
+import { CONTACT_EMAIL } from "@/lib/public-info";
 
-const Blank = ({ children = "(빈칸)" }) => <span className="blank">{children}</span>;
+export const metadata = { title: "개인정보 처리방침" };
 
 export default function Privacy() {
   return (
     <div className="container narrow prose">
       <h1 style={{ marginTop: 16 }}>개인정보 처리방침</h1>
       <p className="muted">
-        「가정통신문 알림」(이하 “서비스”)은 학교 홈페이지에 새 가정통신문이 올라오면 앱으로 알려 주는 서비스입니다.
+        「컴알림」(이하 “서비스”)은 학교 홈페이지에 새 가정통신문이 올라오면 앱으로 알려 주는 서비스입니다.
         서비스는 <strong>회원가입과 로그인이 없으며, 이름·전화번호·이메일·학년·반 등 사람을 알아볼 수 있는 정보를 받지 않습니다.</strong>
       </p>
 
@@ -55,7 +55,7 @@ export default function Privacy() {
         <li>앱에서 학교 구독을 모두 해제하거나 알림을 끄면 해당 기기의 정보를 서버에서 삭제합니다.</li>
         <li>앱을 삭제하면 알림 토큰이 더 이상 쓸 수 없게 되며, 다음 알림 발송 때 이를 확인하는 즉시 삭제합니다.</li>
         <li>
-          위와 별개로 <Blank>6개월</Blank> 동안 앱을 한 번도 열지 않은 기기의 정보는 자동으로 삭제합니다.
+          위와 별개로 6개월 동안 앱을 한 번도 열지 않은 기기의 정보는 자동으로 삭제합니다.
         </li>
         <li>삭제한 정보는 복구할 수 없도록 데이터베이스에서 지웁니다.</li>
       </ul>
@@ -107,13 +107,13 @@ export default function Privacy() {
 
       <h2>9. 문의처 (개인정보 보호책임자)</h2>
       <ul>
-        <li>운영자: <Blank /></li>
-        <li>이메일: <Blank /></li>
+        <li>운영자: 컴알림 운영자</li>
+        <li>이메일: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
       </ul>
 
       <h2>10. 방침의 변경</h2>
       <p>이 방침을 바꿀 때는 시행 7일 전에 이 페이지와 앱 공지로 알립니다.</p>
-      <p className="muted">시행일: <Blank>20__년 __월 __일</Blank></p>
+      <p className="muted">시행일: 2026년 12월 14일</p>
     </div>
   );
 }

@@ -149,7 +149,7 @@
 - [x] Supabase Cron(004) 켬 — 11:35 에 자동 수집 1회 확인(RSS 20개, 새 글 0)
 - [x] 첫 학교: 세연중학교 등록 → 첫 수집(기존 글 20개 저장, 알림 없음) → 운영 시작
 - [x] 앱: Expo 계정·EAS 프로젝트 ID, `apps/mobile/.env`(API·Supabase·개인정보 처리방침 주소), 휴대폰에서 확인 (2026-12-09)
-- [ ] 개인정보 처리방침 빈칸(운영자 이름·문의 이메일·시행일)
+- [x] 개인정보 처리방침 빈칸: 운영자 '컴알림 운영자', 문의 이메일(운영자가 공개 승인), 시행일 2026-12-14
 - [x] 안드로이드 알림: Firebase 프로젝트(패키지 `kr.homenotice.app`) → google-services.json, FCM V1 키를 Expo 에 등록 → 시험용 apk (2026-12-09)
   - 시험용 apk 를 운영자 휴대폰에 설치 → 기기 등록(안드로이드·학부모·세연중) → 시험 알림 도착, 누르면 상세로 이동까지 확인.
   - 배운 것: `.env.local` 은 빌드 서버로 안 올라간다. 앱 공개 값 4개는 EAS 환경변수(preview·production)에 따로 넣어야 한다(`apps/mobile/README.md`).
@@ -192,3 +192,10 @@
 - [x] 마지막 시험용 apk 빌드 → 운영자 휴대폰에 덮어 설치 → 첫 빠른 업데이트(설정의 버전 칸에 업데이트 날짜) 도착 확인
 - 앞으로: 화면·기능(자바스크립트)만 바꾸면 `eas update --channel preview --environment preview` 로 1~2분. 앱 이름·아이콘·새 네이티브 부품은 다시 빌드(`apps/mobile/README.md`)
 - 참고: `npx expo-doctor` 가 Expo 부품 5개의 새 작은 버전(patch)이 있다고 알림. 급하지 않음, 다음 빌드 때 함께 올리기
+
+## 스토어 준비 (2026-12-14, feat/store-ready)
+- [x] 앱 이름 '컴알림'(앱·웹 제목·개인정보 처리방침). 패키지 이름 `kr.homenotice.app` 은 그대로(사용자에게 안 보임)
+- [x] 새 아이콘: 하늘색→핑크 바탕에 흰 종 + 새 글 점. `apps/mobile/scripts/make-icons.py` 로 다시 만들 수 있음. 웹 탭 아이콘도 같은 그림
+- [x] 문의 이메일은 `lib/public-info.js` 의 CONTACT_EMAIL(환경변수 `NEXT_PUBLIC_CONTACT_EMAIL` 로 바꿀 수 있음)
+- [ ] 이름·아이콘은 앱 뼈대라 다시 빌드해야 휴대폰에 보임(빠른 업데이트로는 안 됨)
+- [ ] 사용자 확인 필요: Google Play 개발자 계정(등록비 25달러, 본인 인증) → 스토어용 빌드(aab) → 비공개 테스트 → 정식 출시

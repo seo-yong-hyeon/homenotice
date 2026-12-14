@@ -1,7 +1,7 @@
 import "./globals.css";
 
 export const metadata = {
-  title: { default: "가정통신문 알림", template: "%s · 가정통신문 알림" },
+  title: { default: "컴알림 · 새 가정통신문 알림", template: "%s · 컴알림" },
   description: "학교 홈페이지에 새 가정통신문이 올라오면 학부모·학생에게 알려 드리는 서비스",
 };
 
