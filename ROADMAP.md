@@ -186,3 +186,9 @@
 ### 참고 (학교 쪽 사정)
 - 광주 새 누리집 일부 학교(광덕고·고실초·각화초), 서울 역삼중·가재울고 등은 가정통신문 게시판이 회원 전용 → 학교에 공개 요청 필요
 - 미지원: 사립·자체 홈페이지(서울 경복초·계성초 등), 광주 일부 서버(HTTP 헤더 오류 HPE_INVALID_HEADER_TOKEN)
+
+## 빠른 업데이트 (2026-12-14, feat/eas-update)
+- [x] 앱에 EAS Update(expo-updates 58.0.23) 설정. runtimeVersion 은 fingerprint, 시험용은 `preview` 채널·스토어용은 `production` 채널
+- [x] 마지막 시험용 apk 빌드 → 운영자 휴대폰에 덮어 설치 → 첫 빠른 업데이트(설정의 버전 칸에 업데이트 날짜) 도착 확인
+- 앞으로: 화면·기능(자바스크립트)만 바꾸면 `eas update --channel preview --environment preview` 로 1~2분. 앱 이름·아이콘·새 네이티브 부품은 다시 빌드(`apps/mobile/README.md`)
+- 참고: `npx expo-doctor` 가 Expo 부품 5개의 새 작은 버전(patch)이 있다고 알림. 급하지 않음, 다음 빌드 때 함께 올리기
