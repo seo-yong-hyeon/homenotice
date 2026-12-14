@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LandingMotion from "@/components/LandingMotion";
 import { activeSchools, appLinks, groupByRegion, UPDATES } from "@/lib/public-info";
 
 // 학교 목록은 10분마다 새로 읽는다(방문할 때마다 데이터베이스를 읽지 않게).
@@ -22,6 +23,12 @@ const FLOATS = [
   { icon: "📎", text: "첨부파일 바로 열기" },
   { icon: "🏫", text: "학교만 고르면 끝" },
   { icon: "🔒", text: "가입·로그인 없음" },
+];
+
+const STORY = [
+  { title: "학교 홈페이지에 새 글", body: "선생님이 가정통신문 게시판에 새 글을 올려요." },
+  { title: "컴알림이 확인해요", body: "10분마다 게시판 첫 페이지를 조용히 살펴보고, 새 글을 찾아내요." },
+  { title: "휴대폰에 알림 도착", body: "고른 학교의 새 통신문만 알려 드려요. 누르면 바로 원문이 열려요." },
 ];
 
 const CHANGES = [
@@ -63,6 +70,7 @@ export default async function Home() {
 
   return (
     <>
+      <LandingMotion />
       {/* 첫 화면: 가운데 제목 + 둘레에 떠 있는 기능 이름표 */}
       <section className="lp-hero">
         <div className="lp-blob lp-blob-a" aria-hidden />
@@ -116,16 +124,40 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* 알림이 오기까지: 스크롤하는 동안 화면이 멈춰 있고 장면이 바뀐다 */}
+      <section className="lp-story" data-story data-steps="3" data-step="2" aria-label="알림이 오기까지">
+        <div className="lp-story-pin">
+          <div className="lp-wrap lp-story-in">
+            <div className="lp-story-text">
+              <span className="lp-kicker">알림이 오기까지</span>
+              <ol>
+                {STORY.map((st, i) => (
+                  <li key={st.title} className={`lp-story-step lp-story-step-${i}`}>
+                    <b>{i + 1}</b>
+                    <div>
+                      <h3>{st.title}</h3>
+                      <p>{st.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <div className="lp-story-bar" aria-hidden><span /></div>
+            </div>
+            <StoryStage />
+          </div>
+        </div>
+      </section>
+
       {/* 달라지는 점 */}
       <section className="lp-sec">
         <div className="lp-wrap">
-          <header className="lp-head lp-head-center">
+          <header data-reveal className="lp-head lp-head-center">
             <span className="lp-kicker">달라지는 점</span>
             <h2>컴알림을 쓰면 이렇게 바뀌어요</h2>
           </header>
           <div className="lp-changes">
-            {CHANGES.map((c) => (
-              <div key={c.after} className="lp-change">
+            {CHANGES.map((c, i) => (
+              <div key={c.after} data-reveal className="lp-change" style={{ "--d": `${i * 90}ms` }}>
                 <span className="lp-change-icon" aria-hidden>{c.icon}</span>
                 <p className="lp-before">{c.before}</p>
                 <p className="lp-after">{c.after}</p>
@@ -139,13 +171,13 @@ export default async function Home() {
       {/* 이용 방법 */}
       <section id="how" className="lp-sec">
         <div className="lp-wrap">
-          <header className="lp-head">
+          <header data-reveal className="lp-head">
             <span className="lp-kicker">이용 방법</span>
             <h2>세 번만 누르면 끝나요</h2>
           </header>
           <ol className="lp-steps">
             {STEPS.map((s) => (
-              <li key={s.n}>
+              <li key={s.n} data-reveal style={{ "--d": `${s.n * 90 - 90}ms` }}>
                 <span className="lp-step-n">{s.n}</span>
                 <h3>{s.title}</h3>
                 <p>{s.body}</p>
@@ -154,7 +186,7 @@ export default async function Home() {
           </ol>
           <div className="lp-feats">
             {FEATURES.map((f) => (
-              <div key={f.title} className="lp-feat">
+              <div key={f.title} data-reveal className="lp-feat">
                 <span className="lp-feat-icon" aria-hidden>{f.icon}</span>
                 <div>
                   <h3>{f.title}</h3>
@@ -169,7 +201,7 @@ export default async function Home() {
       {/* 학교 찾기 */}
       <section id="schools" className="lp-sec lp-sec-soft">
         <div className="lp-wrap">
-          <header className="lp-head">
+          <header data-reveal className="lp-head">
             <span className="lp-kicker">학교 찾기</span>
             <h2>지금 알림을 받을 수 있는 학교</h2>
             <p>운영자가 학교 홈페이지 게시판을 직접 확인하고 등록했어요.</p>
@@ -190,7 +222,7 @@ export default async function Home() {
           ) : (
             <p className="lp-muted">곧 첫 학교가 등록될 예정이에요.</p>
           )}
-          <div className="lp-request">
+          <div data-reveal className="lp-request">
             <div>
               <strong>우리 학교가 없나요?</strong>
               <p>학교 이름과 지역을 알려 주시면 게시판을 확인해서 등록해 드릴게요.</p>
@@ -207,7 +239,7 @@ export default async function Home() {
       {/* 중간 바로가기 띠 */}
       <section className="lp-band-wrap">
         <div className="lp-wrap">
-          <a className="lp-band" href={android || "#start"}>
+          <a data-reveal className="lp-band" href={android || "#start"}>
             <span>오늘부터 우리 학교 소식을 휴대폰으로 받아 보세요</span>
             <span className="lp-band-go">
               시작하기 <span className="lp-arrow" aria-hidden>→</span>
@@ -219,7 +251,7 @@ export default async function Home() {
       {/* 개인정보 */}
       <section id="privacy" className="lp-sec">
         <div className="lp-wrap">
-          <header className="lp-head">
+          <header data-reveal className="lp-head">
             <span className="lp-kicker">개인정보</span>
             <h2>필요한 것만, 아주 조금만</h2>
             <p>
@@ -228,7 +260,7 @@ export default async function Home() {
             </p>
           </header>
           <div className="lp-compare">
-            <div className="lp-compare-col lp-keep">
+            <div data-reveal className="lp-compare-col lp-keep">
               <h3>저장하는 것</h3>
               <ul>
                 {KEEP.map((k) => (
@@ -237,7 +269,7 @@ export default async function Home() {
               </ul>
               <p>알림을 끄면 바로, 반년 동안 앱을 안 열면 자동으로 지워요.</p>
             </div>
-            <div className="lp-compare-col lp-never">
+            <div data-reveal className="lp-compare-col lp-never" style={{ "--d": "120ms" }}>
               <h3>절대 묻지 않는 것</h3>
               <ul>
                 {NEVER.map((k) => (
@@ -253,14 +285,14 @@ export default async function Home() {
       {/* 학교 홈페이지 배려 */}
       <section className="lp-sec lp-sec-soft">
         <div className="lp-wrap">
-          <header className="lp-head">
+          <header data-reveal className="lp-head">
             <span className="lp-kicker">학교 홈페이지 배려</span>
             <h2>학교 서버에 부담 주지 않게</h2>
             <p>사람이 가끔 들어가 보는 정도로만 조용히 확인해요.</p>
           </header>
           <div className="lp-stats">
-            {POLITE.map((p) => (
-              <div key={p.label} className="lp-stat">
+            {POLITE.map((p, i) => (
+              <div key={p.label} data-reveal className="lp-stat" style={{ "--d": `${i * 80}ms` }}>
                 <b>{p.big}</b>
                 <span>{p.label}</span>
               </div>
@@ -272,14 +304,14 @@ export default async function Home() {
       {/* 이런 분께 좋아요 (실제 후기가 아니라 쓰임새 예시) */}
       <section id="voices" className="lp-sec">
         <div className="lp-wrap">
-          <header className="lp-head lp-head-center">
+          <header data-reveal className="lp-head lp-head-center">
             <span className="lp-kicker">이런 분께 좋아요</span>
             <h2>가정마다 쓰는 모습은 달라도</h2>
             <p>컴알림이 특히 도움이 되는 경우를 모았어요.</p>
           </header>
           <div className="lp-voices">
-            {VOICES.map((v) => (
-              <figure key={v.who} className="lp-voice">
+            {VOICES.map((v, i) => (
+              <figure key={v.who} data-reveal className="lp-voice" style={{ "--d": `${i * 90}ms` }}>
                 <span className="lp-voice-mark" aria-hidden>“</span>
                 <blockquote>{v.text}</blockquote>
                 <figcaption>
@@ -291,7 +323,7 @@ export default async function Home() {
                 </figcaption>
               </figure>
             ))}
-            <div className="lp-voice lp-voice-ask">
+            <div data-reveal className="lp-voice lp-voice-ask">
               <b>써 보신 이야기를 들려주세요</b>
               <p>좋았던 점, 불편했던 점 모두 다음 업데이트에 반영할게요.</p>
               {contact ? (
@@ -307,7 +339,7 @@ export default async function Home() {
       {/* 도움말 */}
       <section id="faq" className="lp-sec">
         <div className="lp-wrap">
-          <header className="lp-head">
+          <header data-reveal className="lp-head">
             <span className="lp-kicker">도움말</span>
             <h2>궁금한 점</h2>
           </header>
@@ -325,7 +357,7 @@ export default async function Home() {
       {/* 시작하기 */}
       <section id="start" className="lp-sec lp-end">
         <div className="lp-wrap">
-          <div className="lp-cta-card">
+          <div data-reveal className="lp-cta-card">
             <img src="/icon.png" alt="" width="88" height="88" className="lp-cta-icon" />
             <h2>컴알림으로 시작해 보세요</h2>
             <p>설치하고 학교만 고르면 오늘부터 알림을 받아요.</p>
@@ -357,7 +389,7 @@ function PhoneShowcase() {
   ];
   return (
     <div className="lp-wrap lp-show" aria-hidden>
-      <div className="lp-phone">
+      <div className="lp-phone" data-tilt>
         <div className="lp-phone-notch" />
         <div className="lp-phone-time">8:30</div>
         <div className="lp-phone-date">12월 15일 화요일</div>
@@ -375,6 +407,55 @@ function PhoneShowcase() {
               </div>
             </div>
           ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** 이야기 구역의 무대: 학교 게시판 → 확인 → 휴대폰 알림 (예시 글) */
+function StoryStage() {
+  const rows = ["학부모 상담 주간 운영 안내", "급식 식단표(12월)", "학교폭력 예방 교육 안내"];
+  return (
+    <div className="lp-stage" aria-hidden>
+      <div className="lp-board">
+        <div className="lp-board-bar">
+          <i /><i /><i />
+          <span>○○중학교 › 가정통신문</span>
+        </div>
+        <ul>
+          <li className="lp-board-new">
+            <em>새 글</em>겨울방학 방과후학교 수강 신청
+          </li>
+          {rows.map((r) => (
+            <li key={r}>{r}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="lp-path">
+        <span className="lp-path-dot" />
+        <em className="lp-path-tag">🔍 10분마다 확인</em>
+      </div>
+
+      <div className="lp-mini">
+        <div className="lp-mini-notch" />
+        <div className="lp-mini-time">8:42</div>
+        <div className="lp-mini-note">
+          <img src="/icon.png" alt="" width="30" height="30" />
+          <div>
+            <div className="lp-note-top">
+              <b>컴알림</b>
+              <span>지금</span>
+            </div>
+            <div className="lp-note-title">○○중학교 새 가정통신문</div>
+            <div className="lp-note-body">겨울방학 방과후학교 수강 신청</div>
+          </div>
+        </div>
+        <div className="lp-tags">
+          <span className="lp-tag lp-tag-0">↑ 어느 학교 소식인지</span>
+          <span className="lp-tag lp-tag-1">↑ 통신문 제목까지</span>
+          <span className="lp-tag lp-tag-2">누르면 원문이 바로 열려요</span>
         </div>
       </div>
     </div>
