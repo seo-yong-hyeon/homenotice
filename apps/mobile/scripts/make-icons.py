@@ -1,4 +1,4 @@
-# 컴알림 앱 아이콘 만들기: 하늘색→핑크 바탕에 흰 종, 오른쪽 위에 '새 글' 점.
+# 컴알림 앱 아이콘 만들기: 하늘색→핑크 바탕에 흰 'C' 고리, 그 안에 종, C 가 열린 자리에 '새 글' 점.
 # 소개 사이트(apps/web)와 같은 색 조합. 색이나 모양을 바꾸면 이 파일을 고치고 다시 실행한다.
 #   python apps/mobile/scripts/make-icons.py
 # 만드는 파일: apps/mobile/assets/images/*.png, apps/web/app/icon.png, apps/web/app/apple-icon.png
@@ -64,6 +64,39 @@ def bell_layer(size, scale, color=WHITE, dot=True):
     return im.resize((size, size), Image.LANCZOS)
 
 
+def c_bell_layer(size, scale, color=WHITE, dot=True):
+    """투명 바탕에 'C' 고리와 그 안의 종. scale 은 캔버스 대비 C 지름(0~1)."""
+    S = size * SS
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    cx = cy = S / 2
+    R = S * scale / 2          # C 바깥 반지름
+    w = R * 0.30               # C 두께
+    r_mid = R - w / 2
+    # C: 오른쪽이 열린 고리 (PIL 각도: 0=3시, 시계 방향)
+    gap = 52                   # 열린 각도의 절반
+    d.arc([cx - R, cy - R, cx + R, cy + R], start=gap, end=360 - gap, fill=color, width=round(w))
+    # 끝을 둥글게
+    import math
+    for ang in (gap, -gap):
+        x = cx + r_mid * math.cos(math.radians(ang))
+        y = cy + r_mid * math.sin(math.radians(ang))
+        d.ellipse([x - w / 2, y - w / 2, x + w / 2, y + w / 2], fill=color)
+    # 가운데 종(점 없이)
+    bell = bell_layer(S, scale * 0.50, color=color, dot=False)
+    im.alpha_composite(bell, (round(S * scale * 0.02), round(-S * scale * 0.01)))
+    if dot:
+        # C 가 열린 위쪽 끝 바깥에 '새 글' 점
+        ang = -gap + 6
+        x = cx + (R + w * 0.15) * math.cos(math.radians(ang)) + w * 0.25
+        y = cy + (R + w * 0.15) * math.sin(math.radians(ang)) - w * 0.1
+        rr = w * 0.78
+        d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=WHITE)
+        rr = w * 0.56
+        d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=DOT)
+    return im.resize((size, size), Image.LANCZOS)
+
+
 def save(im, path):
     path.parent.mkdir(parents=True, exist_ok=True)
     im.save(path, optimize=True)
@@ -72,17 +105,17 @@ def save(im, path):
 
 def full_icon(size):
     bg = gradient(size)
-    bg.alpha_composite(bell_layer(size, 0.50))
+    bg.alpha_composite(c_bell_layer(size, 0.58))
     return bg
 
 
 save(full_icon(1024), IMG / "icon.png")
 save(gradient(512), IMG / "android-icon-background.png")
 # 안드로이드 적응형 아이콘: 가운데 66% 안전 구역 안에 들어가게
-save(bell_layer(512, 0.40), IMG / "android-icon-foreground.png")
-mono = bell_layer(432, 0.40, dot=False)
+save(c_bell_layer(512, 0.54), IMG / "android-icon-foreground.png")
+mono = c_bell_layer(432, 0.54, dot=False)
 save(mono, IMG / "android-icon-monochrome.png")
-save(bell_layer(512, 0.62, dot=False), IMG / "splash-icon.png")
+save(c_bell_layer(512, 0.70, dot=False), IMG / "splash-icon.png")
 save(full_icon(48), IMG / "favicon.png")
 # 웹 사이트 탭 아이콘(Next.js 가 app/icon.png 를 자동으로 씀)
 save(full_icon(512), WEB / "icon.png")
