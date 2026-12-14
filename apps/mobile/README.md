@@ -44,6 +44,17 @@ npx eas-cli@28.2.0 build --platform android --profile preview
 ```
 시험용 apk 가 만들어지면 빌드 페이지의 Install QR 로 휴대폰에 설치한다.
 
+### 빠른 업데이트 (EAS Update)
+화면·글·기능(자바스크립트)만 바꿨으면 다시 빌드하지 않고 1~2분 안에 설치된 앱으로 보낸다.
+
+```powershell
+npx eas-cli@28.2.0 update --channel preview --environment preview --message "바꾼 내용"
+```
+- 앱은 켤 때 새 버전을 받아 두고, **다음에 켤 때** 바뀐 화면이 나온다(껐다 켜기 두 번).
+- 앱 이름·아이콘·새 부품(네이티브 라이브러리) 추가·Expo SDK 올리기처럼 뼈대가 바뀌면 다시 빌드해야 한다.
+  `runtimeVersion` 이 fingerprint 방식이라, 뼈대가 바뀐 업데이트는 옛 앱에 잘못 들어가지 않는다.
+- 채널: 시험용 앱(preview) ↔ `preview`, 스토어용(production) ↔ `production`.
+
 ## 화면
 
 | 주소 | 화면 |

@@ -58,6 +58,14 @@
         "projectId": "61241842-7288-4b61-ad58-f8d944de4b98"
       }
     },
-    "owner": "comedu"
+    "owner": "comedu",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/61241842-7288-4b61-ad58-f8d944de4b98",
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0
+    }
   }
 }
