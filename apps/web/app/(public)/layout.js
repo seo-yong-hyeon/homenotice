@@ -19,7 +19,13 @@ export default function PublicLayout({ children }) {
             <Link href="/#privacy">개인정보</Link>
             <Link href="/#faq">도움말</Link>
           </nav>
-          <a className="lp-btn lp-btn-grad lp-btn-sm" href={appHref}>앱 받기</a>
+          <div className="lp-top-actions">
+            {/* 운영자 화면으로 바로 가기: 로그인돼 있으면 관리 화면, 아니면 로그인 화면이 열린다 */}
+            <Link href="/admin" className="lp-login" prefetch={false}>
+              로그인
+            </Link>
+            <a className="lp-btn lp-btn-grad lp-btn-sm" href={appHref}>앱 받기</a>
+          </div>
         </div>
       </header>
       <main id="main" className="lp-main">{children}</main>
