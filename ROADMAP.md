@@ -223,5 +223,5 @@
 ## 새 주소 (2026-12-15)
 - [x] 사이트 주소 `https://notice.comedu.app` (사용자의 Vercel 주소 comedu.app 의 하위 주소). 예전 주소 homenotice.vercel.app 도 계속 열림
 - [x] 인쇄 안내문 QR 이 새 주소를 가리킴 (`lib/public-info.js` SITE_URL 기본값)
-- [ ] 앱: EAS 환경변수 EXPO_PUBLIC_API_URL·EXPO_PUBLIC_PRIVACY_URL 을 새 주소로 바꾸고 빠른 업데이트로 보내기 (사용자 승인 후)
+- [x] 앱: EAS 환경변수 EXPO_PUBLIC_API_URL·EXPO_PUBLIC_PRIVACY_URL(preview·production)을 새 주소로 바꾸고 빠른 업데이트(preview) 보냄. 12월 14일 빌드(지문 229019b…)에만 들어감, 그 전 빌드는 다시 설치해야 새 주소
 - [ ] 스토어 등록 때 개인정보 처리방침 주소는 https://notice.comedu.app/privacy
