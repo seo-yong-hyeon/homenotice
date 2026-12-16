@@ -163,6 +163,23 @@ export function findVacation(events, today) {
   return { name: v.name, start: v.start, end: v.end, status: "upcoming", days: daysBetween(today, v.start) };
 }
 
+/** 시험으로 보는 행사 이름: 1회고사·기말고사·중간고사·모의고사·학력평가·졸업시험 등 */
+const EXAM = /고사|시험|학력평가|모의평가/;
+/** 이름에 '시험'이 있어도 시험이 아닌 것(감독·결과 안내 등) */
+const NOT_EXAM = /감독|결과|발표|성적|확인|준비|원서/;
+
+/**
+ * 시험 D-day. 시험 중이면 끝나는 날을, 아니면 다가오는 시험 시작일을 알려 준다.
+ * events 는 parseEvents 결과(학년을 골랐으면 그 학년 시험만 들어 있다).
+ * @returns {{name, start, end, status:'upcoming'|'ongoing', days:number} | null}
+ */
+export function findExam(events, today) {
+  const e = events.find((x) => EXAM.test(x.name) && !NOT_EXAM.test(x.name) && x.end >= today);
+  if (!e) return null;
+  if (e.start <= today) return { name: e.name, start: e.start, end: e.end, status: "ongoing", days: daysBetween(today, e.end) };
+  return { name: e.name, start: e.start, end: e.end, status: "upcoming", days: daysBetween(today, e.start) };
+}
+
 /** 시간표 행들 → [{ date, periods:[{ period, subject }] }] (같은 교시가 여러 줄이면 한 번만, 다르면 "/"로 잇는다) */
 export function parseTimetable(rows) {
   const byDate = new Map();
@@ -238,13 +255,13 @@ async function safe(label, fn, fallback, errors) {
  * 학교 한 곳의 학교생활 정보.
  * @param school  schools 표의 행 (neis_office, neis_code, level 필요)
  * @param opts.grade, opts.class  시간표용(기기에만 저장된 값). 없으면 시간표는 null.
- * @returns {{ today, meals, events, vacation, timetable, classes, errors }}
+ * @returns {{ today, meals, events, vacation, exam, timetable, classes, errors }}
  */
 export async function getSchoolLife(school, { grade, class: klass, now = new Date(), key = process.env.NEIS_API_KEY, fetchImpl = fetch } = {}) {
   const today = kstDate(now);
   const errors = [];
   if (!school?.neis_office || !school?.neis_code) {
-    return { today, available: false, meals: [], events: [], vacation: null, timetable: null, classes: {}, errors };
+    return { today, available: false, meals: [], events: [], vacation: null, exam: null, timetable: null, classes: {}, errors };
   }
   const base = { ATPT_OFCDC_SC_CODE: school.neis_office, SD_SCHUL_CODE: school.neis_code };
   const ctx = (revalidate) => ({ key, fetchImpl, revalidate });
@@ -265,5 +282,5 @@ export async function getSchoolLife(school, { grade, class: klass, now = new Dat
       : null,
   ]);
 
-  return { today, available: true, meals, events, vacation: findVacation(events, today), timetable, classes, errors };
+  return { today, available: true, meals, events, vacation: findVacation(events, today), exam: findExam(events, today), timetable, classes, errors };
 }

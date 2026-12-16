@@ -31,6 +31,8 @@ export type SchoolLife = {
   meals: Meal[];
   events: SchoolEvent[];
   vacation: Vacation | null;
+  /** 다가오는(또는 진행 중인) 시험. 학년을 골랐으면 그 학년 시험. 예전에 보관한 정보에는 없을 수 있다 */
+  exam?: Vacation | null;
   timetable: Timetable | null;
   /** 학년 → 반 목록 (학년·반 고르기용) */
   classes: Record<string, string[]>;
@@ -107,7 +109,10 @@ export function dDay(days: number): string {
   return days <= 0 ? 'D-DAY' : `D-${days}`;
 }
 
-/** 방학 한 줄: '겨울방학까지 D-21' / '겨울방학 중 · 2월 28일까지' */
+/**
+ * 방학·시험 한 줄: '겨울방학까지 D-21' / '겨울방학 중 · 2월 28일까지'
+ * (시험도 같은 모양: '2학기 2회고사까지 D-12')
+ */
 export function vacationLine(v: Vacation): string {
   if (v.status === 'upcoming') return `${v.name}까지 ${dDay(v.days)}`;
   const { m, d } = parts(v.end);
@@ -160,6 +165,13 @@ function mockLife(schoolId: string, gc?: GradeClass): SchoolLife {
       end: addDays(today, 74),
       status: 'upcoming',
       days: 21,
+    },
+    exam: {
+      name: '2학기 기말고사',
+      start: addDays(today, 12),
+      end: addDays(today, 14),
+      status: 'upcoming',
+      days: 12,
     },
     timetable: gc
       ? {

@@ -22,6 +22,9 @@ const light = {
   newBadgeText: '#FFFFFF',
   danger: '#B91C1C',
   success: '#15803D',
+  /** 시험 D-day 처럼 눈에 띄어야 하는 것 */
+  warnSoft: '#FEF3C7',
+  warnText: '#78350F',
 };
 
 const dark: typeof light = {
@@ -38,6 +41,8 @@ const dark: typeof light = {
   newBadgeText: '#1A0E05',
   danger: '#F87171',
   success: '#4ADE80',
+  warnSoft: '#3B2A0A',
+  warnText: '#FCD34D',
 };
 
 export type ThemeColors = typeof light;

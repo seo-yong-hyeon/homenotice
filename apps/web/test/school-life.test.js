@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   addDays, daysBetween, kstDate, schoolWeek, schoolYear, neisRows,
-  parseMeals, parseEvents, findVacation, parseTimetable, parseClasses, parseGradeClass, getSchoolLife,
+  parseMeals, parseEvents, findVacation, findExam, parseTimetable, parseClasses, parseGradeClass, getSchoolLife,
 } from "../lib/school-life.js";
 
 const load = (name) => JSON.parse(readFileSync(new URL(`./fixtures/neis-${name}.json`, import.meta.url), "utf8"));
@@ -122,6 +122,7 @@ test("getSchoolLife: 학년·반이 있으면 시간표까지, 없으면 시간�
   assert.equal(life.available, true);
   assert.equal(life.meals.length, 5);
   assert.equal(life.vacation.days, 21);
+  assert.equal(life.exam, null); // 12월 16일 뒤로는 시험이 없다
   assert.equal(life.timetable.grade, "1");
   assert.equal(life.timetable.week.length, 5);
   assert.deepEqual(life.classes, { 1: ["1", "2"] });
@@ -149,4 +150,23 @@ test("getSchoolLife: 나이스 코드가 없는 학교는 부르지 않는다", 
   const life = await getSchoolLife({ level: "중학교" }, { now: NOW, fetchImpl: neis.fetchImpl });
   assert.equal(life.available, false);
   assert.equal(neis.calls.length, 0);
+});
+
+test("시험 D-day: 다가오는 시험, 시험 중, 학년별", () => {
+  const rows = neisRows(SCHEDULE, "SchoolSchedule"); // 2학기 2회고사(12/1~12/2)는 2학년만
+  const g2 = parseEvents(rows, { grade: "2" });
+  assert.deepEqual(findExam(g2, "2026-11-20"), {
+    name: "2학기 2회고사", start: "2026-12-01", end: "2026-12-02", status: "upcoming", days: 11,
+  });
+  const during = findExam(g2, "2026-12-01");
+  assert.equal(during.status, "ongoing");
+  assert.equal(during.days, 1);
+  assert.equal(findExam(g2, "2026-12-03"), null); // 끝난 시험은 없음
+  assert.equal(findExam(parseEvents(rows, { grade: "1" }), "2026-11-20"), null); // 1학년은 시험 없음
+  // 시험이 아닌 '시험' 행사는 건너뛴다
+  const ev = [
+    { start: "2027-03-05", end: "2027-03-05", name: "시험 결과 발표", holiday: false },
+    { start: "2027-03-10", end: "2027-03-10", name: "전국연합학력평가", holiday: false },
+  ];
+  assert.equal(findExam(ev, "2027-03-02").name, "전국연합학력평가");
 });

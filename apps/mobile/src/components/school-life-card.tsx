@@ -64,12 +64,24 @@ export function SchoolLifeCard({
         <Icon name={Icons.chevron} size={22} color={c.textSecondary} />
       </View>
 
-      {life.vacation ? (
-        <View style={[styles.vacation, { backgroundColor: c.primarySoft }]}>
-          <Icon name={Icons.vacation} size={20} color={c.primary} />
-          <AppText style={{ color: c.primary, fontWeight: '800' }}>
-            {vacationLine(life.vacation)}
-          </AppText>
+      {life.exam || life.vacation ? (
+        <View style={styles.ddays}>
+          {life.exam ? (
+            <View style={[styles.vacation, { backgroundColor: c.warnSoft }]}>
+              <Icon name={Icons.exam} size={20} color={c.warnText} />
+              <AppText style={{ color: c.warnText, fontWeight: '800' }}>
+                {vacationLine(life.exam)}
+              </AppText>
+            </View>
+          ) : null}
+          {life.vacation ? (
+            <View style={[styles.vacation, { backgroundColor: c.primarySoft }]}>
+              <Icon name={Icons.vacation} size={20} color={c.primary} />
+              <AppText style={{ color: c.primary, fontWeight: '800' }}>
+                {vacationLine(life.vacation)}
+              </AppText>
+            </View>
+          ) : null}
         </View>
       ) : null}
 
@@ -131,6 +143,7 @@ const styles = StyleSheet.create({
     gap: Space.md,
   },
   head: { flexDirection: 'row', alignItems: 'center', gap: Space.sm },
+  ddays: { flexDirection: 'row', flexWrap: 'wrap', gap: Space.sm },
   vacation: {
     flexDirection: 'row',
     alignItems: 'center',
