@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 
 import { PostCard } from '@/components/post-card';
+import { SchoolLifeCard } from '@/components/school-life-card';
 import { matchesQuery, SearchField } from '@/components/search-field';
 import {
   AppText,
@@ -188,6 +189,14 @@ export default function Home() {
         }
         ListHeaderComponent={
           <View style={{ gap: Space.md }}>
+            {/* 학교생활 요약(급식·시간표·방학 D-day). 학교 하나만 보는 중이면 그 학교만. */}
+            {(activeFilter ? schools.filter((s) => s.id === activeFilter) : schools).map((s) => (
+              <SchoolLifeCard
+                key={s.id}
+                schoolId={s.id}
+                schoolName={schools.length > 1 ? s.name : undefined}
+              />
+            ))}
             <SearchField
               value={query}
               onChangeText={setQuery}

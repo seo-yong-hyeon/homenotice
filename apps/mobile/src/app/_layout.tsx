@@ -72,6 +72,7 @@ function Navigator() {
         <Stack.Protected guard={prefs.onboarded}>
           <Stack.Screen name="index" options={{ title: '가정통신문' }} />
           <Stack.Screen name="post/[id]" options={{ title: '통신문' }} />
+          <Stack.Screen name="school/[id]" options={{ title: '학교생활' }} />
           <Stack.Screen name="settings/index" options={{ title: '설정' }} />
           <Stack.Screen name="settings/schools" options={{ title: '구독 학교 관리' }} />
         </Stack.Protected>
