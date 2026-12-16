@@ -100,6 +100,7 @@ export const Icons = {
   calendar: { ios: 'calendar', android: 'calendar_month', web: 'calendar_month' },
   clock: { ios: 'clock', android: 'schedule', web: 'schedule' },
   vacation: { ios: 'sun.max', android: 'beach_access', web: 'beach_access' },
+  exam: { ios: 'pencil.and.outline', android: 'edit_note', web: 'edit_note' },
 } satisfies Record<string, IconName>;
 
 /* 버튼 ------------------------------------------------------------------ */

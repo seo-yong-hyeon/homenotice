@@ -19,6 +19,7 @@ import {
   rangeLabel,
   weekdayOf,
   type SchoolLife,
+  type Vacation,
   type TimetableDay,
 } from '@/data/school-life';
 import { allergyNames } from '@/lib/allergy';
@@ -99,7 +100,7 @@ export default function SchoolLifeScreen() {
           </AppText>
         ) : null}
 
-        <VacationCard life={life} />
+        <DDayCards life={life} />
         <TimetableSection life={life} />
         <MealSection life={life} />
         <EventSection life={life} />
@@ -112,30 +113,50 @@ export default function SchoolLifeScreen() {
   );
 }
 
-/* 방학 D-day ------------------------------------------------------------- */
+/* 시험·방학 D-day -------------------------------------------------------- */
 
-function VacationCard({ life }: { life: SchoolLife }) {
+/** 시험(있으면 먼저)과 방학 D-day */
+function DDayCards({ life }: { life: SchoolLife }) {
   const c = useColors();
+  return (
+    <>
+      {life.exam ? (
+        <DDayCard item={life.exam} icon={Icons.exam} bg={c.warnSoft} fg={c.warnText} />
+      ) : null}
+      {life.vacation ? (
+        <DDayCard item={life.vacation} icon={Icons.vacation} bg={c.primarySoft} fg={c.primary} />
+      ) : null}
+    </>
+  );
+}
+
+function DDayCard({
+  item: v,
+  icon,
+  bg,
+  fg,
+}: {
+  item: Vacation;
+  icon: (typeof Icons)[keyof typeof Icons];
+  bg: string;
+  fg: string;
+}) {
   const fs = useFontScale();
-  const v = life.vacation;
-  if (!v) return null;
   return (
     <View
-      style={[styles.vacation, { backgroundColor: c.primarySoft }]}
+      style={[styles.vacation, { backgroundColor: bg }]}
       accessible
       accessibilityLabel={
         v.status === 'upcoming'
           ? `${v.name}까지 ${v.days}일 남았어요`
           : `${v.name} 중, 끝나기까지 ${v.days}일`
       }>
-      <Icon name={Icons.vacation} size={32} color={c.primary} />
+      <Icon name={icon} size={32} color={fg} />
       <View style={{ flex: 1 }}>
-        <AppText variant="caption" style={{ color: c.primary, fontWeight: '700' }}>
+        <AppText variant="caption" style={{ color: fg, fontWeight: '700' }}>
           {v.status === 'upcoming' ? `${v.name}까지` : `${v.name} 중 · 끝나기까지`}
         </AppText>
-        <Text style={{ color: c.primary, fontSize: fs(34), fontWeight: '900' }}>
-          {dDay(v.days)}
-        </Text>
+        <Text style={{ color: fg, fontSize: fs(34), fontWeight: '900' }}>{dDay(v.days)}</Text>
         <AppText variant="caption" muted>
           {rangeLabel(v)}
         </AppText>
