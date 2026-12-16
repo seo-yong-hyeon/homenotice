@@ -17,8 +17,12 @@ export type TextScale = 1 | 1.15 | 1.3;
 /** 화면 밝기: 휴대폰 설정 따라가기 / 늘 밝게 / 늘 어둡게 */
 export type ColorMode = 'system' | 'light' | 'dark';
 
+/** 시간표를 볼 학년·반 (학교마다) */
+export type GradeClass = { grade: string; class: string };
+
 /**
  * 기기 안에만 저장하는 설정. 서버로 보내는 것은 푸시 토큰·역할·구독 학교뿐이다(device-api.ts).
+ * 학년·반은 시간표를 받아 올 때 주소에 실어 보내기만 하고 서버에는 저장되지 않는다(data/school-life.ts).
  */
 export type Prefs = {
   onboarded: boolean;
@@ -27,6 +31,8 @@ export type Prefs = {
   role: Role | null;
   schoolIds: string[];
   notificationsEnabled: boolean;
+  /** 학교 id → 시간표를 볼 학년·반. 고르지 않은 학교는 없음 */
+  classes: Record<string, GradeClass>;
 };
 
 const DEFAULT_PREFS: Prefs = {
@@ -36,6 +42,7 @@ const DEFAULT_PREFS: Prefs = {
   role: null,
   schoolIds: [],
   notificationsEnabled: true,
+  classes: {},
 };
 
 const STORAGE_KEY = 'homenotice.prefs.v1';

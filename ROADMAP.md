@@ -225,3 +225,12 @@
 - [x] 인쇄 안내문 QR 이 새 주소를 가리킴 (`lib/public-info.js` SITE_URL 기본값)
 - [x] 앱: EAS 환경변수 EXPO_PUBLIC_API_URL·EXPO_PUBLIC_PRIVACY_URL(preview·production)을 새 주소로 바꾸고 빠른 업데이트(preview) 보냄. 12월 14일 빌드(지문 229019b…)에만 들어감, 그 전 빌드는 다시 설치해야 새 주소
 - [ ] 스토어 등록 때 개인정보 처리방침 주소는 https://notice.comedu.app/privacy
+
+## 학교생활: 급식·시간표·방학 D-day·학사일정 (2026-12-16, feat/school-life)
+나이스 교육정보 개방포털 자료를 서버가 받아 앱에 보여 준다. 학교마다 다른 처리(나이스 코드·학교급별 시간표 서비스)는 서버에서.
+- [x] 서버 `apps/web/lib/school-life.js` + `GET /api/schools/<id>/life?grade=&class=`: 급식(일주일, 알레르기 번호 분리), 학사일정(토요휴업일 빼고 이어지는 방학은 하나로, 학년 고르면 그 학년 행사만), 방학 D-day(방학 전=시작까지, 방학 중=끝까지), 이번 주 시간표, 반 목록. 하나가 실패해도 나머지는 보냄. 나이스 응답은 Next 가 3~24시간, Vercel 이 30분 저장
+- [x] 앱 홈 위쪽 "학교생활" 카드(방학 D-day·오늘 급식·오늘 시간표·다음 일정), 누르면 `/school/<id>` 화면(시간표 요일 고르기·급식 알레르기 이름·학사일정 D-day)
+- [x] 학년·반은 기기에만 저장(`prefs.classes`). 시간표를 받을 때 주소에 실어 보내기만 하고 서버는 저장하지 않음
+- [x] 테스트: `apps/web/test/fixtures/neis-*.json`(세연중 실제 응답, 2026-12-16)로 11개. 로컬에서 실제 세연중 자료로 웹 미리보기 확인
+- [ ] 반영하려면: main 병합·푸시(Vercel 배포) 뒤 앱 빠른 업데이트(`eas update --channel preview --environment preview`). 새 화면이라 서버가 먼저 배포돼야 함
+- 참고: 로컬 PC 에서 나이스 응답이 가끔 5~8초 걸림(Vercel 서울에서는 빠를 것으로 예상, 배포 후 확인)

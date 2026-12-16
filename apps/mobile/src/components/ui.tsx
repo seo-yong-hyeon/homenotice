@@ -96,6 +96,10 @@ export const Icons = {
   offline: { ios: 'wifi.slash', android: 'wifi_off', web: 'wifi_off' },
   add: { ios: 'plus', android: 'add', web: 'add' },
   share: { ios: 'square.and.arrow.up', android: 'share', web: 'share' },
+  meal: { ios: 'fork.knife', android: 'restaurant', web: 'restaurant' },
+  calendar: { ios: 'calendar', android: 'calendar_month', web: 'calendar_month' },
+  clock: { ios: 'clock', android: 'schedule', web: 'schedule' },
+  vacation: { ios: 'sun.max', android: 'beach_access', web: 'beach_access' },
 } satisfies Record<string, IconName>;
 
 /* 버튼 ------------------------------------------------------------------ */
