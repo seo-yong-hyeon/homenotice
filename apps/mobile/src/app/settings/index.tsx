@@ -79,7 +79,7 @@ export default function Settings() {
         <Row
           icon={Icons.bell}
           label="새 통신문 알림 받기"
-          last={!pushNote}
+          last={!pushNote && !prefs.notificationsEnabled}
           right={
             <Switch
               value={prefs.notificationsEnabled}
@@ -92,6 +92,24 @@ export default function Settings() {
             />
           }
         />
+        {prefs.notificationsEnabled ? (
+          <Row
+            icon={Icons.calendar}
+            label="학사일정 알림"
+            sub="전날 저녁에 쉬는 날·방학·시험·큰 행사, 일정이 바뀌면 알려 드려요"
+            last={!pushNote}
+            right={
+              <Switch
+                value={prefs.scheduleAlerts}
+                onValueChange={(v) => update({ scheduleAlerts: v })}
+                accessibilityLabel="학사일정 알림"
+                trackColor={{ true: c.primary, false: c.border }}
+                thumbColor="#FFFFFF"
+                {...(Platform.OS === 'web' ? { activeThumbColor: '#FFFFFF' } : {})}
+              />
+            }
+          />
+        ) : null}
         {pushNote ? (
           <View style={[styles.notice, { backgroundColor: c.surfaceMuted }]}>
             <Icon name={Icons.info} size={20} color={c.textSecondary} />

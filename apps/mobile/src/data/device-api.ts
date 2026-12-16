@@ -2,13 +2,14 @@ import type { Role } from './types';
 
 /**
  * 기기 등록 정보. devices / subscriptions 표로 들어간다.
- * 개인정보는 없다: 푸시 토큰, 기기 종류, (선택) 역할, 구독 학교만.
+ * 개인정보는 없다: 푸시 토큰, 기기 종류, (선택) 역할, 구독 학교, 학사일정 알림 켬/끔만.
  */
 export type DeviceRegistration = {
   pushToken: string;
   platform: 'ios' | 'android';
   role: Role | null;
   schoolIds: string[];
+  scheduleAlerts: boolean;
 };
 
 /**

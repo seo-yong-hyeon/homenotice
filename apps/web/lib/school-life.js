@@ -118,8 +118,18 @@ export function parseMeals(rows) {
 /** 학사일정에서 화면에 보일 필요가 없는 행사(매주 반복) */
 const SKIP_EVENT = /^(토요휴업일|일요일)$/;
 
+/** 행사를 하는 학년 목록. 모든 학년이면 null. 예: 3학년만 → ['3'] */
+function eventGrades(row) {
+  const entries = Object.entries(GRADE_FLAG).map(([g, col]) => [g, row[col]]);
+  if (!entries.some(([, v]) => v === "N")) return null;
+  const yes = entries.filter(([, v]) => v === "Y").map(([g]) => g);
+  return yes.length ? yes : null;
+}
+
 /**
- * 학사일정 행들 → 연속된 같은 행사를 묶은 목록 [{ start, end, name, holiday }]
+ * 학사일정 행들 → 연속된 같은 행사를 묶은 목록 [{ start, end, name, holiday, closed, grades }]
+ *   holiday: 쉬는 날(휴업일·공휴일), closed: 학교가 정한 휴업일(재량휴업일·방학 등. 공휴일은 아님)
+ *   grades: 일부 학년만 하는 행사면 그 학년들(['2']), 모든 학년이면 null
  * grade 를 주면 그 학년이 하지 않는 행사(해당 학년 칸이 'N')는 뺀다.
  */
 export function parseEvents(rows, { grade } = {}) {
@@ -129,6 +139,8 @@ export function parseEvents(rows, { grade } = {}) {
       date: fromNeis(r.AA_YMD),
       name: String(r.EVENT_NM || "").trim(),
       holiday: /휴업일|공휴일/.test(r.SBTR_DD_SC_NM || ""),
+      closed: /휴업일/.test(r.SBTR_DD_SC_NM || ""),
+      grades: eventGrades(r),
       skipForGrade: flag ? r[flag] === "N" : false,
     }))
     .filter((e) => e.date && e.name && !SKIP_EVENT.test(e.name) && !e.skipForGrade)
@@ -143,7 +155,7 @@ export function parseEvents(rows, { grade } = {}) {
       cur.end = d.date;
       continue;
     }
-    const ev = { start: d.date, end: d.date, name: d.name, holiday: d.holiday };
+    const ev = { start: d.date, end: d.date, name: d.name, holiday: d.holiday, closed: d.closed, grades: d.grades };
     events.push(ev);
     open.set(d.name, ev);
   }
@@ -173,8 +185,13 @@ const NOT_EXAM = /감독|결과|발표|성적|확인|준비|원서/;
  * events 는 parseEvents 결과(학년을 골랐으면 그 학년 시험만 들어 있다).
  * @returns {{name, start, end, status:'upcoming'|'ongoing', days:number} | null}
  */
+/** 시험 행사인가 */
+export function isExam(name) {
+  return EXAM.test(name) && !NOT_EXAM.test(name);
+}
+
 export function findExam(events, today) {
-  const e = events.find((x) => EXAM.test(x.name) && !NOT_EXAM.test(x.name) && x.end >= today);
+  const e = events.find((x) => isExam(x.name) && x.end >= today);
   if (!e) return null;
   if (e.start <= today) return { name: e.name, start: e.start, end: e.end, status: "ongoing", days: daysBetween(today, e.end) };
   return { name: e.name, start: e.start, end: e.end, status: "upcoming", days: daysBetween(today, e.start) };
@@ -238,6 +255,18 @@ async function callNeis(service, params, { key, fetchImpl, revalidate }) {
   });
   if (!res.ok) throw new Error(`나이스 응답 ${res.status}`);
   return neisRows(await res.json(), service);
+}
+
+/**
+ * 학사일정 원본 행 (학사일정 자동 알림용, lib/schedule-alerts.js).
+ * 저장해 둔 응답을 쓰지 않고 늘 새로 받는다(바뀐 일정을 알아채야 하므로).
+ */
+export async function fetchScheduleRows(school, from, to, { key = process.env.NEIS_API_KEY, fetchImpl = fetch } = {}) {
+  return callNeis(
+    "SchoolSchedule",
+    { ATPT_OFCDC_SC_CODE: school.neis_office, SD_SCHUL_CODE: school.neis_code, AA_FROM_YMD: toNeis(from), AA_TO_YMD: toNeis(to) },
+    { key, fetchImpl, revalidate: 0 },
+  );
 }
 
 /** 하나가 실패해도 나머지는 보여 주도록, 실패하면 fallback 을 돌려주고 오류 이름을 남긴다. */

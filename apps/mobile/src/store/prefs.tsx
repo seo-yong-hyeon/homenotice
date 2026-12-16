@@ -31,6 +31,8 @@ export type Prefs = {
   role: Role | null;
   schoolIds: string[];
   notificationsEnabled: boolean;
+  /** 학사일정 알림(전날 저녁 쉬는 날·시험·방학, 일정 변경). 서버에 켬/끔만 알린다 */
+  scheduleAlerts: boolean;
   /** 학교 id → 시간표를 볼 학년·반. 고르지 않은 학교는 없음 */
   classes: Record<string, GradeClass>;
 };
@@ -42,6 +44,7 @@ const DEFAULT_PREFS: Prefs = {
   role: null,
   schoolIds: [],
   notificationsEnabled: true,
+  scheduleAlerts: true,
   classes: {},
 };
 

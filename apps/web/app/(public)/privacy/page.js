@@ -42,9 +42,17 @@ export default function Privacy() {
               <td>알림 문구와 화면을 사용자에게 맞게 조정</td>
               <td>선택 (고르지 않아도 됨)</td>
             </tr>
+            <tr>
+              <td>학사일정 알림 켬/끔</td>
+              <td>전날 저녁 학사일정 알림(쉬는 날·방학·시험·일정 변경)을 원하는 기기에만 발송</td>
+              <td>선택 (기본은 켬)</td>
+            </tr>
           </tbody>
         </table>
       </div>
+      <p className="small muted" style={{ marginTop: 8 }}>
+        시간표를 보려고 고른 학년·반은 휴대폰 안에만 저장합니다. 시간표를 불러올 때 요청에 담겨 서버를 거치지만 서버에 저장하지 않습니다.
+      </p>
       <p className="small muted" style={{ marginTop: 8 }}>
         위 정보는 서로 연결해도 특정 개인을 알아볼 수 없습니다. 서비스는 위치 정보, 연락처, 사진, 광고 식별자를 수집하지 않으며,
         광고나 분석 도구를 사용하지 않습니다.
@@ -79,7 +87,7 @@ export default function Privacy() {
         </table>
       </div>
       <p className="small muted" style={{ marginTop: 8 }}>
-        알림을 보낼 때마다 알림 토큰과 알림 내용(학교 이름, 가정통신문 제목)이 위 업체를 거쳐 전달됩니다.
+        알림을 보낼 때마다 알림 토큰과 알림 내용(학교 이름, 가정통신문 제목·학사일정)이 위 업체를 거쳐 전달됩니다.
         알림을 원하지 않으면 앱 설정 또는 휴대폰 설정에서 알림을 끌 수 있습니다.
       </p>
 

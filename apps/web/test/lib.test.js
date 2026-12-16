@@ -242,14 +242,17 @@ test("새 게시판 시스템(egov·seoul·usm·xboard)도 게시판 주소를 �
 });
 
 // ── 앱 기기 등록 입력 확인 ──
-import { parseRegistration, isPushToken, MAX_SCHOOLS } from "../lib/devices.js";
+import { parseRegistration, isPushToken, MAX_SCHOOLS, registerDevice } from "../lib/devices.js";
 
 test("기기 등록: 올바른 입력은 정리해서 돌려주고, 이상한 입력은 막는다", () => {
   const token = "ExponentPushToken[abcdefghij0123456789]";
   const sid = "0b9c2f1e-1234-4abc-8def-0123456789ab";
   assert.deepEqual(parseRegistration({ pushToken: token, platform: "ios", role: "parent", schoolIds: [sid, sid] }), {
-    pushToken: token, platform: "ios", role: "parent", schoolIds: [sid],
+    pushToken: token, platform: "ios", role: "parent", schoolIds: [sid], scheduleAlerts: true,
   });
+  // 학사일정 알림: 보내지 않으면 켬, 끔도 받는다, 이상한 값은 막는다
+  assert.equal(parseRegistration({ pushToken: token, scheduleAlerts: false }).scheduleAlerts, false);
+  assert.throws(() => parseRegistration({ pushToken: token, scheduleAlerts: "yes" }), /학사일정/);
   assert.deepEqual(parseRegistration({ pushToken: token }).schoolIds, []);
   assert.equal(isPushToken("hello"), false);
   assert.throws(() => parseRegistration({ pushToken: "hello" }), /토큰/);
@@ -384,4 +387,45 @@ test("공지 알림: 개발용 모드는 보내지 않고, Supabase 모드는 '�
   const r = await sendNoticePush(post, { name: "세연중학교" }, { mode: () => "supabase", config: () => ({ url: "u", serviceKey: "k" }), loadCore: async () => core });
   assert.deepEqual(r, { sent: true, devices: 3, delivered: 3, failed: 0, errors: [] });
   assert.deepEqual(got, [{ id: 9, schoolId: "s1", schoolName: "세연중학교", title: "단축 수업", url: "https://a.kr/n/9", kind: "notice" }]);
+});
+
+/** registerDevice 용 가짜 Supabase: 부른 순서를 기록하고, 정해 둔 결과를 돌려준다 */
+function fakeSupabase(reply) {
+  const calls = [];
+  const chain = (table) => {
+    const q = { table, ops: [] };
+    const self = new Proxy(q, {
+      get(target, prop) {
+        if (prop === "then") {
+          const r = reply(target);
+          return (res, rej) => Promise.resolve(r).then(res, rej);
+        }
+        return (...args) => {
+          target.ops.push([prop, args]);
+          return self;
+        };
+      },
+    });
+    calls.push(q);
+    return self;
+  };
+  return { calls, from: chain };
+}
+
+test("기기 등록: 007 을 실행하기 전이면 학사일정 칸 없이 저장한다", async () => {
+  const sid = "0b9c2f1e-1234-4abc-8def-0123456789ab";
+  const db = fakeSupabase((q) => {
+    const upsert = q.ops.find(([op]) => op === "upsert");
+    if (q.table === "devices" && upsert && "schedule_alerts" in upsert[1][0]) {
+      return { data: null, error: { message: "Could not find the 'schedule_alerts' column of 'devices'" } };
+    }
+    if (q.table === "devices") return { data: { id: "d1" }, error: null };
+    if (q.table === "schools") return { data: [{ id: sid }], error: null };
+    return { data: null, error: null };
+  });
+  const reg = parseRegistration({ pushToken: "ExponentPushToken[abcdefghij0123456789]", schoolIds: [sid], scheduleAlerts: false });
+  assert.deepEqual(await registerDevice(db, reg), { deviceId: "d1", schools: 1 });
+  const deviceUpserts = db.calls.filter((c) => c.table === "devices").map((c) => c.ops.find(([op]) => op === "upsert")[1][0]);
+  assert.equal(deviceUpserts[0].schedule_alerts, false); // 먼저 켬/끔을 함께 저장해 보고
+  assert.ok(!("schedule_alerts" in deviceUpserts[1])); // 칸이 없다고 하면 빼고 다시
 });
