@@ -25,7 +25,9 @@ import {
 } from '@/components/ui';
 import { repo, type PostWithSchool, type School } from '@/data';
 import { loadHomeSnapshot, saveHomeSnapshot } from '@/data/cache';
+import { appVersion } from '@/lib/config';
 import { formatShortDate, isNewPost } from '@/lib/date';
+import { useAppUpdate } from '@/lib/updates';
 import { usePrefs } from '@/store/prefs';
 import { useReadState } from '@/store/read';
 import { MaxContentWidth, MinTouch, Space, useColors, useFontScale } from '@/theme';
@@ -36,6 +38,7 @@ type LoadState = 'loading' | 'ready' | 'error';
 export default function Home() {
   const { prefs } = usePrefs();
   const { isRead, markAllRead } = useReadState();
+  const update = useAppUpdate();
   const c = useColors();
   const [posts, setPosts] = useState<PostWithSchool[]>([]);
   const [schools, setSchools] = useState<School[]>([]);
@@ -206,6 +209,7 @@ export default function Home() {
             {schools.length > 1 && (
               <SchoolFilter schools={schools} value={activeFilter} onChange={setFilter} />
             )}
+            {update.pending ? <UpdateBanner onApply={update.apply} /> : null}
             {offlineSince ? <OfflineBanner since={offlineSince} onRetry={refresh} /> : null}
             {query.trim() ? (
               <AppText variant="caption" muted accessibilityLiveRegion="polite">
@@ -218,6 +222,11 @@ export default function Home() {
               />
             )}
           </View>
+        }
+        ListFooterComponent={
+          <AppText variant="caption" muted style={styles.version}>
+            앱 {appVersion()}
+          </AppText>
         }
         keyboardShouldPersistTaps="handled"
         ListEmptyComponent={
@@ -251,6 +260,29 @@ export default function Home() {
         )}
       />
     </>
+  );
+}
+
+/** 새 버전(빠른 업데이트)을 받아 두었을 때 위쪽 안내 */
+function UpdateBanner({ onApply }: { onApply: () => void }) {
+  const c = useColors();
+  return (
+    <View
+      style={[styles.banner, { backgroundColor: c.surfaceMuted, borderColor: c.border }]}
+      accessibilityRole="alert">
+      <Icon name={Icons.refresh} size={22} color={c.primary} />
+      <View style={{ flex: 1 }}>
+        <AppText variant="caption" style={{ fontWeight: '700' }}>
+          새 버전을 받았어요
+        </AppText>
+        <AppText variant="caption" muted>
+          누르면 앱이 잠깐 다시 시작돼요.
+        </AppText>
+      </View>
+      <Pressable onPress={onApply} accessibilityRole="button" hitSlop={10}>
+        <Text style={{ color: c.primary, fontWeight: '700', fontSize: 15 }}>지금 적용</Text>
+      </Pressable>
+    </View>
   );
 }
 
@@ -360,6 +392,7 @@ function SchoolFilter({
 }
 
 const styles = StyleSheet.create({
+  version: { textAlign: 'center', paddingVertical: Space.lg },
   list: {
     padding: Space.lg,
     gap: Space.md,
