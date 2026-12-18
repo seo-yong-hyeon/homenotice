@@ -67,7 +67,8 @@ export function createSupabaseRepository(url: string, anonKey: string): NoticeRe
       const rows = await get<PostWithSchool[]>('posts', {
         select: POST_COLS,
         school_id: inList(schoolIds),
-        order: 'first_seen_at.desc,posted_at.desc.nullslast,id.desc',
+        // 작성일 순(같은 날이면 늦게 발견한 글 먼저). 오래된 글이 늦게 발견돼도 새 글 위로 올라오지 않게.
+        order: 'posted_at.desc.nullslast,first_seen_at.desc,id.desc',
         limit: String(options?.limit ?? 50),
       });
       return rows.map(tidy);

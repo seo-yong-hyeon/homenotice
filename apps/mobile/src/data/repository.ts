@@ -13,10 +13,10 @@ export interface NoticeRepository {
   getSchools(ids: string[]): Promise<School[]>;
 
   /**
-   * 고른 학교들의 가정통신문, 최신순(first_seen_at 내림차순).
+   * 고른 학교들의 가정통신문, 최신순(작성일 posted_at 내림차순, 같은 날이면 first_seen_at 내림차순).
    * Supabase 로 바꿀 때:
    *   from('posts').select('*, school:schools(id,name)').in('school_id', ids)
-   *     .order('first_seen_at', { ascending: false }).limit(limit)
+   *     .order('posted_at', { ascending: false, nullsFirst: false }).order('first_seen_at', { ascending: false }).limit(limit)
    */
   listPosts(schoolIds: string[], options?: { limit?: number }): Promise<PostWithSchool[]>;
 
