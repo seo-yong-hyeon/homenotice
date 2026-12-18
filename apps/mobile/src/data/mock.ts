@@ -213,7 +213,11 @@ export const mockRepository: NoticeRepository = {
   async listPosts(schoolIds, options) {
     const limit = options?.limit ?? 50;
     const list = POSTS.filter((p) => schoolIds.includes(p.school_id))
-      .sort((a, b) => b.first_seen_at.localeCompare(a.first_seen_at))
+      .sort(
+        (a, b) =>
+          (b.posted_at ?? '').localeCompare(a.posted_at ?? '') ||
+          b.first_seen_at.localeCompare(a.first_seen_at),
+      )
       .slice(0, limit)
       .map(withSchool);
     return delay(list, 400);
